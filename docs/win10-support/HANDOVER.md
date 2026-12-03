@@ -1,0 +1,160 @@
+# 交接文档（HANDOVER）
+
+> 给"接手的人或下一个会话"看。设计理由见 [`gate-plan.md`](./gate-plan.md)，决策结论见 [`decisions.md`](./decisions.md)。
+> 本文只回答三件事：**现在到哪、哪些已核实、下一步做什么。**
+
+最后更新：2026-12-04
+
+---
+
+## 0. 30 秒摘要
+
+Win10 支持尚未开始实现，**仓库内没有任何相关代码**。已完成的是机制设计：把"Win10 适配"变成"能力契约 + 构建期阻断"，地板锁在 **17763**，分 Tier A/B/C，四道闸门 `imports` / `surface` / `probe` / `ledger`。
+
+下一步最小闭环是第 1–3 步（见 §5），不依赖 VM、不依赖 CI。
+
+---
+
+## 1. 当前状态
+
+| 项 | 状态 |
+|---|---|
+| 设计文档 | 完成（README / gate-plan / decisions 三份） |
+| 实现代码 | **未开始**，仓库无 `platform/` 目录、无 `floor.lock.yaml` |
+| 探针 | 未编写 |
+| 收割产物 | 无 `os-surface.lock.json` |
+| 真机验证 | **零**。所有行为类结论均为 `experimental` 或 `assumed` |
+
+---
+
+## 2. 已核实事实
+
+confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimental` 有依据未实证 / `assumed` 推断。
+
+### 2.1 代码级（读仓库文件得出，可直接复核）
+
+| 事实 | 证据 | confidence |
+|---|---|---|
+| csproj 无目标版本：`<TargetFramework>net10.0-windows</TargetFramework>` | `src/MagicCommunity/MagicCommunity.csproj:4` | verified |
+| 全仓零 `SupportedOSPlatform` / `NTDDI_VERSION` / `_WIN32_WINNT` 标注 | 全仓检索无匹配 | verified |
+| `DllImport` 分散在 70+ 个文件 | 检索统计 | verified |
+| 原生渲染器用 `ICompositorDesktopInterop::CreateDesktopWindowTarget`，共 8 处调用点 | `src/composition-trial/trial-ole.h:90` 等 | verified |
+| `CompositionDesktopTrial.cs` 自述为 "Win32 / D2D / DirectWrite / Windows.UI.Composition" | `src/MagicCommunity/CompositionDesktopTrial.cs:33` | verified |
+| Widget 通过 `@seelen-ui/lib` + `@tauri-apps/api` 通信，运行在 Tauri/Seelen 宿主内 | `widgets/desktop/grid-src.js:9-11` | verified |
+| `NativeTaskbarLease` 是租约式隐藏/恢复 Explorer 任务栏，不渲染任务栏 | `src/MagicCommunity/NativeTaskbarLease.cs` | verified |
+| `profiles/` 下只有 `seelen-toolbar` 与 `seelen-popups`，无 taskbar widget | 目录清点 | verified |
+| fork 已有 `winver.rs`、`undocumented/mod.rs`、`telemetry.rs` 可供复用 | `experiments/native-host-patch/src/background/` | verified |
+
+### 2.2 官方文档级（查询日 2026-12-04）
+
+| 事实 | 来源 | confidence |
+|---|---|---|
+| .NET 10 支持矩阵只列 Win10 **21H2 / 1809 / 1607(LTSC/Enterprise)**，1507、1511 不在内 | https://learn.microsoft.com/dotnet/core/install/windows | verified |
+| `windows-2019` runner 于 **2025-06-30 移除** | actions/runner-images#12045 | verified |
+| 当前 Windows runner 标签仅 `windows-latest` / `windows-2025` / `windows-2025-vs2026` / `windows-2022` / `windows-11-arm` | https://docs.github.com/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job | verified |
+| WebView2 支持的 OS 与 Microsoft Edge 一致，矩阵含 "Windows 10 Enterprise 2016 LTSC"(=14393)，SAC 侧下限更高 | https://learn.microsoft.com/deployedge/microsoft-edge-supported-operating-systems | **experimental**（二手转述，未逐字核对原文） |
+
+### 2.3 仍属推断（`assumed`，禁止进默认路径）
+
+| 推断 | 待核方式 |
+|---|---|
+| MSIX 最低要求 1709 | 查 MSIX 官方要求原文 |
+| `CreateDesktopWindowTarget` 精确起始版本为 1809 | 用 `.winmd` 契约版本核对，或在 17763 上跑探针 |
+| Seelen/Tauri 宿主自身的 OS 下限 | 查 Rust `windows` crate 与 Tauri 版本要求 |
+
+---
+
+## 3. 待验证清单（探针必须覆盖）
+
+| # | 断言 id | 要验什么 | 需要什么 |
+|---|---|---|---|
+| 1 | `dwm_backdrop_accepted` | `DWMWA_SYSTEMBACKDROP_TYPE` 在 17763/19045 的实际返回值 | 目标版本机器 |
+| 2 | `dwm_dark_titlebar_attr` | 1909 深色标题栏属性号是 19 还是 20 | 18363 端口 |
+| 3 | `taskbar_guard_hide_restore_roundtrip` | 经典单层 `Shell_TrayWnd` 上能否正确隐藏并恢复 | 18363 或 17763 |
+| 4 | `tray_capture_sees_icons` | `WH_CALLWNDPROCRET` 挂钩在 `TrayNotifyWnd`/`SysPager` 结构上能否取到图标 | 18363 |
+| 5 | `webview2_available` | 14393 上 WebView2 能否安装运行 | 14393 |
+| 6 | `seelen_host_starts` | Seelen/Tauri 宿主在 1809 上能否启动 | 17763 |
+
+**没有 6 条实测之前，Tier B 只能承诺"不崩溃 + 核心文件操作可用"，观感类一律 `experimental`。**
+
+---
+
+## 4. 待决策（有默认值，可带默认开工）
+
+| # | 问题 | 当前默认 |
+|---|---|---|
+| 1 | 地板 17763 vs 14393 | **17763**（14393 需第三套渲染器） |
+| 2 | WebView2 是否一等可选 | **是**（Plan B 阈值 16299） |
+| 3 | Tier C 是否拉起 `taskbar-guard` | **不拉起**，记入账本 |
+| 4 | 私有 ABI 采集器范围 | 先做导出差分 + 窗口枚举；vtable 白名单化后做 |
+| 5 | 遥测默认值 | 手动导出为默认，自动上报默认关 |
+| 6 | 尝鲜入口权限 | 仅预览通道，带 `expires` |
+
+---
+
+## 5. 下一步可执行动作（严格按依赖排序）
+
+| 步 | 产出 | 依赖 | 预计 |
+|---|---|---|---|
+| 1 | `platform/floor.lock.yaml` + 地板计算脚本 | 无 | 半天 |
+| 2 | 收割脚本 + `platform/os-surface.lock.json` | 一台目标版本机器（或先手工喂清单） | 1–2 天 |
+| 3 | 导入表检查器 + `tools/dev/check-platform.ps1`，挂在 `build-preview.ps1` 之前（开发期 warn，`CI=true` 时 fail） | 步 1、2 | 半天 |
+| 4 | lint 边界：`platform/` 外禁止裸 `DllImport` 与动态加载 | 步 3 | 1–2 天 |
+| 5 | 探针 + `behavior-matrix.yaml` + `debt.yaml` | 一台目标版本机器 | 3–5 天 |
+| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 |
+
+### 5.1 第 1 步可以直接落地的现成入口
+
+```xml
+<TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+<SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+```
+
+配合 CA1416 分析器，可让高于地板的 WinRT / Win32 调用在**编译期**报错。注意：首次开启会撞到大量告警，应逐文件启用并维护 suppression 清单逐批收敛。
+
+---
+
+## 6. 术语表
+
+| 术语 | 含义 |
+|---|---|
+| **Tier** | 能力集档位，不是版本号区间。A 22000+ / B 17763–19045 / C 14393–17134(`reserved`) |
+| **闸门** | `imports`（导入表比对）/ `surface`（导出锁文件）/ `probe`（探针）/ `ledger`（债务账本） |
+| **地毯式** | 数据权威、不依赖采样（静态导出/契约） |
+| **采样** | 依赖机器实测或社区提交，有选择性偏差（行为差异） |
+| **stub** | 已实现但明确是临时方案，**必须由人显式标注**并写理由 |
+| **human_set** | 配置项是否被人显式改过的一个布尔位；远程下发仅在 false 时允许 |
+| **逃生阀** | 低档用户强开高档能力的 flag，失败后状态必须仍可用 |
+
+---
+
+## 7. 协作约定（给下一个 AI 会话）
+
+1. **不修改 git 配置**。提交身份用 `git -c user.name=... -c user.email=...` 临时指定。
+2. **不擅自 push**。推送前确认分支与远程，且不得 force-push `main`。
+3. **事实性断言必须标 confidence**。代码级判断可以说"是"；OS 级判断只能说"待探针证实"。
+4. **矩阵只放决策**。OS 表面、调用点、样本数是生成物，不得手写。
+5. **不要把"临时方案"沉默地留下**。要么标 `stub` 并写理由，要么修掉。
+6. **本项目不渲染任务栏**，任何"复现居中任务栏"的推论都是错的，先复核 `NativeTaskbarLease.cs`。
+
+---
+
+## 8. 已知风险
+
+| 风险 | 说明 |
+|---|---|
+| `CODEBUDDY.md` 未入库 | 该文件承载项目既有约定，目前是**未跟踪状态**。若工作区丢失，项目约定随之丢失。建议确认后入库 |
+| 行为类结论全为推断 | 无真机验证，Tier B 承诺必须在文档与安装器里相应收敛 |
+| Evergreen 地板漂移 | WebView2 随 Edge 更新可能抬高下限，`floor.lock.yaml` 需 `drift_check: monthly` |
+| 采样有偏 | 愿意提交报告的机器通常是"被折腾过"的，需用 `system_fingerprint` 分层 |
+
+---
+
+## 9. 文档地图
+
+| 文件 | 回答什么 | 什么时候读 |
+|---|---|---|
+| `README.md` | 这是什么、结论速览、默认值 | 第一次进 |
+| `gate-plan.md` | 为什么这样设计、怎么落地 | 要动手时 |
+| `decisions.md` | 为什么否掉其他选项 | 想推翻某个结论时 |
+| `HANDOVER.md`（本文） | 现在到哪、下一步做什么 | 隔一段时间回来时 |
