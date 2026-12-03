@@ -143,7 +143,6 @@ confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimen
 
 | 风险 | 说明 |
 |---|---|
-| `CODEBUDDY.md` 未入库 | 该文件承载项目既有约定，目前是**未跟踪状态**。若工作区丢失，项目约定随之丢失。建议确认后入库 |
 | 行为类结论全为推断 | 无真机验证，Tier B 承诺必须在文档与安装器里相应收敛 |
 | Evergreen 地板漂移 | WebView2 随 Edge 更新可能抬高下限，`floor.lock.yaml` 需 `drift_check: monthly` |
 | 采样有偏 | 愿意提交报告的机器通常是"被折腾过"的，需用 `system_fingerprint` 分层 |
