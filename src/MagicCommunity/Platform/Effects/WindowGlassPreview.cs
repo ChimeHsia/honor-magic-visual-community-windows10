@@ -25,6 +25,11 @@ internal sealed class WindowGlassPreview : IDisposable
     // Diagnostics only: wall time of the last Refresh, and how many real refreshes ran.
     internal double LastRefreshMs { get; private set; }
     internal int RefreshCount { get; private set; }
+    // Time from the native move message to the crop actually running. Synchronous handling keeps
+    // this near zero even inside Windows' modal move loop; a queued refresh would show the whole
+    // drag duration here.
+    internal double LastMessageToRefreshMs { get; private set; }
+    private long messageAt;
     // Set only by the explicit wired-window verification command.
     internal static string? InjectFailure;
 
@@ -47,7 +52,12 @@ internal sealed class WindowGlassPreview : IDisposable
     private nint Message(nint h,int m,nint w,nint l,ref bool handled)
     {
         if(m is 0x1a or 0x7e){GlassWallpaperCache.Invalidate();Queue();}
-        else if(m is 0x47 or 0x5 or 0x2e0 or 0x31a)Queue(); // position, size, DPI, composition
+        // Moving or sizing a window with a themed frame runs Windows' own modal move loop. That
+        // loop pumps native messages but does not drain the WPF dispatcher queue, so queueing the
+        // crop here deferred it until the gesture ended - the backdrop trailed the frame by the
+        // whole drag no matter how cheap the crop was. These messages do arrive inside the loop,
+        // so the crop runs synchronously and only work that may wait stays queued.
+        else if(m is 0x47 or 0x5 or 0x2e0 or 0x31a){messageAt=System.Diagnostics.Stopwatch.GetTimestamp();Refresh();}
         return 0;
     }
 
@@ -102,6 +112,7 @@ internal sealed class WindowGlassPreview : IDisposable
         finally
         {
             LastRefreshMs=System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            if(messageAt!=0){LastMessageToRefreshMs=System.Diagnostics.Stopwatch.GetElapsedTime(messageAt).TotalMilliseconds;messageAt=0;}
             refreshing=false;
         }
     }

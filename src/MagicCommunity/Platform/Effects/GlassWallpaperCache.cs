@@ -69,7 +69,9 @@ internal static class GlassWallpaperCache
                 }
             }
             var background=new RenderTargetBitmap((int)bounds.Width,(int)bounds.Height,96,96,PixelFormats.Pbgra32);background.Render(visual);background.Freeze();
-            var (blurred,scale)=SelfDrawnGlass.RenderLowRes(background);BlurBuildCount++;
+            // 1/4 keeps 16x less texture than native while leaving the stretch below the point
+            // where bilinear interpolation starts to read as soft blocks at 125% scaling.
+            var (blurred,scale)=SelfDrawnGlass.RenderLowRes(background,4);BlurBuildCount++;
             return cached=new(blurred,bounds,scale);
         }
         finally { Marshal.FinalReleaseComObject(api); }

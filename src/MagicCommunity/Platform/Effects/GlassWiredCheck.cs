@@ -63,17 +63,18 @@ internal static class GlassWiredCheck
                         // Drag responsiveness: the cache is not rebuilt, but every pixel of movement
                         // still re-crops and re-composites the whole window. Measure both halves so a
                         // slow drag can be attributed to our CPU work or to the render pass.
-                        var refresh=new List<double>();var frame=new List<double>();
+                        var refresh=new List<double>();var frame=new List<double>();var lag=new List<double>();
                         for(int i=0;i<48;i++)
                         {
                             long started=System.Diagnostics.Stopwatch.GetTimestamp();
                             window.Left+=1;window.Top+=i%2==0?1:0;
                             await window.Dispatcher.InvokeAsync(()=>{},DispatcherPriority.Render);
                             frame.Add(System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds);
-                            if(window.GlassPreview is {} lease)refresh.Add(lease.LastRefreshMs);
+                            if(window.GlassPreview is {} lease){refresh.Add(lease.LastRefreshMs);lag.Add(lease.LastMessageToRefreshMs);}
                         }
                         Expect(window.GlassPreview?.Applied==true&&GlassWallpaperCache.BlurBuildCount==builds,kind+"-drag-crops-only");
                         checks.Add(new{name=kind+"-drag-latency",pass=true,refreshMedian=Median(refresh),refreshP95=P95(refresh),
+                            messageToRefreshMedian=Median(lag),messageToRefreshP95=P95(lag),
                             frameMedian=Median(frame),frameP95=P95(frame),refreshes=window.GlassPreview?.RefreshCount,atlas=GlassWallpaperCache.Describe()});
                         var monitors=new List<object>();
                         foreach(var display in controller.Screens)
