@@ -9,9 +9,11 @@
 
 ## 0. 30 秒摘要
 
-Win10 支持已完成第 1–4 步的**静态部分**：地板锁文件、PE imports/delay-import 解析器、surface 收割脚本、构建闸门和平台边界 lint（基线冻结，未收敛）。地板声明为 **17763**（`provisional`，无探针证据），分 Tier A/B/C；探针与行为验证尚未开始。
+Win10 支持已完成第 1–4 步与第 6 步的**静态部分**：地板锁、PE imports/delay-import 解析器、surface 收割脚本、构建闸门、平台边界 lint（基线冻结未收敛）、行为矩阵、空债务账本、纯函数 `PlatformDecision` 与矩阵生成测试。
 
-下一步是目标 OS 收割、平台边界旧债收敛与第 5 步探针（见 §5）；当前 surface 明确标记 `unharvested`，未宣称真机验证通过。
+**"开发机就是 Tier B"这条事实已纠正**：本机是 Windows 10 IoT Enterprise 21H2 / `19044.7846`，不再是"没有目标版本机器"。只读探针已产出真机快照 `capabilities.json`，三条 B 档能力获得 `sampled` 证据（DWM backdrop 被拒、深色标题栏用属性 20、WebView2 存在），并确认经典单层任务栏结构（1 根 / 24 句柄 / 深度 3）。
+
+地板仍为 **17763** 且 `provisional`（无探针证据）。**下一步不是再写闸门，而是补行为证据**：hide/restore 与托盘采集这两条会改动用户桌面，必须显式确认后单机执行；17763 / 18363 的差异仍需要别的机器或 VM。
 
 ---
 
@@ -22,8 +24,8 @@ Win10 支持已完成第 1–4 步的**静态部分**：地板锁文件、PE imp
 | 设计文档 | 完成（README / gate-plan / decisions 三份） |
 | 实现代码 | **第 1–4 步静态部分完成**：`platform/floor.lock.json`、PE 解析器、收割脚本、`check-platform.ps1` 与构建接入、平台边界 lint（基线冻结，未收敛） |
 | 矩阵与决策层 | **第 6 步完成（契约/静态层）**：行为矩阵、空债务账本与 schema、纯函数决策、矩阵生成测试、启动身份快照 |
-| 探针 | 仅只读 build/UBR/架构快照及可选证据导入；行为探针未编写，shell/签名状态未知，不自动升级 confidence |
-| 收割产物 | `os-surface.lock.json` 为 **unharvested**；收割脚本完成，真实目标 OS 数据待收割 |
+| 探针 | **只读探针已实现并跑过真机**：`--platform-probe` 产出 `capabilities.json`（OsIdentity + 唯一指纹 + `collected_at` + 逐能力观测）；指纹不匹配或超 30 天拒绝使用。破坏性行为（hide/restore、托盘挂钩）**未执行** |
+| 收割产物 | `os-surface.lock.json` 为 **unharvested**；收割脚本完成，真实目标 OS 数据待收割。注意：本机 19044 可直接用于收割 B 档数据 |
 | 真机验证 | **开发机本身就是 Tier B**：Windows 10 IoT Enterprise 21H2 / 19044.7846。19044 上的单机观测已产生（窗口效果层），但单机单指纹按 §8 只能记 `sampled`，不足以升 `verified`，也不能外推到 17763/18363 |
 
 ---
@@ -71,16 +73,18 @@ confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimen
 
 ## 3. 待验证清单（探针必须覆盖）
 
-| # | 断言 id | 要验什么 | 需要什么 |
-|---|---|---|---|
-| 1 | `dwm_backdrop_accepted` | `DWMWA_SYSTEMBACKDROP_TYPE` 在 17763/19045 的实际返回值 | 目标版本机器 |
-| 2 | `dwm_dark_titlebar_attr` | 1909 深色标题栏属性号是 19 还是 20 | 18363 端口 |
-| 3 | `taskbar_guard_hide_restore_roundtrip` | 经典单层 `Shell_TrayWnd` 上能否正确隐藏并恢复 | 18363 或 17763 |
-| 4 | `tray_capture_sees_icons` | `WH_CALLWNDPROCRET` 挂钩在 `TrayNotifyWnd`/`SysPager` 结构上能否取到图标 | 18363 |
-| 5 | `webview2_available` | 14393 上 WebView2 能否安装运行 | 14393 |
-| 6 | `seelen_host_starts` | Seelen/Tauri 宿主在 1809 上能否启动 | 17763 |
+| # | 断言 id | 要验什么 | 需要什么 | 状态（2026-12-07） |
+|---|---|---|---|---|
+| 1 | `dwm_backdrop_accepted` | `DWMWA_SYSTEMBACKDROP_TYPE` 在 17763/19045 的实际返回值 | 目标版本机器 | **19044 已测**：属性 38 被拒 `0x80070057`；17763 未测 |
+| 2 | `dwm_dark_titlebar_attr` | 1909 深色标题栏属性号是 19 还是 20 | 18363 端口 | **19044 已测**：属性 20 接受 `0x00000000`、属性 19 拒绝 `0x80070057`；**1909 仍未回答**——19044 拒 19 不能推出 1909 用 19 |
+| 3 | `taskbar_guard_hide_restore_roundtrip` | 经典单层 `Shell_TrayWnd` 上能否正确隐藏并恢复 | 18363 或 17763 | **结构前置已确认**（19044 单层 1 根 / 24 句柄 / 深度 3）；**行为未测**，会动用户桌面，需显式确认 |
+| 4 | `tray_capture_sees_icons` | `WH_CALLWNDPROCRET` 挂钩在 `TrayNotifyWnd`/`SysPager` 结构上能否取到图标 | 18363 | **结构前置已确认**（`TrayNotifyWnd` 1、`SysPager` 1、`ToolbarWindow32` 3）；**挂钩行为未测** |
+| 5 | `webview2_available` | 14393 上 WebView2 能否安装运行 | 14393 | **19044 已测**：Runtime `158.0.4370.61` / x64 存在；14393 未测 |
+| 6 | `seelen_host_starts` | Seelen/Tauri 宿主在 1809 上能否启动 | 17763 | 19044 上已检查注册位置与仓库指针**未检出宿主**，未启动验证；不能据此说"宿主不可用"，也不能说"能启动" |
 
 **没有 6 条实测之前，Tier B 只能承诺"不崩溃 + 核心文件操作可用"，观感类一律 `experimental`。**
+
+注意区分两类"未测"：**读不到的**（需要别的 build）和**不敢做的**（hide/restore、托盘挂钩会改用户桌面）。前者等机器，后者等一句明确授权。
 
 ---
 
@@ -107,8 +111,8 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 | 2 | 收割脚本 + `platform/os-surface.lock.json` | 实际收割需一台目标版本机器 | 1–2 天 | 静态部分完成；锁文件 unharvested，待真机收割 |
 | 3 | PE 导入表检查器 + `tools/dev/check-platform.ps1`，接入 `build-preview.ps1` 的打包回执之前（开发期 warn，`CI=true` 时 fail；可用 `-SkipPlatformCheck`） | 步 1、2 | 半天 | 静态部分完成 |
 | 4 | lint 边界：`src/MagicCommunity/Platform/**` 外禁止新增裸 `DllImport` / `LibraryImport` 与动态加载 | 步 3 | 1–2 天 | 静态部分完成（基线冻结，未收敛） |
-| 5 | 探针 + `behavior-matrix.json` + `debt.json` | 一台目标版本机器 | 3–5 天 | 未开始 |
-| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 契约/静态层完成（含矩阵与账本骨架）；证据仍为零、Tier B 承诺未变，现有 Win11 调用路径保留 |
+| 5 | 探针 + `behavior-matrix.json` + `debt.json` | 一台目标版本机器（**本机 19044 即可覆盖 B 档只读部分**） | 3–5 天 | **只读探针部分完成**：`--platform-probe` 已产出 19044 真机快照，3 条 B 档行获得 `sampled`；破坏性行为探针（hide/restore、托盘挂钩）未做 |
+| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 契约/静态层完成（含矩阵与账本骨架）；现有 Win11 调用路径保留，无 verified 提升 |
 
 ### 5.1 第 1 步可以直接落地的现成入口
 
@@ -143,6 +147,10 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 4. **矩阵只放决策**。OS 表面、调用点、样本数是生成物，不得手写。
 5. **不要把"临时方案"沉默地留下**。要么标 `stub` 并写理由，要么修掉。
 6. **本项目不渲染任务栏**，任何"复现居中任务栏"的推论都是错的，先复核 `NativeTaskbarLease.cs`。
+7. **构建前置不要去猜**：`tools/dotnet` 由 `tools/bootstrap_dotnet.ps1`（或 `.py`）落地；`artifacts/transition-frames-hd/` 缺了会直接 Error，可从 `resources/transitions/` 复制预构建的 `.frames` + manifest 顶上（半分辨率够编译，全分辨率需 ffmpeg）。
+8. **AI 助手跑在独立 desktop 上**。实测执行线程在 `WinSta0\CodexSandboxDesktop-…`，裸 `EnumWindows` 枚举不到用户任务栏，必须通过只读 `OpenInputDesktop("Default")` 再枚举；这不是"任务栏不存在"。
+9. **托管异常不能跨原生回调**。在 `EnumWindows` / `EnumChildWindows` 回调里 `throw`，会让 API 返回 FALSE 且 `GetLastError()==0`，极易被误读成"环境拒绝"。回调内一律捕获并计数。
+10. **只读优先**：会改变用户可见状态的操作（hide/restore 任务栏、切换桌面、SetWindowPos）在探针里必须显式标注为"未执行"，不得为了补数据偷偷做。
 
 ---
 
@@ -150,7 +158,9 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 
 | 风险 | 说明 |
 |---|---|
-| 行为类结论全为推断 | 无真机验证，Tier B 承诺必须在文档与安装器里相应收敛 |
+| 单机不等于样本 | 现有 19044 观测全部来自一台 IoT Enterprise 机器、一个指纹；按 §8 只能 `sampled`。IoT Enterprise 组件子集比零售版更少，不能直接当通用 19045 结论 |
+| 只读证据≠行为可用 | DWM 属性被接受、任务栏结构存在，都不等于 hide/restore 能正确往返、不等于托图标能被 Hook 采到 |
+| 低档差异仍未覆盖 | 17763 / 18363 的行为结论一条都没有；`dwm_dark_titlebar_attr` 的 19 vs 20 之争仍未回答 |
 | Evergreen 地板漂移 | WebView2 随 Edge 更新可能抬高下限，`floor.lock.json` 需 `drift_check: monthly` |
 | 采样有偏 | 愿意提交报告的机器通常是"被折腾过"的，需用 `system_fingerprint` 分层 |
 
@@ -164,3 +174,6 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 | `gate-plan.md` | 为什么这样设计、怎么落地 | 要动手时 |
 | `decisions.md` | 为什么否掉其他选项 | 想推翻某个结论时 |
 | `HANDOVER.md`（本文） | 现在到哪、下一步做什么 | 隔一段时间回来时 |
+| `../capabilities.json`（仓库根） | 本机真机能力快照：逐能力观测、HRESULT、唯一指纹、`collected_at` | 想引用"实测值"时 |
+| `../../platform/behavior-matrix.json` | 能力 × 档位 × 状态 × confidence 的唯一权威矩阵 | 想知道某档允许什么时 |
+| `../../platform/debt.json` | 显式缺口账本（谁认领、何时复审、缺了走哪个已注册回退） | 想"先凑一个实现"时 |

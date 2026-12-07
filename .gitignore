@@ -60,3 +60,6 @@
 !/profiles/power-panel/0.1.2/
 /profiles/seelen-toolbar/*
 !/profiles/seelen-toolbar/0.1.2/
+
+# Agent workspace notes (session memory), not project source.
+/.workbuddy/
