@@ -1,4 +1,4 @@
-﻿param([switch]$NativeSystem,[switch]$Activate,[switch]$BuildOnly,[ValidateSet('web','composition')][string]$DesktopRenderer='web',[string[]]$NativePopups)
+﻿param([switch]$NativeSystem,[switch]$Activate,[switch]$BuildOnly,[ValidateSet('web','composition')][string]$DesktopRenderer='web',[string[]]$NativePopups,[switch]$SkipPlatformCheck)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'file-hash.ps1')
@@ -45,6 +45,13 @@ if ($LASTEXITCODE -ne 0) { throw '窗口测试失败，未更新入口。' }
 $test=Get-Content -LiteralPath (Join-Path $evidence 'self-test.json') -Raw | ConvertFrom-Json
 $smoke=Get-Content -LiteralPath (Join-Path $evidence 'window-smoke.json') -Raw | ConvertFrom-Json
 if (-not $test.allPass -or $smoke.error -or -not $smoke.mainWindowVisible -or @($smoke.screenWindows).Count -eq 0 -or @($smoke.screenWindows | Where-Object {-not $_.visible}).Count -gt 0) { throw '测试回执不满足启用条件。' }
+}
+if(-not $SkipPlatformCheck){
+    & (Join-Path $PSHOME 'pwsh.exe') -NoProfile -File (Join-Path $PSScriptRoot 'dev/check-platform.ps1') -BuildPath $destination
+    if($LASTEXITCODE -ne 0){
+        if($env:CI -and $env:CI -notmatch '^(?i:false|0|no|off)$'){throw '平台静态检查失败，未生成打包回执或更新入口。'}
+        Write-Warning '平台静态检查未通过；开发构建继续，详见 artifacts/platform-check/。'
+    }
 }
 $files=@(Get-ChildItem -LiteralPath $destination -File -Recurse | Where-Object {$_.Extension -ne '.pdb'} | ForEach-Object {
     [ordered]@{path="versions/$version/"+$_.FullName.Substring($destination.Length+1).Replace('\','/');sha256=(Get-MagicSHA256 $_.FullName);bytes=$_.Length}

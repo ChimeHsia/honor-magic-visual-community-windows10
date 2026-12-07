@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "declared_floor": 17763,
+  "components": [
+    {
+      "id": "dotnet-runtime",
+      "kind": "required",
+      "min_build": 14393,
+      "source": "https://learn.microsoft.com/dotnet/core/install/windows",
+      "verified_by_probe": false
+    },
+    {
+      "id": "windows-ui-composition",
+      "kind": "required",
+      "min_build": 17763,
+      "source": "docs/win10-support/gate-plan.md#11-为什么下限是-17763-而不是-1607",
+      "verified_by_probe": false
+    },
+    {
+      "id": "dcomp-d3d11",
+      "kind": "required",
+      "min_build": 9200,
+      "source": "docs/win10-support/gate-plan.md#1-地板required-才算地板optional-只进矩阵",
+      "verified_by_probe": false
+    },
+    {
+      "id": "webview2-evergreen",
+      "kind": "optional",
+      "min_build": 0,
+      "plan_b_floor": 16299,
+      "drift_check": "monthly",
+      "source": "docs/win10-support/HANDOVER.md#4-待决策有默认值可带默认开工",
+      "verified_by_probe": false
+    }
+  ]
+}

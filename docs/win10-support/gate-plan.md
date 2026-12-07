@@ -1,6 +1,6 @@
 # 闸门方案：能力契约 + 自动差异扫描
 
-> 讨论稿，未实现。相关源码位置均标注在文中，便于核对。
+> 方案稿；第 1–3 步静态部分已实现，目标 OS surface 尚未收割，其余闸门待实现。相关源码位置均标注在文中，便于核对。
 
 ## 0. 核心反转
 
@@ -10,28 +10,24 @@
 
 ## 1. 地板：`required` 才算地板，`optional` 只进矩阵
 
-```yaml
-# platform/floor.lock.yaml
-components:
-  - id: dotnet-runtime
-    kind: required
-    min_build: 14393
-    source: https://learn.microsoft.com/dotnet/core/install/windows
-  - id: windows-ui-composition
-    kind: required
-    min_build: 17763          # 桌面窗口目标 1809+
-  - id: dcomp-d3d11
-    kind: required
-    min_build: 9200
-  - id: webview2-evergreen
-    kind: optional            # 不参与地板计算
-    min_build: 0
-    plan_b_floor: 16299
-    drift_check: monthly
-computed_floor: 17763         # = max(required)，脚本算，不许手写
+PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此 `floor.lock.json` 与 `behavior-matrix.json` 采用 JSON。
+
+`platform/floor.lock.json`（各组件另含 `source` 字段，见实际锁文件）：
+
+```json
+{
+  "schema_version": 1,
+  "declared_floor": 17763,
+  "components": [
+    { "id": "dotnet-runtime", "kind": "required", "min_build": 14393, "verified_by_probe": false },
+    { "id": "windows-ui-composition", "kind": "required", "min_build": 17763, "verified_by_probe": false },
+    { "id": "dcomp-d3d11", "kind": "required", "min_build": 9200, "verified_by_probe": false },
+    { "id": "webview2-evergreen", "kind": "optional", "min_build": 0, "plan_b_floor": 16299, "drift_check": "monthly", "verified_by_probe": false }
+  ]
+}
 ```
 
-**只有带 `verified_by_probe: true` 的行才参与 `max()`**；没证据的行只列出、不进计算。因此地板"自动降低"= 有人补上证据 → 重跑脚本，代码里没有任何硬编码的版本门槛。
+`computed_floor` 由 `tools/dev/check-platform.ps1` 计算并写入报告，`declared_floor` 不得低于它。**只计算 required 且 `verified_by_probe: true` 的组件**；尚无 required 组件取得探针证据时，按全部 required 计算并标记 `provisional`。optional 永不抬高地板；补证据后重跑脚本，不在代码里硬编码版本门槛。
 
 ### 1.1 为什么下限是 17763 而不是 1607
 
@@ -115,9 +111,15 @@ Tier 由**能力集**定义，不由版本号定义。1909 与 19045 能力集�
 
 > 现状：70+ 文件裸 `DllImport`，全仓零 `SupportedOSPlatform` 标注，csproj 无 `TargetPlatformMinVersion`。
 
+静态入口：`pwsh -NoProfile -File tools/dev/check-platform.ps1 -BuildPath <产物文件或目录> -TargetBuild 17763`；目录递归扫描 `.exe` / `.dll`，同时检查普通与延迟导入、名字与序号导入。`Get-PeImports.ps1` 保留完整 API Set 契约名及 `lN-N-N` 版本；当前只做精确契约/符号匹配，未收割的契约会失败，不推断其可用性。capability 归属为启发式提示；托管 `DllImport`、WinRT 元数据和动态加载 lint 待后续实现。
+
 ### 4.2 surface：锁文件
 
 `platform/os-surface.lock.json` 包含：每构建 × 相关 DLL 的导出名集合、API Set 契约层级、关键 CLSID/IID 注册情况。回归面从"上机跑一遍看现象"变成"一次文本 diff 审阅"。
+
+已实现部分采用 `schema_version: 1`、`status: unharvested|harvested`、`builds[]`；每个快照记录 `build` / `ubr` / `architecture` / `harvested_at` / `modules[]`，模块含 `name` / `file_version` / `exports[]`（`name`、`ordinal`、`forwarder`）。在目标 OS 运行 `pwsh -NoProfile -Command '& ./tools/platform/New-OsSurface.ps1 -Dll kernel32.dll,user32.dll,dwmapi.dll'`，需 VS 开发者 shell 的 `dumpbin.exe` 或指定 `-DumpbinPath`。同 build/architecture 的再次收割替换整个快照，须传完整 DLL 清单；其他快照保留。API Set Schema 到宿主的映射、CLSID/IID 收割尚未实现。
+
+缺失或 `unharvested` 的 surface 在本地 warn 并退出 0，存在 `CI` 环境变量时退出 1；有数据时必须提供产物且命中目标 build/architecture，避免空扫描误通过。报告位于 `artifacts/platform-check/<runId>/report.json`。构建入口在产物生成及原有自检后、打包回执前检查：本地非阻断，`CI=true` 时阻断，`-SkipPlatformCheck` 可跳过。
 
 ### 4.3 probe：唯一真相源
 
@@ -243,7 +245,7 @@ Tier 由**能力集**定义，不由版本号定义。1909 与 19045 能力集�
 
 | 步 | 内容 | 成本 |
 |---|---|---|
-| 1 | `floor.lock.yaml` + 地板计算脚本 | 半天 |
+| 1 | `floor.lock.json` + 地板计算脚本 | 半天 |
 | 2 | 收割脚本 + `os-surface.lock.json` | 1–2 天 |
 | 3 | 导入表检查器 + `check-platform.ps1` 前置 | 半天 |
 | 4 | lint 边界（禁止裸 `DllImport` / 动态加载） | 1–2 天 |

@@ -16,7 +16,7 @@
 
 原生渲染器使用 WinRT `Windows.UI.Composition` 的 `CreateDesktopWindowTarget`（8 处调用，见 `src/composition-trial/`），该 API 自 1809 起可用。在 14393–17134 上，Widget 路径与原生路径同时不可用 → 支持 1607 等于再写一套 legacy DComp 渲染器。
 
-**保留而非删除**：将来若有人实现第三套渲染器，只需在 `floor.lock.yaml` 降 `min_build` 并补探针证据，闸门自动放行。
+**保留而非删除**：将来若有人实现第三套渲染器，只需在 `floor.lock.json` 降 `min_build` 并补探针证据，闸门自动放行。
 
 被否决：直接承诺 1607（真实代价被低估为"多一轮测试"）。
 

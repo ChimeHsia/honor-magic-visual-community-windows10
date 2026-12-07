@@ -3,15 +3,15 @@
 > 给"接手的人或下一个会话"看。设计理由见 [`gate-plan.md`](./gate-plan.md)，决策结论见 [`decisions.md`](./decisions.md)。
 > 本文只回答三件事：**现在到哪、哪些已核实、下一步做什么。**
 
-最后更新：2026-12-04
+最后更新：2026-12-06
 
 ---
 
 ## 0. 30 秒摘要
 
-Win10 支持尚未开始实现，**仓库内没有任何相关代码**。已完成的是机制设计：把"Win10 适配"变成"能力契约 + 构建期阻断"，地板锁在 **17763**，分 Tier A/B/C，四道闸门 `imports` / `surface` / `probe` / `ledger`。
+Win10 支持已完成第 1–3 步的**静态部分**：地板锁文件、PE imports/delay-import 解析器、surface 收割脚本和构建闸门。地板声明为 **17763**（`provisional`，无探针证据），分 Tier A/B/C；探针与行为验证尚未开始。
 
-下一步最小闭环是第 1–3 步（见 §5），不依赖 VM、不依赖 CI。
+下一步是目标 OS 收割与第 4 步 lint（见 §5）；当前 surface 明确标记 `unharvested`，未宣称真机验证通过。
 
 ---
 
@@ -20,9 +20,9 @@ Win10 支持尚未开始实现，**仓库内没有任何相关代码**。已完�
 | 项 | 状态 |
 |---|---|
 | 设计文档 | 完成（README / gate-plan / decisions 三份） |
-| 实现代码 | **未开始**，仓库无 `platform/` 目录、无 `floor.lock.yaml` |
+| 实现代码 | **第 1–3 步静态部分完成**：`platform/floor.lock.json`、PE 解析器、收割脚本、`check-platform.ps1` 与构建接入 |
 | 探针 | 未编写 |
-| 收割产物 | 无 `os-surface.lock.json` |
+| 收割产物 | `os-surface.lock.json` 为 **unharvested**；收割脚本完成，真实目标 OS 数据待收割 |
 | 真机验证 | **零**。所有行为类结论均为 `experimental` 或 `assumed` |
 
 ---
@@ -94,14 +94,16 @@ confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimen
 
 ## 5. 下一步可执行动作（严格按依赖排序）
 
-| 步 | 产出 | 依赖 | 预计 |
-|---|---|---|---|
-| 1 | `platform/floor.lock.yaml` + 地板计算脚本 | 无 | 半天 |
-| 2 | 收割脚本 + `platform/os-surface.lock.json` | 一台目标版本机器（或先手工喂清单） | 1–2 天 |
-| 3 | 导入表检查器 + `tools/dev/check-platform.ps1`，挂在 `build-preview.ps1` 之前（开发期 warn，`CI=true` 时 fail） | 步 1、2 | 半天 |
-| 4 | lint 边界：`platform/` 外禁止裸 `DllImport` 与动态加载 | 步 3 | 1–2 天 |
-| 5 | 探针 + `behavior-matrix.yaml` + `debt.yaml` | 一台目标版本机器 | 3–5 天 |
-| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 |
+PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板和行为矩阵采用 JSON。
+
+| 步 | 产出 | 依赖 | 预计 | 状态 |
+|---|---|---|---|---|
+| 1 | `platform/floor.lock.json` + 地板计算（`tools/dev/check-platform.ps1`） | 无 | 半天 | 静态部分完成 |
+| 2 | 收割脚本 + `platform/os-surface.lock.json` | 实际收割需一台目标版本机器 | 1–2 天 | 静态部分完成；锁文件 unharvested，待真机收割 |
+| 3 | PE 导入表检查器 + `tools/dev/check-platform.ps1`，接入 `build-preview.ps1` 的打包回执之前（开发期 warn，`CI=true` 时 fail；可用 `-SkipPlatformCheck`） | 步 1、2 | 半天 | 静态部分完成 |
+| 4 | lint 边界：`platform/` 外禁止裸 `DllImport` 与动态加载 | 步 3 | 1–2 天 | 未开始 |
+| 5 | 探针 + `behavior-matrix.json` + `debt.json` | 一台目标版本机器 | 3–5 天 | 未开始 |
+| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 未开始 |
 
 ### 5.1 第 1 步可以直接落地的现成入口
 
@@ -144,7 +146,7 @@ confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimen
 | 风险 | 说明 |
 |---|---|
 | 行为类结论全为推断 | 无真机验证，Tier B 承诺必须在文档与安装器里相应收敛 |
-| Evergreen 地板漂移 | WebView2 随 Edge 更新可能抬高下限，`floor.lock.yaml` 需 `drift_check: monthly` |
+| Evergreen 地板漂移 | WebView2 随 Edge 更新可能抬高下限，`floor.lock.json` 需 `drift_check: monthly` |
 | 采样有偏 | 愿意提交报告的机器通常是"被折腾过"的，需用 `system_fingerprint` 分层 |
 
 ---
