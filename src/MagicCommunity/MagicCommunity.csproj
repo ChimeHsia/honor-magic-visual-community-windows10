@@ -12,6 +12,9 @@
     <ApplicationIcon>../../assets/community/application.ico</ApplicationIcon>
     <TransitionFramesDirectory Condition="'$(TransitionFramesDirectory)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\transition-frames-hd</TransitionFramesDirectory>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(CommunityPreview)' == 'true'">
+    <DefineConstants>$(DefineConstants);COMMUNITY_PREVIEW</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="../../platform/behavior-matrix.json;../../platform/debt.json;../../platform/debt.schema.json" LogicalName="Platform.%(Filename)%(Extension)" />
     <Resource Include="../../assets/community/update-app-icon-transparent.png" Link="UpdateIcon.png" />

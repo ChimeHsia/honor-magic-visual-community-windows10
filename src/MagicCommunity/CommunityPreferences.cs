@@ -19,6 +19,8 @@ public sealed class CommunityPreferences
     public bool ShowPages{get;set;}=true;
     public bool FadePages{get;set;}=true;
     public bool WindowAnimations{get;set;}=true;
+    [System.Text.Json.Serialization.JsonPropertyName("glassPreview")]
+    public bool GlassPreview{get;set;}=false;
     public bool ReduceOnBatterySaver{get;set;}=true;
     public bool FolderAnimations{get;set;}=true;
     public bool DockDissolve{get;set;}=false;
@@ -26,7 +28,7 @@ public sealed class CommunityPreferences
     public NotificationPlacementPreferences NotificationPlacement{get;set;}=new();
     private CommunityPreferences Normalize(){NotificationPlacement??=new();NotificationPlacement.Normalize();return this;}
     public static CommunityPreferences Load(string root){try{string path=Path.Combine(root,"data/ui-preferences.json");if(!File.Exists(path)||new FileInfo(path).Length>16384)return new();return (JsonSerializer.Deserialize<CommunityPreferences>(File.ReadAllText(path))??new()).Normalize();}catch(Exception e)when(e is IOException or JsonException or UnauthorizedAccessException){return new();}}
-    public void Save(AppController controller){if(controller.Store.ReadOnly)throw new InvalidOperationException("当前配置为只读。");StateStore.AtomicWrite(Path.Combine(controller.Root,"data/ui-preferences.json"),JsonSerializer.Serialize(Normalize()),null);controller.SetStatus("界面设置已保存。");}
+    public void Save(AppController controller){if(controller.Store.ReadOnly)throw new InvalidOperationException("当前配置为只读。");StateStore.AtomicWrite(Path.Combine(controller.Root,"data/ui-preferences.json"),JsonSerializer.Serialize(Normalize()),null);GlassPreviewPreference.Configure(controller.Root);controller.SetStatus("界面设置已保存。");}
     public static (bool Saver,bool Plugged) Power(){GetSystemPowerStatus(out var p);return(saver??(p.Saver==1),p.Ac==1);}
     [StructLayout(LayoutKind.Sequential)]private struct PowerStatus{public byte Ac,Flag,Percent,Saver;public uint Life,Full;}
     [DllImport("kernel32.dll")]private static extern bool GetSystemPowerStatus(out PowerStatus p);

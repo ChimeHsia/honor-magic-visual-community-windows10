@@ -5,7 +5,11 @@ using System.Text.Json;
 namespace MagicCommunity;
 public sealed class AppController
 {
+#if COMMUNITY_PREVIEW
+    public const string Version = "0.5.1-preview";
+#else
     public const string Version = "0.5.1";
+#endif
     public bool DesktopActive { get; set; }
     public string PowerMode { get; internal set; }="暂不可用";
     public string Root { get; }
@@ -26,6 +30,7 @@ public sealed class AppController
     public AppController(string root)
     {
         Root = Path.GetFullPath(root);
+        GlassPreviewPreference.Configure(Root);
         Store = new(Path.Combine(Root, "data"));
         State = Store.Load();
         if(!Store.ReadOnly)DesktopFileChanges.Recover(Root,Store,State);
