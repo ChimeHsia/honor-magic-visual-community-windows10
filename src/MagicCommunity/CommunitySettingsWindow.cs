@@ -162,6 +162,7 @@ public sealed partial class CommunitySettingsWindow : CommunityWindow
             Row(keyboard,"Win+A 打开社区版控制中心",subtitle:"关闭时打开 Windows 快速设置",control:KeyboardToggle(true));
             var window=Group("窗口");Row(window,"窗口动画",control:Toggle(preferences.WindowAnimations,v=>preferences.WindowAnimations=v));Row(window,"大文件夹动效",control:Toggle(preferences.FolderAnimations,v=>preferences.FolderAnimations=v));Row(window,"Dock 消散动画",subtitle:"自动隐藏时原地消散，跟随窗口动画及节电设置",control:Toggle(preferences.DockDissolve,v=>preferences.DockDissolve=v));
         }else if(page=="外观"){
+            if(GlassPreviewPreference.IsPreview){var glassToggle=Toggle(preferences.GlassPreview,v=>preferences.GlassPreview=v);System.Windows.Automation.AutomationProperties.SetAutomationId(glassToggle,"glassPreview");System.Windows.Automation.AutomationProperties.SetName(glassToggle,"窗口磨砂与圆角");Row(Group("预览功能"),"窗口磨砂与圆角",subtitle:"仅应用于社区版窗口，可随时关闭",control:glassToggle);}
             var theme=Group("显示");Row(theme,"深色模式",subtitle:"与 Windows 及控制中心的显示与亮度同步",control:Toggle(NativeWpfTheme.Personalization("AppsUseLightTheme",1)==0,v=>NativeAppearanceSettings.SetDark(v)));
             NativeSettingsMotion.Reveal? mask=null;
             Row(theme,"透明顶栏",subtitle:"无全屏应用时移除底色",control:Toggle(preferences.TransparentToolbar,v=>{preferences.TransparentToolbar=v;mask?.SetVisible(v,MotionAllowed);}));

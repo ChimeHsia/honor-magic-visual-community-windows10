@@ -30,6 +30,7 @@ public static class Program
         try
         {
             if(args.Contains("--glass-demo"))return Platform.Effects.GlassDemo.Run(root,args);
+            if(args.Contains("--glass-wired-check"))return Platform.Effects.GlassWiredCheck.Run(root,args);
             if(args.Contains("--platform-decision-test")){StateStore.AtomicWrite(Path.GetFullPath(report??throw new ArgumentException("Missing --report")),JsonSerializer.Serialize(Platform.PlatformDecisionTests.Run(root),StateStore.Json),null);return 0;}
             if(args.Contains("--window-effects-test"))return Platform.Effects.NativeWindowEffectTests.RunCommand(root,args);
             if(args.Contains("--platform-probe")||args.Contains("--platform-probe-test"))return Platform.PlatformProbeCommand.Run(root,args);
