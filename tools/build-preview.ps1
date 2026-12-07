@@ -1,4 +1,4 @@
-﻿param([switch]$NativeSystem,[switch]$Activate,[switch]$BuildOnly,[ValidateSet('web','composition')][string]$DesktopRenderer='web',[string[]]$NativePopups,[switch]$SkipPlatformCheck)
+﻿param([switch]$NativeSystem,[switch]$Activate,[switch]$BuildOnly,[ValidateSet('web','composition')][string]$DesktopRenderer='web',[string[]]$NativePopups,[switch]$SkipPlatformCheck,[switch]$Preview)
 $ErrorActionPreference='Stop'
 $projectRoot=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 . (Join-Path $PSScriptRoot 'file-hash.ps1')
@@ -7,8 +7,12 @@ $popupLedger=Get-Content -LiteralPath (Join-Path $projectRoot 'resources/native-
 $popupAliases=@{};$popupSupported=@();foreach($identity in $popupLedger.entries){if($identity.scope -eq 'public'){$popupAliases[$identity.legacy]=$identity.canonical;$popupAliases[$identity.canonical]=$identity.canonical;$popupSupported+=$identity.canonical}}
 if(-not $PSBoundParameters.ContainsKey('NativePopups')){$NativePopups=$popupSupported}
 $NativePopups=@($NativePopups|ForEach-Object {if(-not $popupAliases.ContainsKey($_)){throw ('Unknown native popup identity: '+$_)};$popupAliases[$_]}|Select-Object -Unique)
-$sourceVersion=Select-String -LiteralPath 'src/MagicCommunity/AppController.cs' -Pattern 'const string Version = "([^"]+)"'
-$version=$sourceVersion.Matches[0].Groups[1].Value
+$sourceVersions=@(Select-String -LiteralPath 'src/MagicCommunity/AppController.cs' -Pattern 'const string Version = "([^"]+)"'|ForEach-Object{$_.Matches[0].Groups[1].Value})
+$previewVersions=@($sourceVersions|Where-Object{$_ -match '-preview'})
+$releaseVersions=@($sourceVersions|Where-Object{$_ -notmatch '-preview'})
+# The source carries one constant per build mode; pick the one this build actually compiles.
+if($Preview){if($previewVersions.Count -ne 1){throw 'Preview build requires exactly one -preview version constant.'};$version=$previewVersions[0]}
+else{if($releaseVersions.Count -ne 1){throw 'Release build requires exactly one non-preview version constant.'};$version=$releaseVersions[0]}
 if($version -notmatch '^\d+\.\d+\.\d+(?:-preview\.\d+)?$'){throw 'Invalid source version.'}
 if($BuildOnly -and $Activate){throw 'BuildOnly cannot activate a version.'}
 $destination=[IO.Path]::GetFullPath((Join-Path $projectRoot "versions/$version"))
@@ -18,9 +22,10 @@ $env:DOTNET_CLI_HOME=Join-Path $projectRoot 'tools/dotnet-home'
 $env:DOTNET_SKIP_FIRST_TIME_EXPERIENCE='1';$env:DOTNET_CLI_TELEMETRY_OPTOUT='1';$env:DOTNET_NOLOGO='1';$env:DOTNET_ADD_GLOBAL_TOOLS_TO_PATH='0'
 $runtime=Join-Path $projectRoot 'tools/dotnet/dotnet.exe'
 if (-not (Test-Path -LiteralPath $runtime)) { throw '缺少项目工具链，先运行 tools/bootstrap_dotnet.py。' }
+$env:MAGIC_VERSION=$version
 node 'widgets/desktop/build.mjs'
 if ($LASTEXITCODE -ne 0) { throw '桌面 Widget 构建失败，未更新入口。' }
-& $runtime publish 'src/MagicCommunity/MagicCommunity.csproj' -c Release --no-restore -o $destination --nologo
+& $runtime publish 'src/MagicCommunity/MagicCommunity.csproj' -c Release --no-restore -o $destination --nologo "-p:CommunityPreview=$($Preview.IsPresent.ToString().ToLowerInvariant())"
 if ($LASTEXITCODE -ne 0) { throw '构建失败，未更新入口。' }
 & (Join-Path $PSScriptRoot 'build-desktop-guard.ps1') -OutputDirectory $destination
 if ($LASTEXITCODE -ne 0) { throw '桌面恢复守护构建失败，未更新入口。' }
