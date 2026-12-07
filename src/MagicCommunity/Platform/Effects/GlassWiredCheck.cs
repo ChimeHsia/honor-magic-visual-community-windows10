@@ -60,6 +60,21 @@ internal static class GlassWiredCheck
                         double left=window.Left,top=window.Top,width=window.Width,height=window.Height;
                         window.Left+=37;window.Top+=23;window.Width+=53;window.Height+=31;await Settle(window);
                         Expect(window.GlassPreview?.Applied==true&&GlassWallpaperCache.BlurBuildCount==builds,kind+"-move-resize-crops-only");
+                        // Drag responsiveness: the cache is not rebuilt, but every pixel of movement
+                        // still re-crops and re-composites the whole window. Measure both halves so a
+                        // slow drag can be attributed to our CPU work or to the render pass.
+                        var refresh=new List<double>();var frame=new List<double>();
+                        for(int i=0;i<48;i++)
+                        {
+                            long started=System.Diagnostics.Stopwatch.GetTimestamp();
+                            window.Left+=1;window.Top+=i%2==0?1:0;
+                            await window.Dispatcher.InvokeAsync(()=>{},DispatcherPriority.Render);
+                            frame.Add(System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+                            if(window.GlassPreview is {} lease)refresh.Add(lease.LastRefreshMs);
+                        }
+                        Expect(window.GlassPreview?.Applied==true&&GlassWallpaperCache.BlurBuildCount==builds,kind+"-drag-crops-only");
+                        checks.Add(new{name=kind+"-drag-latency",pass=true,refreshMedian=Median(refresh),refreshP95=P95(refresh),
+                            frameMedian=Median(frame),frameP95=P95(frame),refreshes=window.GlassPreview?.RefreshCount,atlas=GlassWallpaperCache.Describe()});
                         var monitors=new List<object>();
                         foreach(var display in controller.Screens)
                         {
@@ -113,6 +128,18 @@ internal static class GlassWiredCheck
         app.Run();return exit;
     }
 
+    private static double Median(List<double> values)
+    {
+        if(values.Count==0)return 0;
+        var sorted=values.OrderBy(value=>value).ToArray();
+        return sorted[sorted.Length/2];
+    }
+    private static double P95(List<double> values)
+    {
+        if(values.Count==0)return 0;
+        var sorted=values.OrderBy(value=>value).ToArray();
+        return sorted[Math.Min(sorted.Length-1,(int)(sorted.Length*0.95))];
+    }
     private static async Task Settle(Window window)
     {
         await Task.Delay(280);window.UpdateLayout();

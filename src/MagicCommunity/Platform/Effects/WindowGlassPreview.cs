@@ -22,6 +22,9 @@ internal sealed class WindowGlassPreview : IDisposable
     private (int X,int Y,int W,int H,uint Dpi,WindowState State,object Atlas,Brush Ink)? lastGeometry;
     internal bool Applied { get; private set; }
     internal string? Failure { get; private set; }
+    // Diagnostics only: wall time of the last Refresh, and how many real refreshes ran.
+    internal double LastRefreshMs { get; private set; }
+    internal int RefreshCount { get; private set; }
     // Set only by the explicit wired-window verification command.
     internal static string? InjectFailure;
 
@@ -52,6 +55,7 @@ internal sealed class WindowGlassPreview : IDisposable
     {
         if(disposed||refreshing||failed)return;
         refreshing=true;
+        long started=System.Diagnostics.Stopwatch.GetTimestamp();
         try
         {
             if(window.WindowState==WindowState.Minimized){Restore();return;}
@@ -68,15 +72,18 @@ internal sealed class WindowGlassPreview : IDisposable
             if(width<=0||height<=0){Restore();return;}
             var geometry=(origin.X,origin.Y,(int)width,(int)height,dpi,window.WindowState,(object)atlas,window.Foreground);
             if(Applied&&root==content&&lastGeometry==geometry)return;
-            var image=new ImageBrush(atlas.Image){ViewboxUnits=BrushMappingMode.Absolute,Viewbox=new Rect(origin.X-atlas.Bounds.Left,origin.Y-atlas.Bounds.Top,width,height),Stretch=Stretch.Fill,TileMode=TileMode.None};
-            // Keep the original theme's text contrast. The existing blur supplies tint and grain;
-            // this theme wash preserves light-window legibility without changing any controls.
-            var group=new DrawingGroup();
-            group.Children.Add(new GeometryDrawing(image,null,new RectangleGeometry(new Rect(0,0,1,1))));
-            // No white wash: the blur already supplies tint and grain, and a 64% white overlay
-            // turned every light window into flat grey and destroyed the material it was meant
-            // to protect.
-            var material=new DrawingBrush(group){Stretch=Stretch.Fill};material.Freeze();
+            // The cache holds a blurred image at 1/Scale of native size. Cropping it in its own
+            // pixels is the whole point: a drag moves a small texel window instead of resampling
+            // a full-resolution texture every frame, and the stretch is invisible because the
+            // source has no detail left at that frequency.
+            double scale=atlas.Scale;
+            var material=new ImageBrush(atlas.Image){ViewboxUnits=BrushMappingMode.Absolute,
+                Viewbox=new Rect((origin.X-atlas.Bounds.Left)*scale,(origin.Y-atlas.Bounds.Top)*scale,width*scale,height*scale),
+                Stretch=Stretch.Fill,TileMode=TileMode.None};
+            // One frozen ImageBrush is enough: Fill maps the cropped viewbox onto the whole client
+            // area, so the DrawingGroup wrapper that used to sit here only added allocations per
+            // frame. The blur already supplies tint and grain.
+            material.Freeze();
             if(root!=content){Restore();root=content;rootBackground=content is Panel?Panel.BackgroundProperty:content is Border?Border.BackgroundProperty:content is Control?Control.BackgroundProperty:null;}
             if(rootBackground is null)throw new InvalidOperationException("Unsupported root surface.");
             // Rounded corners are deliberately not applied. Clipping the window with SetWindowRgn
@@ -85,14 +92,18 @@ internal sealed class WindowGlassPreview : IDisposable
             // clipping caused. Real rounding needs a fully self-drawn window frame, not a region.
             Override(window,Control.BackgroundProperty,material);
             Override(content,rootBackground,Brushes.Transparent);
-            Applied=true;lastGeometry=geometry;
+            Applied=true;lastGeometry=geometry;RefreshCount++;
         }
         catch(Exception error)
         {
             failed=true;Failure=error.ToString();Restore();
             System.Diagnostics.Trace.WriteLine("Window glass preview rolled back: "+Failure);
         }
-        finally { refreshing=false; }
+        finally
+        {
+            LastRefreshMs=System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMilliseconds;
+            refreshing=false;
+        }
     }
 
     private static void Override(UIElement target,DependencyProperty property,Brush brush)

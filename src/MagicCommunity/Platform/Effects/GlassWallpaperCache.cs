@@ -10,9 +10,12 @@ namespace MagicCommunity.Platform.Effects;
 // One physical-pixel atlas per wallpaper/display configuration; movement only changes Viewbox.
 internal static class GlassWallpaperCache
 {
-    internal sealed record Atlas(BitmapSource Image,Rect Bounds);
+    internal sealed record Atlas(BitmapSource Image,Rect Bounds,double Scale);
     private static Atlas? cached;
     internal static int BlurBuildCount { get; private set; }
+    internal static string Describe() => cached is null?"none":
+        $"{cached.Image.PixelWidth}x{cached.Image.PixelHeight} {cached.Image.Format} "
+        +$"{(long)cached.Image.PixelWidth*cached.Image.PixelHeight*cached.Image.Format.BitsPerPixel/8/1024}KB";
     internal static void Invalidate() => cached=null;
     internal static Atlas Get()
     {
@@ -66,8 +69,8 @@ internal static class GlassWallpaperCache
                 }
             }
             var background=new RenderTargetBitmap((int)bounds.Width,(int)bounds.Height,96,96,PixelFormats.Pbgra32);background.Render(visual);background.Freeze();
-            var blurred=SelfDrawnGlass.Render(background);BlurBuildCount++;
-            return cached=new(blurred,bounds);
+            var (blurred,scale)=SelfDrawnGlass.RenderLowRes(background);BlurBuildCount++;
+            return cached=new(blurred,bounds,scale);
         }
         finally { Marshal.FinalReleaseComObject(api); }
     }

@@ -65,6 +65,38 @@ public static class SelfDrawnGlass
         return Freeze(width, height, pixels);
     }
 
+    /// <summary>Same blur, kept at 1/reduction. A blurred image carries no detail finer than
+    /// the blur radius, so upsampling it back to native pixels buys nothing and costs the
+    /// texture budget on every frame: the brush stretches the small image itself, which is
+    /// where a drag spends its time. Returns the scale the caller needs to map native
+    /// coordinates into the cached pixels.</summary>
+    public static (BitmapSource Image, double Scale) RenderLowRes(BitmapSource background, int reduction = 8)
+    {
+        if (reduction < 2 || reduction > 32) throw new ArgumentOutOfRangeException(nameof(reduction));
+        int width = background.PixelWidth, height = background.PixelHeight;
+        int smallWidth = Math.Max(1, width / reduction), smallHeight = Math.Max(1, height / reduction);
+        var scaled = new TransformedBitmap(background, new ScaleTransform((double)smallWidth / width, (double)smallHeight / height));
+        var format = new FormatConvertedBitmap(scaled, PixelFormats.Bgr32, null, 0);
+        byte[] small = new byte[smallWidth * smallHeight * 4], scratch = new byte[small.Length];
+        format.CopyPixels(small, smallWidth * 4, 0);
+        for (int pass = 0; pass < 3; pass++) {
+            Box(small, scratch, smallWidth, smallHeight, true);
+            Box(scratch, small, smallWidth, smallHeight, false);
+        }
+        uint noise = 0x19641207;
+        for (int i = 0; i < small.Length; i += 4) {
+            noise ^= noise << 13; noise ^= noise >> 17; noise ^= noise << 5;
+            // One step of grain instead of two: at this scale the brush interpolates each texel
+            // over 8x8 native pixels, so a wider range would read as blocky noise rather than film.
+            int grain = (int)(noise % 3) - 1;
+            small[i] = (byte)Math.Clamp((small[i] * 158 + 31 * 98) / 256 + grain, 0, 255);
+            small[i + 1] = (byte)Math.Clamp((small[i + 1] * 158 + 25 * 98) / 256 + grain, 0, 255);
+            small[i + 2] = (byte)Math.Clamp((small[i + 2] * 158 + 20 * 98) / 256 + grain, 0, 255);
+            small[i + 3] = 255;
+        }
+        return (Freeze(smallWidth, smallHeight, small), (double)smallWidth / width);
+    }
+
     private static void Box(byte[] source, byte[] destination, int width, int height, bool horizontal)
     {
         const int radius = 2;

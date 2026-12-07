@@ -63,3 +63,6 @@
 
 # Agent workspace notes (session memory), not project source.
 /.workbuddy/
+
+# Startup capability snapshot: written on every launch, machine specific.
+/capability-report.json
