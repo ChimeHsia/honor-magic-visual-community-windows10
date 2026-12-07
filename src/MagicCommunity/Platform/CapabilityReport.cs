@@ -1,7 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json.Serialization;
 
 namespace MagicCommunity.Platform;
@@ -9,7 +6,7 @@ namespace MagicCommunity.Platform;
 public enum PlatformTier { A, B, C }
 public enum CapabilityKind { Cosmetic, Functional }
 public enum CapabilityState { Unimplemented, Stub, Implemented, Sampled, Verified }
-public enum CapabilityConfidence { Verified, Experimental, Assumed }
+public enum CapabilityConfidence { Verified, Experimental, Assumed, Sampled }
 
 // Null fingerprint flags mean unobserved, not a clean shell/signature result.
 public sealed record OsIdentity
@@ -19,22 +16,19 @@ public sealed record OsIdentity
     public string Architecture {get;}
     public bool? ShellReplaced {get;}
     public bool? UnsignedModulesLoaded {get;}
-    public string Fingerprint {get;}
     [JsonConstructor]
     public OsIdentity(int build,int ubr,string architecture,bool? shellReplaced=null,bool? unsignedModulesLoaded=null)
     {
         if(build<0||ubr<0||string.IsNullOrWhiteSpace(architecture))throw new ArgumentException("Invalid OS identity.");
         Build=build;Ubr=ubr;Architecture=architecture.Trim().ToLowerInvariant();ShellReplaced=shellReplaced;UnsignedModulesLoaded=unsignedModulesLoaded;
-        string Flag(bool? value)=>value.HasValue?(value.Value?"true":"false"):"unknown";
-        string canonical=string.Join("|",build.ToString(CultureInfo.InvariantCulture),ubr.ToString(CultureInfo.InvariantCulture),Architecture,Flag(shellReplaced),Flag(unsignedModulesLoaded));
-        Fingerprint=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical))).ToLowerInvariant();
     }
 }
 
 public sealed record CapabilityRow(string Id,CapabilityKind Kind,PlatformTier Tier,CapabilityState State,
-    CapabilityConfidence Confidence,string Source,string? Fallback,DateOnly ReviewBy,string? Reason=null);
+    CapabilityConfidence Confidence,string Source,string? Fallback,DateOnly ReviewBy,string? Reason=null,CapabilityEvidence? Evidence=null);
 public sealed record FallbackScheme(string Id,ImmutableArray<string> Capabilities,string Source,bool FunctionalVerified=false);
-public sealed record CapabilityEvidence(string Id,bool? Available,string Source);
+public sealed record CapabilityEvidence(string Id,bool? Available,string Source,string Confidence="experimental",
+    DateTimeOffset? CollectedAt=null,string? Fingerprint=null);
 public sealed record CapabilityOverride(string Id,string FlagId,DateOnly Expires);
 public sealed record CapabilityAttempt(string Capability,int Build,int Ubr,bool Attempted,string Result,string? FallbackUsed);
 
@@ -49,7 +43,7 @@ public sealed record CapabilityReport
     public ImmutableArray<CapabilityOverride> Overrides {get;}
     public bool PreviewChannel {get;}
     public DateOnly EvaluatedOn {get;}
-    public string Scope=>"Contract snapshot only; OS behavior not probed; legacy call paths unchanged.";
+    public string Scope=>"Contract snapshot; optional single-host sampled observations, not certification; legacy call paths unchanged.";
     public CapabilityReport(OsIdentity os,PlatformTier tier,IEnumerable<CapabilityRow> capabilities,
         IEnumerable<FallbackScheme> fallbackSchemes,IEnumerable<CapabilityEvidence>? evidence=null,
         IEnumerable<CapabilityOverride>? overrides=null,bool previewChannel=false,DateOnly evaluatedOn=default)

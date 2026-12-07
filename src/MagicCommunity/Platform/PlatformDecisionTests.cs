@@ -45,7 +45,7 @@ internal static class PlatformDecisionTests
                 var preview=Fixture(report.Os.Build,row.Tier,overrides:[new(row.Id,"fixture."+row.Id,today.AddDays(1))],preview:true);
                 var opted=PlatformDecision.Resolve(preview,new(row.Id));
                 if(row.Confidence==CapabilityConfidence.Assumed)Expect(opted is PlatformAction.Unsupported {Reason:"confidence_assumed"},"Assumed row escaped");
-                else if(row.Confidence==CapabilityConfidence.Experimental&&row.Kind==CapabilityKind.Cosmetic&&row.Fallback is not null)
+                else if(row.Confidence is CapabilityConfidence.Experimental or CapabilityConfidence.Sampled&&row.Kind==CapabilityKind.Cosmetic&&row.Fallback is not null)
                     Expect(opted is PlatformAction.ExperimentalOptIn {OnFailure:PlatformAction.Fallback},"Cosmetic row lacks safe opt-in");
                 else Expect(opted is not PlatformAction.Native,"Unverified native path");
             });
@@ -110,18 +110,21 @@ internal static class PlatformDecisionTests
             Expect(PlatformDecision.Resolve(safe,new(row.Id,true)) is PlatformAction.ExperimentalOptIn,"Certified fixture fallback rejected");
             Expect(PlatformDecision.CompleteExperimental(safe,new(row.Id,true),false).Action is PlatformAction.Fallback,"Functional failure lost certified fixture fallback");
         });
-        Check("identity-fingerprint-stability-and-unknown-bias",()=>{
+        Check("identity-value-stability-and-unknown-bias",()=>{
             var os=new OsIdentity(17763,123,"X64");
-            Expect(os.Fingerprint==new OsIdentity(17763,123,"x64").Fingerprint,"Unstable hash");
-            Expect(new[]{new OsIdentity(18363,123,"x64"),new OsIdentity(17763,124,"x64"),new OsIdentity(17763,123,"arm64"),new OsIdentity(17763,123,"x64",false),new OsIdentity(17763,123,"x64",null,false)}.All(x=>x.Fingerprint!=os.Fingerprint),"Fingerprint omitted OS/bias fields");
+            Expect(os==new OsIdentity(17763,123,"x64"),"Unstable identity normalization");
+            Expect(new[]{new OsIdentity(18363,123,"x64"),new OsIdentity(17763,124,"x64"),new OsIdentity(17763,123,"arm64"),new OsIdentity(17763,123,"x64",false),new OsIdentity(17763,123,"x64",null,false)}.All(x=>x!=os),"Identity omitted OS/bias fields");
             Expect(os.ShellReplaced is null&&os.UnsignedModulesLoaded is null,"Unknown bias claimed clean");
+            Expect(!JsonSerializer.SerializeToElement(os,json).TryGetProperty("fingerprint",out _),"A second identity hash was emitted");
         });
         Check("evidence-import-cannot-certify-and-rejects-other-os",()=>{
             var report=Fixture(19045,PlatformTier.B);
-            string Evidence(string fingerprint)=>Serialize(new{schema_version=1,fingerprint,capabilities=new[]{new CapabilityEvidence(Row().Id,true,"fixture")}});
-            var evidence=PlatformProbe.ReadEvidence(Evidence(report.Os.Fingerprint),report.Os,contract);
+            var now=new DateTimeOffset(2026,12,7,0,0,0,TimeSpan.Zero);
+            var snapshot=PlatformProbeTests.SyntheticSnapshot(report.Os,contract,now);
+            string Evidence(string fingerprint)=>Serialize(snapshot with{Fingerprint=fingerprint});
+            var evidence=PlatformProbe.ReadEvidence(Evidence(snapshot.Fingerprint),report.Os,contract,snapshot.Fingerprint,now);
             Expect(PlatformDecision.Resolve(Fixture(19045,PlatformTier.B,evidence:evidence),new(Row().Id)) is PlatformAction.Unsupported,"Imported evidence certified native");
-            Rejected(()=>PlatformProbe.ReadEvidence(Evidence("different-os"),report.Os,contract),"Wrong fingerprint accepted");
+            Rejected(()=>PlatformProbe.ReadEvidence(Evidence("different-os"),report.Os,contract,snapshot.Fingerprint,now),"Wrong fingerprint accepted");
         });
         Check("override-file-validation",()=>{
             string input=Serialize(new{caps=new{@override=new[]{new CapabilityOverride(Row().Id,"preview.material",today.AddDays(1))}}});

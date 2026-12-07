@@ -31,6 +31,7 @@ public static class Program
         {
             if(args.Contains("--platform-decision-test")){StateStore.AtomicWrite(Path.GetFullPath(report??throw new ArgumentException("Missing --report")),JsonSerializer.Serialize(Platform.PlatformDecisionTests.Run(root),StateStore.Json),null);return 0;}
             if(args.Contains("--window-effects-test"))return Platform.Effects.NativeWindowEffectTests.RunCommand(root,args);
+            if(args.Contains("--platform-probe")||args.Contains("--platform-probe-test"))return Platform.PlatformProbeCommand.Run(root,args);
             if(args.Contains("--installed-desktop")){
                 if(args.Contains("--configure-installation")&&Win32Installation.IsUnpackaged&&!Win32Installation.Configure())return 0;
                 string? installedRoot=InstalledDesktop.Resolve();

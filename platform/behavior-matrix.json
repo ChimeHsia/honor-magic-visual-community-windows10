@@ -26,11 +26,19 @@
       "id": "dwm_backdrop_accepted",
       "kind": "cosmetic",
       "tier": "B",
-      "state": "implemented",
-      "confidence": "experimental",
+      "state": "sampled",
+      "confidence": "sampled",
       "source": "src/MagicCommunity/NativeWindowMaterial.cs",
       "fallback": "neutral-window",
-      "review_by": "2027-03-07"
+      "review_by": "2027-03-07",
+      "evidence": {
+        "id": "dwm_backdrop_accepted",
+        "available": false,
+        "source": "tier-b-single-fingerprint",
+        "confidence": "sampled",
+        "collected_at": "2026-12-07T10:09:29.5723171+00:00",
+        "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1"
+      }
     },
     {
       "id": "dwm_backdrop_accepted",
@@ -56,11 +64,19 @@
       "id": "dwm_dark_titlebar_attr",
       "kind": "cosmetic",
       "tier": "B",
-      "state": "implemented",
-      "confidence": "experimental",
+      "state": "sampled",
+      "confidence": "sampled",
       "source": "src/MagicCommunity/CommunitySettingsWindow.cs",
       "fallback": "neutral-window",
-      "review_by": "2027-03-07"
+      "review_by": "2027-03-07",
+      "evidence": {
+        "id": "dwm_dark_titlebar_attr",
+        "available": true,
+        "source": "tier-b-single-fingerprint",
+        "confidence": "sampled",
+        "collected_at": "2026-12-07T10:09:29.5723171+00:00",
+        "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1"
+      }
     },
     {
       "id": "dwm_dark_titlebar_attr",
@@ -146,11 +162,19 @@
       "id": "webview2_available",
       "kind": "functional",
       "tier": "B",
-      "state": "implemented",
-      "confidence": "experimental",
+      "state": "sampled",
+      "confidence": "sampled",
       "source": "widgets/desktop/grid-src.js; docs/win10-support/HANDOVER.md#3",
       "fallback": null,
-      "review_by": "2027-03-07"
+      "review_by": "2027-03-07",
+      "evidence": {
+        "id": "webview2_available",
+        "available": true,
+        "source": "tier-b-single-fingerprint",
+        "confidence": "sampled",
+        "collected_at": "2026-12-07T10:09:29.5723171+00:00",
+        "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1"
+      }
     },
     {
       "id": "webview2_available",

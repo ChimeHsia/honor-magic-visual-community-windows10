@@ -1,45 +1,33 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Text.Json;
-using Microsoft.Win32;
 
 namespace MagicCommunity.Platform;
 
 public static class PlatformProbe
 {
-    // Identity collection only. No capability API calls, shell changes, module loads or behavioral probes.
-    // capabilities.json: {"schema_version":1,"fingerprint":"...","capabilities":[{"id":"...","available":true,"source":"..."}]}
+    // Local only reads identity plus an existing snapshot; it never starts the collector implicitly.
+    // capabilities.json follows platform/capabilities.schema.json and expires after 30 days.
     // caps.override.json: {"caps":{"override":[{"id":"...","flag_id":"...","expires":"2027-01-01"}]}}
     // Preview eligibility comes from the compiled version, never from these input files.
     public static CapabilityReport Local(string? root=null,bool previewChannel=false)
     {
-        using var version=Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion")??throw new InvalidDataException("Missing Windows identity.");
-        int build=int.Parse(Convert.ToString(version.GetValue("CurrentBuildNumber"),CultureInfo.InvariantCulture)??throw new InvalidDataException("Missing Windows build."),CultureInfo.InvariantCulture);
-        int ubr=Convert.ToInt32(version.GetValue("UBR")??throw new InvalidDataException("Missing Windows UBR."),CultureInfo.InvariantCulture);
-        var os=new OsIdentity(build,ubr,RuntimeInformation.OSArchitecture.ToString());
+        var (os,fingerprint)=PlatformCapabilityCollector.Identity();
         var contract=PlatformContract.Embedded();var date=DateOnly.FromDateTime(DateTime.UtcNow);
         contract.ValidateDebt(PlatformContract.EmbeddedText("debt.json"),date);
-        var tier=build>=22000?PlatformTier.A:build>=17763?PlatformTier.B:PlatformTier.C;
+        var tier=os.Build>=22000?PlatformTier.A:os.Build>=17763?PlatformTier.B:PlatformTier.C;
         var evidence=ImmutableArray<CapabilityEvidence>.Empty;
         if(root is not null&&File.Exists(Path.Combine(root,"capabilities.json")))
-            evidence=ReadEvidence(File.ReadAllText(Path.Combine(root,"capabilities.json")),os,contract);
+            evidence=ReadEvidence(File.ReadAllText(Path.Combine(root,"capabilities.json")),os,contract,fingerprint.Id,DateTimeOffset.UtcNow);
         var overrides=ImmutableArray<CapabilityOverride>.Empty;
         if(root is not null&&File.Exists(Path.Combine(root,"caps.override.json")))
             overrides=ReadOverrides(File.ReadAllText(Path.Combine(root,"caps.override.json")),previewChannel,contract,date);
         // File evidence is observational: it cannot upgrade matrix confidence or select a new tier.
         return new(os,tier,contract.Rows.Where(r=>r.Tier==tier),contract.FallbackSchemes,evidence,overrides,previewChannel,date);
     }
-    public static ImmutableArray<CapabilityEvidence> ReadEvidence(string json,OsIdentity expected,PlatformContract contract)
-    {
-        using var document=JsonDocument.Parse(json);var root=document.RootElement;
-        if(root.GetProperty("schema_version").GetInt32()!=1||root.GetProperty("fingerprint").GetString()!=expected.Fingerprint)
-            throw new InvalidDataException("capabilities.json must match this exact OS fingerprint.");
-        var result=root.GetProperty("capabilities").Deserialize<ImmutableArray<CapabilityEvidence>>(PlatformContract.Json);
-        if(result.IsDefault||result.Select(e=>e.Id).Distinct(StringComparer.Ordinal).Count()!=result.Length||result.Any(e=>!contract.Rows.Any(r=>r.Id==e.Id)||string.IsNullOrWhiteSpace(e.Source)))throw new InvalidDataException("Invalid capability evidence.");
-        return result;
-    }
+    public static ImmutableArray<CapabilityEvidence> ReadEvidence(string json,OsIdentity expected,PlatformContract contract,
+        string expectedSystemFingerprint,DateTimeOffset now)=>CapabilitySnapshotValidation.Evidence(
+            CapabilitySnapshotValidation.Read(json,expected,expectedSystemFingerprint,contract,now));
     public static ImmutableArray<CapabilityOverride> ReadOverrides(string json,bool previewChannel,PlatformContract contract,DateOnly today)
     {
         using var document=JsonDocument.Parse(json);

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Read-only Tier B single-host capability snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "os_identity", "system_fingerprint", "fingerprint", "collected_at", "capabilities", "topology", "scope"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "os_identity": { "$ref": "#/$defs/osIdentity" },
+    "system_fingerprint": { "$ref": "#/$defs/systemFingerprint" },
+    "fingerprint": { "$ref": "#/$defs/hash" },
+    "collected_at": { "type": "string", "format": "date-time" },
+    "scope": { "type": "string", "minLength": 1 },
+    "capabilities": {
+      "type": "array", "minItems": 6, "maxItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "available", "state", "source", "confidence", "collected_at", "fingerprint", "scope", "details"],
+        "properties": {
+          "id": { "enum": ["dwm_backdrop_accepted", "dwm_dark_titlebar_attr", "taskbar_guard_hide_restore_roundtrip", "tray_capture_sees_icons", "webview2_available", "seelen_host_starts"] },
+          "available": { "type": ["boolean", "null"] },
+          "state": { "enum": ["sampled", "unimplemented"] },
+          "source": { "const": "tier-b-single-fingerprint" },
+          "confidence": { "enum": ["sampled", "experimental"] },
+          "collected_at": { "type": "string", "format": "date-time" },
+          "fingerprint": { "$ref": "#/$defs/hash" },
+          "scope": { "type": "string", "minLength": 1 },
+          "details": { "type": "object" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "available": { "type": "boolean" } } },
+            "then": { "properties": { "state": { "const": "sampled" }, "confidence": { "const": "sampled" } } },
+            "else": { "properties": { "state": { "const": "unimplemented" }, "confidence": { "const": "experimental" } } }
+          },
+          {
+            "if": { "properties": { "id": { "enum": ["taskbar_guard_hide_restore_roundtrip", "tray_capture_sees_icons", "seelen_host_starts"] } } },
+            "then": { "properties": { "available": { "type": "null" } } }
+          }
+        ]
+      }
+    },
+    "topology": {
+      "type": "object", "additionalProperties": false,
+      "required": ["layering", "layering_definition", "root_count", "handle_count", "max_depth", "class_counts", "windows", "truncated", "enumeration_status", "enumeration_error", "skipped_windows", "callback_error", "current_desktop", "enumeration_desktop", "current_desktop_enumeration_error", "input_desktop_error"],
+      "properties": {
+        "layering": { "enum": ["not_observed", "single_layer", "multi_layer"] },
+        "layering_definition": { "type": "string" },
+        "root_count": { "type": "integer", "minimum": 0 },
+        "handle_count": { "type": "integer", "minimum": 0 },
+        "max_depth": { "type": "integer", "minimum": 0 },
+        "class_counts": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "truncated": { "type": "boolean" },
+        "enumeration_status": { "type": "string" },
+        "enumeration_error": { "type": ["integer", "null"] },
+        "skipped_windows": { "type": "integer", "minimum": 0 },
+        "callback_error": { "type": ["string", "null"] },
+        "current_desktop": { "type": ["string", "null"] },
+        "enumeration_desktop": { "type": ["string", "null"] },
+        "current_desktop_enumeration_error": { "type": ["integer", "null"] },
+        "input_desktop_error": { "type": ["integer", "null"] },
+        "windows": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["handle", "parent", "class_name", "depth"],
+            "properties": {
+              "handle": { "type": "string" }, "parent": { "type": ["string", "null"] },
+              "class_name": { "type": "string" }, "depth": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "effectOsIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["build", "ubr", "edition"],
+      "properties": { "build": { "type": "integer" }, "ubr": { "type": "integer" }, "edition": { "type": "string" } }
+    },
+    "osIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["build", "ubr", "architecture", "shell_replaced", "unsigned_modules_loaded"],
+      "properties": {
+        "build": { "type": "integer", "minimum": 17763, "maximum": 21999 },
+        "ubr": { "type": "integer", "minimum": 0 },
+        "architecture": { "enum": ["x64", "x86", "arm64"] },
+        "shell_replaced": { "type": ["boolean", "null"] },
+        "unsigned_modules_loaded": { "type": ["boolean", "null"] }
+      }
+    },
+    "systemFingerprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "os_identity", "architecture", "configured_machine_shell", "configured_user_shell", "shell_replacement_assessment", "loaded_non_microsoft_signed_modules_assessment"],
+      "properties": {
+        "id": { "$ref": "#/$defs/hash" },
+        "os_identity": { "$ref": "#/$defs/effectOsIdentity" },
+        "architecture": { "type": "string" },
+        "configured_machine_shell": { "type": "string" },
+        "configured_user_shell": { "type": "string" },
+        "shell_replacement_assessment": { "type": "string" },
+        "loaded_non_microsoft_signed_modules_assessment": { "type": "string" }
+      }
+    }
+  },
+  "$comment": "Runtime validation additionally requires unique capability IDs, exact Effects system fingerprint and OS identity, per-row provenance equality, collected_at no older than 30 days, and no future timestamp beyond five minutes. No dependency on a JSON Schema library."
+}

@@ -43,6 +43,9 @@ public sealed record PlatformContract(int SchemaVersion,ImmutableArray<FallbackS
             if(row.State==CapabilityState.Stub&&string.IsNullOrWhiteSpace(row.Reason))throw new InvalidDataException("Stub requires reason.");
             if(row.Confidence==CapabilityConfidence.Assumed&&(row.State!=CapabilityState.Unimplemented||row.Fallback is not null))throw new InvalidDataException("Assumed requires unimplemented and null fallback.");
             if(row.State==CapabilityState.Verified&&row.Confidence!=CapabilityConfidence.Verified||row.Confidence==CapabilityConfidence.Verified&&row.State!=CapabilityState.Verified)throw new InvalidDataException("Verified state and confidence must agree.");
+            if(row.Confidence==CapabilityConfidence.Sampled&&(row.State!=CapabilityState.Sampled||row.Tier!=PlatformTier.B||
+                row.Evidence is not {Available:not null,Source:CapabilitySnapshotValidation.Source,Confidence:"sampled",CollectedAt:not null,Fingerprint:not null}||
+                row.Evidence.Id!=row.Id||row.Evidence.Fingerprint.Length!=64))throw new InvalidDataException("Sampled matrix row requires explicit Tier B observation provenance.");
             if(row.Fallback is not null&&!FallbackSchemes.Any(s=>s.Id==row.Fallback&&s.Capabilities.Contains(row.Id,StringComparer.Ordinal)))throw new InvalidDataException("Unregistered fallback.");
         }
     }

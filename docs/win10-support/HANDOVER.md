@@ -63,6 +63,10 @@ confidence 定义见 `gate-plan.md` §4.8：`verified` 真机证实 / `experimen
 | `CreateDesktopWindowTarget` 精确起始版本为 1809 | 用 `.winmd` 契约版本核对，或在 17763 上跑探针 |
 | Seelen/Tauri 宿主自身的 OS 下限 | 查 Rust `windows` crate 与 Tauri 版本要求 |
 
+### 2.4 19044 单机观测（2026-12-07，sampled）
+
+本机 Windows 10 IoT Enterprise 21H2 / `19044.7846` / `IoTEnterpriseS` / x64，复用 Effects 指纹 `35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1`。离屏且不可见 HWND 上，DWM 属性 38（值 2）返回 `0x80070057`；深色标题栏属性 20（值 1）返回 `0x00000000`，属性 19（值 1）返回 `0x80070057`，仅证实 API 接受/拒绝，未验像素。注册表与已安装 PE 头检出 WebView2 `158.0.4370.61` / x64，未启动 Runtime。仅这三条 B 档行获得 `sampled`（backdrop available=false，dark-titlebar/WebView2=true），无 verified 提升。当前执行线程位于隔离 desktop，通过只读输入桌面 `Default` 枚举取得真实拓扑：1 个 `Shell_TrayWnd` 根（`0x20018`），完整子树 24 个句柄、最大深度 3，`TrayNotifyWnd`/`SysPager` 各 1 个、`ToolbarWindow32` 共 3 个；本次跳过窗口 0、callback_error=null，仅支持结构前置条件；已检查注册位置和仓库指针未检出 Seelen，**未启动验证**。hide/restore 与图标采集未执行，相关行不提升。完整原始结果见根目录 `capabilities.json`；指纹不匹配或超过 30 天的证据拒绝使用，不能据此宣称 Tier B 兼容已完成。
+
 ---
 
 ## 3. 待验证清单（探针必须覆盖）
