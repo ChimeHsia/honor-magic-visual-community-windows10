@@ -264,6 +264,10 @@ public sealed class MainWindow : CommunityWindow
         var panel=new StackPanel{Margin=new(20)};
         panel.Children.Add(Text("渲染方式",18));panel.Children.Add(Text("本机默认使用软件渲染。切换后重新打开应用生效；可在真实拖拽体验中比较。",12,"#64748B"));
         var software=new CheckBox{Content="软件渲染",IsChecked=controller.State.SoftwareRendering,Margin=new(0,15,0,15),IsEnabled=!controller.Store.ReadOnly};panel.Children.Add(software);
+        // The full settings window - appearance, notifications, power, account - was only reachable
+        // from the desktop toolbar, which does not exist without the desktop host. Without this entry
+        // the preview switch inside it cannot be reached at all.
+        panel.Children.Add(Button("外观与更多设置",()=>{dialog.Close();var settings=new CommunitySettingsWindow(controller);settings.Navigate("外观");settings.Show();}));
         panel.Children.Add(Button("保存设置",()=>{controller.Change(s=>s.SoftwareRendering=software.IsChecked==true,"渲染设置已保存，重启应用后生效。");dialog.Close();}));
         panel.Children.Add(Button("打开数据与备份",()=>controller.OpenFolder("data")));
         panel.Children.Add(Button("打开反馈目录",()=>controller.OpenFolder("feedback")));

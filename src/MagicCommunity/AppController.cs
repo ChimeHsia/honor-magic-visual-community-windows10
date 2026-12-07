@@ -6,7 +6,7 @@ namespace MagicCommunity;
 public sealed class AppController
 {
 #if COMMUNITY_PREVIEW
-    public const string Version = "0.5.2-preview.1";
+    public const string Version = "0.5.2-preview.2";
 #else
     public const string Version = "0.5.1";
 #endif
