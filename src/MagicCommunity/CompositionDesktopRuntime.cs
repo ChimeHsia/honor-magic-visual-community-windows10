@@ -541,7 +541,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
                     }
                 }else await Send(await Execute(request));
             }
-        }catch(EndOfStreamException)when(preview&&previewBenchmarkComplete&&child is not null){
+        }catch(EndOfStreamException)when(preview&&child is not null){
             try{await child.WaitForExitAsync(stop.Token).WaitAsync(TimeSpan.FromSeconds(2));completedPreview=child.ExitCode==0;}catch(Exception e)when(e is not OutOfMemoryException){Record("runtime-end",new{error=e.Message});}
         }catch(Exception e)when(e is not OutOfMemoryException){if(!disposed)Record("runtime-end",new{error=e.Message});}
         finally{connected=false;if(!disposed)await ui.InvokeAsync(()=>{controller.Log("composition_transport_ended",new{backendPid=Environment.ProcessId,rendererPid=child?.Id,rendererExited=child?.HasExited,rendererExitCode=child is {HasExited:true}?child.ExitCode:(int?)null});bridge?.Dispose();Application.Current.Shutdown(completedPreview?0:1);});}
@@ -584,12 +584,12 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     public static int Preview(string root,string directory,int cycles,bool popupBenchmark=false)
     {
         directory=Path.GetFullPath(directory);root=Path.GetFullPath(root);
-        if(!File.Exists(Path.Combine(root,".git"))||!directory.StartsWith(Path.GetFullPath(Path.Combine(root,"artifacts","native-desktop-trial"))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||Directory.Exists(directory))throw new InvalidOperationException("请使用工作树内新的隔离预览目录。");
+        if(!(Directory.Exists(Path.Combine(root,".git"))||File.Exists(Path.Combine(root,".git")))||!directory.StartsWith(Path.GetFullPath(Path.Combine(root,"artifacts","native-desktop-trial"))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||Directory.Exists(directory))throw new InvalidOperationException("请使用工作树内新的隔离预览目录。");
         if(cycles!=0&&cycles is <2 or >100)throw new ArgumentException("开合次数无效。");
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
         using(var seed=new NativeDesktopTrial(root,directory,"Composition components preview",40)){}
         var controller=new AppController(directory);var catalog=DesktopCardCatalog.Load(Path.Combine(AppContext.BaseDirectory,"desktop-widget/card-catalog.json"));
-        controller.Commit(state=>{foreach(var board in state.Boards){DesktopPages.Initialize(state,board,new AccessoryProjection(14,76,96,96,1,12,7),true);foreach(var type in catalog.Types){var size=type.Sizes[0];DesktopCards.Add(state,board,catalog,type.Type,size.Columns,size.Rows,JsonSerializer.SerializeToElement(new{}));}}},"已加入隔离系统卡片。");
+        controller.Commit(state=>{foreach(var board in state.Boards){DesktopPages.Initialize(state,board,new AccessoryProjection(14,76,96,96,1,12,7),true);foreach(var type in catalog.Types){var size=type.Sizes[0];var settings=JsonSerializer.SerializeToElement(new{});try{DesktopCards.Add(state,board,catalog,type.Type,size.Columns,size.Rows,settings);}catch(LayoutEditException){if(board.Paged){DesktopPages.Add(board,false);try{DesktopCards.Add(state,board,catalog,type.Type,size.Columns,size.Rows,settings);}catch(LayoutEditException){}}}}}},"已加入隔离系统卡片。");
         using var runtime=new CompositionDesktopRuntime(controller,null,directory,true);runtime.Launch(cycles,popupBenchmark);return app.Run();
     }
     internal async Task StopForExit()

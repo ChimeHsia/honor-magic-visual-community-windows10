@@ -140,7 +140,7 @@ public sealed class CompositionDesktopTrial : IDisposable
     public static int Run(string root,string? directory,string executable,bool allDisplays,bool synthetic,int cycles)
     {
         root=Path.GetFullPath(root);executable=Path.GetFullPath(executable);
-        if(!File.Exists(Path.Combine(root,".git")))throw new InvalidOperationException("Composition trial requires the isolated Git worktree");
+        if(!(Directory.Exists(Path.Combine(root,".git"))||File.Exists(Path.Combine(root,".git"))))throw new InvalidOperationException("Composition trial requires the isolated Git worktree");
         string builds=Path.Combine(root,"artifacts","composition-trial-build");
         if(!executable.StartsWith(builds+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||!File.Exists(executable)||Path.GetFileName(executable)!="MagicCompositionTrial.exe")throw new InvalidOperationException("Unexpected native renderer path");
         string stamp=Path.Combine(Path.GetDirectoryName(executable)!,"build.json");using var receipt=JsonDocument.Parse(File.ReadAllText(stamp));
@@ -164,7 +164,7 @@ public sealed class CompositionDesktopTrial : IDisposable
     public static int CheckFixtures(string root,string report)
     {
         root=Path.GetFullPath(root);report=Path.GetFullPath(report);
-        if(!File.Exists(Path.Combine(root,".git"))||!report.StartsWith(Path.Combine(root,"artifacts")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||File.Exists(report))throw new InvalidOperationException("Fixture checks require a new report inside this worktree artifacts");
+        if(!(Directory.Exists(Path.Combine(root,".git"))||File.Exists(Path.Combine(root,".git")))||!report.StartsWith(Path.Combine(root,"artifacts")+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||File.Exists(report))throw new InvalidOperationException("Fixture checks require a new report inside this worktree artifacts");
         string directory=Path.Combine(root,"artifacts","native-desktop-trial",DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-composition-check-"+Guid.NewGuid().ToString("N")[..8]);
         var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};using var broker=new CompositionDesktopTrial(root,directory,true);
         var checks=new List<object>();bool all=true;long requestId=0;
