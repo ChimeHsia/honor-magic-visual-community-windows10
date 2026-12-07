@@ -73,22 +73,19 @@ internal sealed class WindowGlassPreview : IDisposable
             // this theme wash preserves light-window legibility without changing any controls.
             var group=new DrawingGroup();
             group.Children.Add(new GeometryDrawing(image,null,new RectangleGeometry(new Rect(0,0,1,1))));
-            bool light=window.Foreground is SolidColorBrush ink&&ink.Color.R<128;
-            if(light)group.Children.Add(new GeometryDrawing(new SolidColorBrush(Color.FromArgb(164,255,255,255)),null,new RectangleGeometry(new Rect(0,0,1,1))));
+            // No white wash: the blur already supplies tint and grain, and a 64% white overlay
+            // turned every light window into flat grey and destroyed the material it was meant
+            // to protect.
             var material=new DrawingBrush(group){Stretch=Stretch.Fill};material.Freeze();
             if(root!=content){Restore();root=content;rootBackground=content is Panel?Panel.BackgroundProperty:content is Border?Border.BackgroundProperty:content is Control?Control.BackgroundProperty:null;}
             if(rootBackground is null)throw new InvalidOperationException("Unsupported root surface.");
-            layer??=AdornerLayer.GetAdornerLayer(content);
-            if(layer is null)throw new InvalidOperationException("No edge adorner layer.");
-            // Prepare all WPF resources before committing the native region.
-            edge??=new Edge(content,window){IsHitTestVisible=false};
-            var result=region.Apply(window.WindowState==WindowState.Maximized?0.01:12);
-            if(result.Outcome!=EffectOutcome.Applied)throw new InvalidOperationException(result.Note);
-            if(InjectFailure=="region")throw new InvalidOperationException("Injected failure after region commit.");
+            // Rounded corners are deliberately not applied. Clipping the window with SetWindowRgn
+            // makes Windows drop the themed DWM frame and fall back to the classic border, which
+            // reads as an XP-era window; the 1px highlight existed only to hide the aliasing that
+            // clipping caused. Real rounding needs a fully self-drawn window frame, not a region.
             Override(window,Control.BackgroundProperty,material);
             Override(content,rootBackground,Brushes.Transparent);
-            if(!Applied)layer.Add(edge);
-            edge.InvalidateVisual();Applied=true;lastGeometry=geometry;
+            Applied=true;lastGeometry=geometry;
         }
         catch(Exception error)
         {

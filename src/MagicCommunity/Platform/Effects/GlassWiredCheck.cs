@@ -82,7 +82,11 @@ internal static class GlassWiredCheck
                     {
                         if(window is CommunitySettingsWindow failureSettings){failureSettings.Navigate("桌面");await Settle(window);}
                         var failureBaseline=GlassWiredNative.Snapshot(window);
-                        foreach(string failure in new[]{"wallpaper","blur","region"})
+                        // The window region is no longer touched: clipping with SetWindowRgn makes
+                        // Windows drop the themed DWM frame, so the contract is now "glass never
+                        // applies a region". A region-injection failure no longer exists.
+                        Expect(nativeBefore.Matches(),kind+"-no-window-region-applied");
+                        foreach(string failure in new[]{"wallpaper","blur"})
                         {
                             WindowGlassPreview.InjectFailure=failure;SetEnabled(true);await Settle(window);
                             Expect(window.GlassPreview?.Applied==false&&window.GlassPreview.Failure is not null&&Equal(failureBaseline,GlassWiredNative.Snapshot(window)),kind+"-"+failure+"-atomic-rollback");
