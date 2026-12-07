@@ -1,0 +1,5 @@
+{
+  "$schema": "./debt.schema.json",
+  "schema_version": 1,
+  "entries": []
+}

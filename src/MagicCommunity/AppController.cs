@@ -9,6 +9,7 @@ public sealed class AppController
     public bool DesktopActive { get; set; }
     public string PowerMode { get; internal set; }="暂不可用";
     public string Root { get; }
+    public Platform.CapabilityReport? PlatformCapabilities {get;init;}
     public StateStore Store { get; }
     public LayoutState State { get; private set; }
     public ManagedDesktopFiles Collections{get;}

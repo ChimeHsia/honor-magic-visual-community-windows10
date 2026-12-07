@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "fallback_schemes": [
+    {
+      "id": "neutral-window",
+      "capabilities": [
+        "dwm_backdrop_accepted",
+        "dwm_dark_titlebar_attr"
+      ],
+      "source": "src/MagicCommunity/NativeWindowMaterial.cs: Apply keeps the WPF surface when glass fails; no OS certification",
+      "functional_verified": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "dwm_backdrop_accepted",
+      "kind": "cosmetic",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeWindowMaterial.cs",
+      "fallback": "neutral-window",
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "dwm_backdrop_accepted",
+      "kind": "cosmetic",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeWindowMaterial.cs",
+      "fallback": "neutral-window",
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "dwm_backdrop_accepted",
+      "kind": "cosmetic",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "src/MagicCommunity/NativeWindowMaterial.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "dwm_dark_titlebar_attr",
+      "kind": "cosmetic",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/CommunitySettingsWindow.cs",
+      "fallback": "neutral-window",
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "dwm_dark_titlebar_attr",
+      "kind": "cosmetic",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/CommunitySettingsWindow.cs",
+      "fallback": "neutral-window",
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "dwm_dark_titlebar_attr",
+      "kind": "cosmetic",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "src/MagicCommunity/CommunitySettingsWindow.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "taskbar_guard_hide_restore_roundtrip",
+      "kind": "functional",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "taskbar_guard_hide_restore_roundtrip",
+      "kind": "functional",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "taskbar_guard_hide_restore_roundtrip",
+      "kind": "functional",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "tray_capture_sees_icons",
+      "kind": "functional",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "docs/win10-support/HANDOVER.md#3; src/MagicCommunity/NativeSystemUiSession.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "tray_capture_sees_icons",
+      "kind": "functional",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "docs/win10-support/HANDOVER.md#3; src/MagicCommunity/NativeSystemUiSession.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "tray_capture_sees_icons",
+      "kind": "functional",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "docs/win10-support/HANDOVER.md#3; src/MagicCommunity/NativeSystemUiSession.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "webview2_available",
+      "kind": "functional",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "widgets/desktop/grid-src.js; docs/win10-support/HANDOVER.md#3",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "webview2_available",
+      "kind": "functional",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "widgets/desktop/grid-src.js; docs/win10-support/HANDOVER.md#3",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "webview2_available",
+      "kind": "functional",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "widgets/desktop/grid-src.js; docs/win10-support/HANDOVER.md#3",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "seelen_host_starts",
+      "kind": "functional",
+      "tier": "A",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeHostSelection.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "seelen_host_starts",
+      "kind": "functional",
+      "tier": "B",
+      "state": "implemented",
+      "confidence": "experimental",
+      "source": "src/MagicCommunity/NativeHostSelection.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    },
+    {
+      "id": "seelen_host_starts",
+      "kind": "functional",
+      "tier": "C",
+      "state": "unimplemented",
+      "confidence": "assumed",
+      "source": "src/MagicCommunity/NativeHostSelection.cs",
+      "fallback": null,
+      "review_by": "2027-03-07"
+    }
+  ]
+}

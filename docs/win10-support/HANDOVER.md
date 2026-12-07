@@ -21,7 +21,8 @@ Win10 支持已完成第 1–3 步的**静态部分**：地板锁文件、PE imp
 |---|---|
 | 设计文档 | 完成（README / gate-plan / decisions 三份） |
 | 实现代码 | **第 1–3 步静态部分完成**：`platform/floor.lock.json`、PE 解析器、收割脚本、`check-platform.ps1` 与构建接入 |
-| 探针 | 未编写 |
+| 矩阵与决策层 | **第 6 步完成（契约/静态层）**：行为矩阵、空债务账本与 schema、纯函数决策、矩阵生成测试、启动身份快照；矩阵与决策层已实现，但证据仍为零、Tier B 承诺未变 |
+| 探针 | 仅只读 build/UBR/架构快照及可选证据导入；行为探针未编写，shell/签名状态未知，不自动升级 confidence |
 | 收割产物 | `os-surface.lock.json` 为 **unharvested**；收割脚本完成，真实目标 OS 数据待收割 |
 | 真机验证 | **零**。所有行为类结论均为 `experimental` 或 `assumed` |
 
@@ -103,7 +104,7 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 | 3 | PE 导入表检查器 + `tools/dev/check-platform.ps1`，接入 `build-preview.ps1` 的打包回执之前（开发期 warn，`CI=true` 时 fail；可用 `-SkipPlatformCheck`） | 步 1、2 | 半天 | 静态部分完成 |
 | 4 | lint 边界：`platform/` 外禁止裸 `DllImport` 与动态加载 | 步 3 | 1–2 天 | 未开始 |
 | 5 | 探针 + `behavior-matrix.json` + `debt.json` | 一台目标版本机器 | 3–5 天 | 未开始 |
-| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 未开始 |
+| 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 契约/静态层完成（含矩阵与账本骨架）；证据仍为零、Tier B 承诺未变，现有 Win11 调用路径保留 |
 
 ### 5.1 第 1 步可以直接落地的现成入口
 

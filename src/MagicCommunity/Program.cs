@@ -29,6 +29,7 @@ public static class Program
         string? report=Argument(args,"--report");
         try
         {
+            if(args.Contains("--platform-decision-test")){StateStore.AtomicWrite(Path.GetFullPath(report??throw new ArgumentException("Missing --report")),JsonSerializer.Serialize(Platform.PlatformDecisionTests.Run(root),StateStore.Json),null);return 0;}
             if(args.Contains("--installed-desktop")){
                 if(args.Contains("--configure-installation")&&Win32Installation.IsUnpackaged&&!Win32Installation.Configure())return 0;
                 string? installedRoot=InstalledDesktop.Resolve();
@@ -135,7 +136,8 @@ public static class Program
             }
             try
             {
-                var controller=new AppController(root);
+                var capabilityReport=Platform.PlatformStartup.Initialize(root,AppController.Version.Contains("-preview",StringComparison.Ordinal));
+                var controller=new AppController(root){PlatformCapabilities=capabilityReport};
                 if(controller.State.SoftwareRendering)RenderOptions.ProcessRenderMode=RenderMode.SoftwareOnly;
                 var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
                 new NativeWpfTheme().ApplyInteractions(app.Resources);
@@ -241,6 +243,7 @@ public static class Program
         }
         catch(Exception ex)
         {
+            if(args.Contains("--platform-decision-test")){if(report is not null)StateStore.AtomicWrite(Path.GetFullPath(report),JsonSerializer.Serialize(new{allPass=false,error=ex.ToString()},StateStore.Json),null);return 1;}
             if(args.Contains("--desktop-grid-settings-test")||args.Contains("--update-window-checks")){if(report is not null)StateStore.AtomicWrite(Path.GetFullPath(report),JsonSerializer.Serialize(new{error=ex.ToString()},StateStore.Json),null);return 1;}
             if(args.Contains("--shell-menu-worker"))return 1; // Worker bootstrap failures must never open a dialog.
             string? diagnostic=null;

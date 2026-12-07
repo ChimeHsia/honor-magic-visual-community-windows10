@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Platform debt ledger (no acknowledgement inferred from code)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": 1 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capability", "tier", "owner", "ticket", "reason", "review_by", "on_missing", "acked_by"],
+        "properties": {
+          "capability": { "type": "string", "minLength": 1 },
+          "tier": { "enum": ["A", "B", "C"] },
+          "owner": { "type": "string", "minLength": 1 },
+          "ticket": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "review_by": { "type": "string", "format": "date" },
+          "on_missing": { "enum": ["neutral-window"] },
+          "acked_by": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

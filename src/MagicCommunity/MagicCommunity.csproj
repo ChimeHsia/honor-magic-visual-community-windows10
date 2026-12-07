@@ -13,6 +13,7 @@
     <TransitionFramesDirectory Condition="'$(TransitionFramesDirectory)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\transition-frames-hd</TransitionFramesDirectory>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../platform/behavior-matrix.json;../../platform/debt.json;../../platform/debt.schema.json" LogicalName="Platform.%(Filename)%(Extension)" />
     <Resource Include="../../assets/community/update-app-icon-transparent.png" Link="UpdateIcon.png" />
     <EmbeddedResource Include="../../assets/windows-shell-menu/*.png" LogicalName="NativeShellMenu.%(Filename).png" />
     <Compile Include="../../tools/system-runtime/RuntimeIdentity.cs" Link="SystemRuntimeIdentity.cs" />
