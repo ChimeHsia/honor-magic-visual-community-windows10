@@ -662,9 +662,17 @@ struct NativeShell
                 pending.clear();
                 return;
             }
-            auto result = response.GetNamedObject(L"result");
+            auto result = response.TryLookup(L"result");
+            if (!result || result.ValueType() != JsonValueType::Object)
+            {
+                // A host without a shell session answers with an empty result; the
+                // bars keep their placeholder instead of failing the renderer.
+                pending.clear();
+                return;
+            }
+            auto payload = result.GetObject();
             bool updated = false;
-            for (auto const &value : result.GetNamedArray(L"icons"))
+            for (auto const &value : payload.GetNamedArray(L"icons"))
             {
                 auto row = value.GetObject();
                 auto key = Str(row, L"key"), png = Str(row, L"png");

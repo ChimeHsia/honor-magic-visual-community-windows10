@@ -41,7 +41,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     private readonly NativeWeather weather;
     private readonly NativeClipboardImage clipboardImage;
     private readonly CompositionPopupSession? popups;
-    private readonly CompositionShellSession? shell;
+    private CompositionShellSession? shell;
+    private readonly HostShellData bars;
+    private string publishedBars="";
+    private int barsGate;
     private NativeSystemUiSession? independentSystem;
     private InstalledDesktopTransition? entrance;
     internal Exception? StartupFailure { get; private set; }
@@ -68,6 +71,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         encodeck=new(encodeckApp,packet=>connected&&!disposed?Send(new{type="encodeck-data",data=packet}):Task.CompletedTask);
         if(bridge is not null){popups=new(controller.Root,CompositionPopupSession.Selected(controller.Root),ui,Send,()=>connected&&!disposed&&bridge.NativePopupReady);popups.Icon=bridge.NativePanelIcon;popups.ApplicationIcon=bridge.NativeApplicationIcon;popups.ApplicationIdentity=bridge.NativeApplicationIdentity;bridge.NativePopups=popups;shell=new(controller.Root,ui,Send){Icon=bridge.NativePanelIcon,ApplicationIcon=bridge.NativeApplicationIcon,ApplicationIdentity=bridge.NativeApplicationIdentity,InvalidateApplicationIcon=bridge.NativeInvalidateApplicationIcon,OpenSettings=bridge.NativeOpenSettings,StaticWorkspace=bridge.NativeShellWorkspace,PowerMode=mode=>{if(controller.PowerMode!=mode){controller.PowerMode=mode;controller.SetStatus("电源状态已更新。");}}};bridge.NativeShell=shell;bridge.NativeProbe=Probe;}
         controller.Changed+=QueueSnapshot;
+        bars=new(controller,!preview);
+        // The preview harness has no widget to publish bars, so the host supplies
+        // them itself. A real bridge keeps its own icon pipeline and settings.
+        shell??=new(controller.Root,ui,Send){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity};
     }
     private async Task<object> Probe(JsonElement body,CancellationToken cancellation){
         string action=body.TryGetProperty("action",out var a)?a.GetString()??"snapshot":"snapshot";
@@ -128,6 +135,30 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     private void Record(string phase,object detail)
     {
         File.AppendAllText(Path.Combine(diagnostics,"interaction.jsonl"),JsonSerializer.Serialize(new{at=DateTimeOffset.Now,phase,detail},Wire)+Environment.NewLine);
+    }
+    // Bars are host-owned state. Rebuild only when the visible window set moved so
+    // the renderer never re-lays out on every tick.
+    private async Task PublishBars(bool force)
+    {
+        if(disposed||!connected||shell is null)return;
+        if(Interlocked.Exchange(ref barsGate,1)==1)return;
+        try{
+            var data=bars.Build();
+            if(!force&&bars.Stamp==publishedBars)return;
+            publishedBars=bars.Stamp;
+            static string Ids(System.Text.Json.Nodes.JsonObject view,string surface,string section) =>
+                string.Join(",", view[surface]?[section]?.AsArray().Select(row=>row?["id"]?.GetValue<string>()??"?").ToArray()??[]);
+            using var document=JsonDocument.Parse(JsonSerializer.Serialize(new{data},Wire));
+            var outcome=await shell.Update(document.RootElement,stop.Token);
+            Record("composition-bars",new{windows=bars.WindowCount,apps=bars.AppCount,rejected=bars.Rejected,
+                toolbarLeft=Ids(data,"toolbar","left"),toolbarCenter=Ids(data,"toolbar","center"),toolbarRight=Ids(data,"toolbar","right"),
+                dockLeft=Ids(data,"dock","left"),dockCenter=Ids(data,"dock","center"),dockRight=Ids(data,"dock","right"),
+                volume=bars.Status.VolumeKnown?Math.Round(bars.Status.Volume,2):(double?)null,muted=bars.Status.Muted,
+                battery=bars.Status.BatteryKnown?Math.Round(bars.Status.BatteryPercent):(double?)null,ac=bars.Status.Charging,
+                online=bars.Status.NetworkKnown?bars.Status.Online:(bool?)null,wifi=bars.Status.Wifi,signal=bars.Status.Signal,
+                accepted=outcome is { } value&&value.GetType().GetProperty("accepted")?.GetValue(value) is true});
+        }
+        finally{Interlocked.Exchange(ref barsGate,0);}
     }
     private async Task Send(object value)
     {
@@ -205,8 +236,8 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
                 case "resource-report":await ui.InvokeAsync(()=>{if(probes.TryGetValue(Text(request,"nonce"),out var probe))probe.TrySetResult(request.GetProperty("data").Clone());});break;
                 case "shell-ready":await ui.InvokeAsync(()=>shell?.Ready(request));break;
                 case "shell-command":await ui.InvokeAsync(()=>shell?.Command(request));break;
-                case "popup-icons":result=await ui.InvokeAsync(()=>popups?.Icons(request));break;
-                case "shell-icons":result=await ui.InvokeAsync(()=>shell?.Icons(request));break;
+                case "popup-icons":result=await ui.InvokeAsync<object>(()=>popups?.Icons(request)??new{icons=Array.Empty<object>()});break;
+                case "shell-icons":result=await ui.InvokeAsync<object>(()=>shell?.Icons(request)??new{icons=Array.Empty<object>()});break;
                 case "register":{
                     string board=Text(request,"board");var screen=await ui.InvokeAsync(()=>controller.Screens.Single(s=>s.Id==board));
                     long hwnd=request.GetProperty("window").GetInt64();double scale=request.GetProperty("dpi").GetDouble()/96;
@@ -515,6 +546,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
             await pipe.WaitForConnectionAsync(startup.Token);
             if(child is null||!GetNamedPipeClientProcessId(pipe.SafePipeHandle.DangerousGetHandle(),out uint peer)||peer!=child.Id)throw new InvalidDataException("原生通信进程不匹配。");
             connected=true;await Send(new{type="initial",snapshot=await ui.InvokeAsync(Snapshot)});
+            // Publish off the serve loop: the session awaits the bars' ready
+            // handshake, which this loop has to read.
+            _=Task.Run(()=>PublishBars(true));
+            _=Task.Run(async ()=>{while(!stop.IsCancellationRequested){try{await Task.Delay(1200,stop.Token);await PublishBars(false);}catch(OperationCanceledException){return;}catch(Exception error)when(error is not OutOfMemoryException){controller.Log("composition_bars_error",new{error=error.Message});}}});
             if(NativeSystemDeployment.Selected(controller.Root) is {} deployment){
                 // Keep the renderer transport serving while readiness callbacks
                 // arrive. Waiting here would deadlock shell-ready behind Start.
@@ -572,16 +607,18 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         }
         catch { runtime.Dispose(); throw; }
     }
-    private void Launch(int cycles,bool popupBenchmark=false)
+    private void Launch(int cycles,bool popupBenchmark=false,bool isolatedBars=false)
     {
         string exe=CompositionRendererIdentity.Resolve();var start=new ProcessStartInfo(exe){UseShellExecute=false,WorkingDirectory=AppContext.BaseDirectory};
         foreach(string arg in new[]{"--pipe",pipeName,"--parent",Environment.ProcessId.ToString(),"--parent-created",Process.GetCurrentProcess().StartTime.ToFileTimeUtc().ToString(),"--cycles",(popupBenchmark?0:cycles).ToString(),"--popup-cycles",(popupBenchmark?cycles:0).ToString()})start.ArgumentList.Add(arg);
-        child=Process.Start(start)??throw new IOException("原生桌面宿主未启动。");
-        if(!preview){identity=new(controller.Root,child,exe);bridge?.NativeRendererStarted(child.Id);}
+        if(isolatedBars)start.ArgumentList.Add("--bars");child=Process.Start(start)??throw new IOException("原生桌面宿主未启动。");
+        // The preview harnesses the same renderer child, so it needs the same
+        // identity lease: without it the bars' ready handshake never verifies.
+        identity=new(controller.Root,child,exe);if(!preview)bridge?.NativeRendererStarted(child.Id);
         child.EnableRaisingEvents=true;child.Exited+=(_,_)=>ui.BeginInvoke(new Action(()=>{if(!disposed){controller.Log("composition_renderer_exited",new{rendererPid=child.Id,exitCode=child.ExitCode});bridge?.Dispose();Application.Current.Shutdown(child.ExitCode);}}));
         Record("session",new{backendPid=Environment.ProcessId,rendererPid=child.Id,renderer=exe,preview,desktopTakeover=!preview});_=Serve();
     }
-    public static int Preview(string root,string directory,int cycles,bool popupBenchmark=false)
+    public static int Preview(string root,string directory,int cycles,bool popupBenchmark=false,bool isolatedBars=false)
     {
         directory=Path.GetFullPath(directory);root=Path.GetFullPath(root);
         if(!(Directory.Exists(Path.Combine(root,".git"))||File.Exists(Path.Combine(root,".git")))||!directory.StartsWith(Path.GetFullPath(Path.Combine(root,"artifacts","native-desktop-trial"))+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||Directory.Exists(directory))throw new InvalidOperationException("请使用工作树内新的隔离预览目录。");
@@ -590,7 +627,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         using(var seed=new NativeDesktopTrial(root,directory,"Composition components preview",40)){}
         var controller=new AppController(directory);var catalog=DesktopCardCatalog.Load(Path.Combine(AppContext.BaseDirectory,"desktop-widget/card-catalog.json"));
         controller.Commit(state=>{foreach(var board in state.Boards){DesktopPages.Initialize(state,board,new AccessoryProjection(14,76,96,96,1,12,7),true);foreach(var type in catalog.Types){var size=type.Sizes[0];var settings=JsonSerializer.SerializeToElement(new{});try{DesktopCards.Add(state,board,catalog,type.Type,size.Columns,size.Rows,settings);}catch(LayoutEditException){if(board.Paged){DesktopPages.Add(board,false);try{DesktopCards.Add(state,board,catalog,type.Type,size.Columns,size.Rows,settings);}catch(LayoutEditException){}}}}}},"已加入隔离系统卡片。");
-        using var runtime=new CompositionDesktopRuntime(controller,null,directory,true);runtime.Launch(cycles,popupBenchmark);return app.Run();
+        using var runtime=new CompositionDesktopRuntime(controller,null,directory,true);runtime.Launch(cycles,popupBenchmark,isolatedBars);return app.Run();
     }
     internal async Task StopForExit()
     {

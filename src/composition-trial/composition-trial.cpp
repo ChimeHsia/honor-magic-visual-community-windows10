@@ -2134,10 +2134,13 @@ void App::StartWindows()
         windows.push_back(std::make_unique<Window>(*this, model.boards[i].id));
         windows.back()->Create(i);
     }
-    if(popupCycles&&!model.desktopRuntime){
+    if((popupCycles||bars)&&!model.desktopRuntime){
+        // An isolated bars run publishes only the toolbar fixture: the Dock comes
+        // from the host snapshot instead of placeholder applications.
+        bool fixtureDock=popupCycles!=0;
         RECT r{};GetWindowRect(windows[0]->hwnd,&r);JsonObject snapshot,screen,rect,toolbar,dock,tbSettings,dockSettings,focused,flyouts;JsonArray monitors;
-        Put(rect,L"left",static_cast<double>(r.left));Put(rect,L"top",static_cast<double>(r.top));Put(rect,L"right",static_cast<double>(r.right));Put(rect,L"bottom",static_cast<double>(r.bottom));Put(screen,L"id",std::wstring(L"fixture"));Put(screen,L"scale",GetDpiForWindow(windows[0]->hwnd)/96.0);screen.Insert(L"rect",rect);screen.Insert(L"toolbar",JsonValue::CreateBooleanValue(true));screen.Insert(L"dock",JsonValue::CreateBooleanValue(true));monitors.Append(screen);snapshot.Insert(L"monitors",monitors);snapshot.Insert(L"preview",JsonValue::CreateBooleanValue(true));
-        for(auto section:{L"left",L"center",L"right"}){JsonArray tbItems,dockItems;if(std::wstring(section)==L"center"){JsonObject clock;Put(clock,L"id",std::wstring(L"fixture-clock"));Put(clock,L"label",std::wstring(L"clock"));clock.Insert(L"clock",JsonValue::CreateBooleanValue(true));tbItems.Append(clock);for(int i=0;i<4;i++){JsonObject item;Put(item,L"key",L"fixture-dock-"+std::to_wstring(i));Put(item,L"type",std::wstring(L"AppOrFile"));Put(item,L"label",L"应用 "+std::to_wstring(i+1));item.Insert(L"windows",JsonArray{});dockItems.Append(item);}}toolbar.Insert(section,tbItems);dock.Insert(section,dockItems);}
+        Put(rect,L"left",static_cast<double>(r.left));Put(rect,L"top",static_cast<double>(r.top));Put(rect,L"right",static_cast<double>(r.right));Put(rect,L"bottom",static_cast<double>(r.bottom));Put(screen,L"id",std::wstring(L"fixture"));Put(screen,L"scale",GetDpiForWindow(windows[0]->hwnd)/96.0);screen.Insert(L"rect",rect);screen.Insert(L"toolbar",JsonValue::CreateBooleanValue(true));screen.Insert(L"dock",JsonValue::CreateBooleanValue(fixtureDock));monitors.Append(screen);snapshot.Insert(L"monitors",monitors);snapshot.Insert(L"preview",JsonValue::CreateBooleanValue(true));
+        for(auto section:{L"left",L"center",L"right"}){JsonArray tbItems,dockItems;if(std::wstring(section)==L"center"){JsonObject clock;Put(clock,L"id",std::wstring(L"fixture-clock"));Put(clock,L"key",std::wstring(L"fixture-clock"));Put(clock,L"label",std::wstring(L"clock"));clock.Insert(L"clock",JsonValue::CreateBooleanValue(true));JsonArray clockContent;JsonObject clockText;Put(clockText,L"kind",std::wstring(L"text"));Put(clockText,L"value",std::wstring(L"14:32"));clockContent.Append(clockText);clock.Insert(L"content",clockContent);tbItems.Append(clock);if(fixtureDock)for(int i=0;i<4;i++){JsonObject item;Put(item,L"key",L"fixture-dock-"+std::to_wstring(i));Put(item,L"type",std::wstring(L"AppOrFile"));Put(item,L"label",L"应用 "+std::to_wstring(i+1));item.Insert(L"windows",JsonArray{});dockItems.Append(item);}}toolbar.Insert(section,tbItems);dock.Insert(section,dockItems);}
         Put(tbSettings,L"itemSize",16.0);Put(tbSettings,L"padding",4.0);Put(tbSettings,L"hideMode",std::wstring(L"Never"));Put(dockSettings,L"size",28.0);Put(dockSettings,L"padding",6.0);Put(dockSettings,L"hideMode",std::wstring(L"Never"));snapshot.Insert(L"toolbar",toolbar);snapshot.Insert(L"dock",dock);snapshot.Insert(L"toolbarSettings",tbSettings);snapshot.Insert(L"dockSettings",dockSettings);snapshot.Insert(L"focused",focused);snapshot.Insert(L"flyouts",flyouts);snapshot.Insert(L"dark",JsonValue::CreateBooleanValue(false));shell=std::make_unique<NativeShell>(*this);shell->Update(snapshot);
     }
     if (cycles || popupCycles)
@@ -2167,7 +2170,7 @@ void App::Packet(std::string const &bytes)
     lastPacketKind=Str(p,L"type");if(auto found=packetCounts.find(lastPacketKind);found!=packetCounts.end())++found->second;else if(packetCounts.size()<32)packetCounts.emplace(lastPacketKind,1);
     if(stopping)return;
     if(Str(p,L"type")==L"shell-data"&&!graphicsReady){pendingShellData=p;return;}
-    if(Str(p,L"type")==L"shell-data"){if(!shell)shell=std::make_unique<NativeShell>(*this);shell->Update(p.GetNamedObject(L"data"));return;}
+    if(Str(p,L"type")==L"shell-data"){if(!shell)shell=std::make_unique<NativeShell>(*this);shell->Update(p.GetNamedObject(L"data"));if(bars)for(auto const &[key,bar]:shell->bars){JsonObject d;Put(d,L"key",key);Put(d,L"kind",bar->kind);Put(d,L"left",static_cast<double>(bar->full.left));Put(d,L"right",static_cast<double>(bar->full.right));Put(d,L"top",static_cast<double>(bar->full.top));Put(d,L"bottom",static_cast<double>(bar->full.bottom));Put(d,L"rows",static_cast<double>(bar->rows.size()));std::wstring items;for(auto const &row:bar->rows){if(!items.empty())items+=L",";items+=row.id.empty()?L"<none>":row.id;}Put(d,L"items",items);d.Insert(L"hidden",JsonValue::CreateBooleanValue(bar->edge||!bar->visible));Telemetry(L"bars-live",d);}return;}
     if(Str(p,L"type")==L"popup-update"){if(popup)popup->Update(p);return;}
     if(Str(p,L"type")==L"popup"){Put(p,L"kind",CanonicalNativePopupId(Str(p,L"kind")));
         try{if(menus)menus->Close();RetirePopup(Str(p,L"kind"));if(!popup)popup=std::make_unique<NativePopup>(*this);popup->Show(p);}
@@ -2658,6 +2661,8 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int)
             std::wstring arg = args[i];
             if (arg == L"--all-displays")
                 app.allDisplays = true;
+            else if (arg == L"--bars")
+                app.bars = true;
             else if (i + 1 < count)
             {
                 auto value = args[++i];

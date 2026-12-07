@@ -766,6 +766,9 @@ struct App
     DWORD parent = 0;
     HANDLE parentHandle = nullptr;
     int cycles = 0, tick = 0, popupCycles = 0;
+    // Isolated bars: build the toolbar and dock from the host snapshot without
+    // running the popup benchmark, so the bars can be inspected on their own.
+    bool bars = false;
     bool allDisplays = false, started = false, graphicsReady=false, stopping = false, operationErrorVisible=false;
     long long nextId = 0, inputEpoch=0;
     unsigned long long waitWakes=0;std::map<UINT,unsigned long long> messageCounts;std::map<std::wstring,unsigned long long> packetCounts;
