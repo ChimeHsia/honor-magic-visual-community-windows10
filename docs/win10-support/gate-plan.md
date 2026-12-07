@@ -1,6 +1,6 @@
 # 闸门方案：能力契约 + 自动差异扫描
 
-> 方案稿；第 1–3 步静态部分已实现，目标 OS surface 尚未收割，其余闸门待实现。相关源码位置均标注在文中，便于核对。
+> 方案稿；第 1–4 步静态部分已实现（lint 基线冻结，边界未收敛），目标 OS surface 尚未收割，其余闸门待实现。相关源码位置均标注在文中，便于核对。
 
 ## 0. 核心反转
 
@@ -106,12 +106,17 @@ Tier 由**能力集**定义，不由版本号定义。1909 与 19045 能力集�
 
 - 解析每个导入 DLL 的 **API Set contract 层级**与导出符号，与 17763 / 19045 / 22621 求差。
 - 抓最致命一类：**Win10 上 DLL 根本加载不起来**（缺导出），而非调用时返回错误。
-- **堵逃生口**：`GetProcAddress` / `LoadLibrary` 只能在 `platform/dynamic/` 内，每处携带 capability id，lint 强制。
+- **堵逃生口**：目标是 `GetProcAddress` / `LoadLibrary` 只能在平台层动态加载入口内，每处携带 capability id；当前 lint 仅强制 `src/MagicCommunity/Platform/**` 边界及旧债基线，能力绑定待实现。
 - 反向覆盖：WinRT 契约版本从产出程序集元数据读。
 
 > 现状：70+ 文件裸 `DllImport`，全仓零 `SupportedOSPlatform` 标注，csproj 无 `TargetPlatformMinVersion`。
 
-静态入口：`pwsh -NoProfile -File tools/dev/check-platform.ps1 -BuildPath <产物文件或目录> -TargetBuild 17763`；目录递归扫描 `.exe` / `.dll`，同时检查普通与延迟导入、名字与序号导入。`Get-PeImports.ps1` 保留完整 API Set 契约名及 `lN-N-N` 版本；当前只做精确契约/符号匹配，未收割的契约会失败，不推断其可用性。capability 归属为启发式提示；托管 `DllImport`、WinRT 元数据和动态加载 lint 待后续实现。
+静态入口：`pwsh -NoProfile -File tools/dev/check-platform.ps1 -BuildPath <产物文件或目录> -TargetBuild 17763`；目录递归扫描 `.exe` / `.dll`，同时检查普通与延迟导入、名字与序号导入。`Get-PeImports.ps1` 保留完整 API Set 契约名及 `lN-N-N` 版本；当前只做精确契约/符号匹配，未收割的契约会失败，不推断其可用性。capability 归属为启发式提示；托管原生导入的二进制枚举、WinRT 元数据检查待后续实现。
+
+平台边界 lint 已落地：`pwsh -NoProfile -File tools/dev/check-platform-lint.ps1`，仅允许 `src/MagicCommunity/Platform/**`，扫描其余 C# 源码的 `DllImport` / `LibraryImport` 及四类动态入口（不扫描 bin/obj）。
+`platform/dllimport-baseline.json` 按具体文件、符号、类别及出现次数冻结旧债，基线只减不增；行号仅定位，新增违规或旧条目消失均退出 1，收敛后本地显式 `-RefreshBaseline` 删除失效条目并输出新增/删除 diff，CI 禁止刷新。
+主检查在 imports 比对前运行 lint，将 JSON 写入同一 `report.json` 的 `lint` 段；本地 warn，`CI` 已设置且非 `false` 时 fail，与 imports 一致；独立 `-SelfTest` 使用三个临时假样本。
+这是词法检查（不是 C# 语义分析，不能解析别名；插值字符串保守扫描），基线冻结不等于边界已收敛，也不表示平台层已隔离或能力契约已补齐。
 
 ### 4.2 surface：锁文件
 
@@ -119,7 +124,7 @@ Tier 由**能力集**定义，不由版本号定义。1909 与 19045 能力集�
 
 已实现部分采用 `schema_version: 1`、`status: unharvested|harvested`、`builds[]`；每个快照记录 `build` / `ubr` / `architecture` / `harvested_at` / `modules[]`，模块含 `name` / `file_version` / `exports[]`（`name`、`ordinal`、`forwarder`）。在目标 OS 运行 `pwsh -NoProfile -Command '& ./tools/platform/New-OsSurface.ps1 -Dll kernel32.dll,user32.dll,dwmapi.dll'`，需 VS 开发者 shell 的 `dumpbin.exe` 或指定 `-DumpbinPath`。同 build/architecture 的再次收割替换整个快照，须传完整 DLL 清单；其他快照保留。API Set Schema 到宿主的映射、CLSID/IID 收割尚未实现。
 
-缺失或 `unharvested` 的 surface 在本地 warn 并退出 0，存在 `CI` 环境变量时退出 1；有数据时必须提供产物且命中目标 build/architecture，避免空扫描误通过。报告位于 `artifacts/platform-check/<runId>/report.json`。构建入口在产物生成及原有自检后、打包回执前检查：本地非阻断，`CI=true` 时阻断，`-SkipPlatformCheck` 可跳过。
+缺失或 `unharvested` 的 surface 在本地 warn 并退出 0，`CI` 已设置且非 `false` 时退出 1；有数据时必须提供产物且命中目标 build/architecture，避免空扫描误通过。报告位于 `artifacts/platform-check/<runId>/report.json`。构建入口在产物生成及原有自检后、打包回执前检查：本地非阻断，`CI=true` 时阻断，`-SkipPlatformCheck` 可跳过。
 
 ### 4.3 probe：唯一真相源
 

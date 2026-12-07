@@ -3,15 +3,15 @@
 > 给"接手的人或下一个会话"看。设计理由见 [`gate-plan.md`](./gate-plan.md)，决策结论见 [`decisions.md`](./decisions.md)。
 > 本文只回答三件事：**现在到哪、哪些已核实、下一步做什么。**
 
-最后更新：2026-12-06
+最后更新：2026-12-07
 
 ---
 
 ## 0. 30 秒摘要
 
-Win10 支持已完成第 1–3 步的**静态部分**：地板锁文件、PE imports/delay-import 解析器、surface 收割脚本和构建闸门。地板声明为 **17763**（`provisional`，无探针证据），分 Tier A/B/C；探针与行为验证尚未开始。
+Win10 支持已完成第 1–4 步的**静态部分**：地板锁文件、PE imports/delay-import 解析器、surface 收割脚本、构建闸门和平台边界 lint（基线冻结，未收敛）。地板声明为 **17763**（`provisional`，无探针证据），分 Tier A/B/C；探针与行为验证尚未开始。
 
-下一步是目标 OS 收割与第 4 步 lint（见 §5）；当前 surface 明确标记 `unharvested`，未宣称真机验证通过。
+下一步是目标 OS 收割、平台边界旧债收敛与第 5 步探针（见 §5）；当前 surface 明确标记 `unharvested`，未宣称真机验证通过。
 
 ---
 
@@ -20,7 +20,7 @@ Win10 支持已完成第 1–3 步的**静态部分**：地板锁文件、PE imp
 | 项 | 状态 |
 |---|---|
 | 设计文档 | 完成（README / gate-plan / decisions 三份） |
-| 实现代码 | **第 1–3 步静态部分完成**：`platform/floor.lock.json`、PE 解析器、收割脚本、`check-platform.ps1` 与构建接入 |
+| 实现代码 | **第 1–4 步静态部分完成**：`platform/floor.lock.json`、PE 解析器、收割脚本、`check-platform.ps1` 与构建接入、平台边界 lint（基线冻结，未收敛） |
 | 探针 | 未编写 |
 | 收割产物 | `os-surface.lock.json` 为 **unharvested**；收割脚本完成，真实目标 OS 数据待收割 |
 | 真机验证 | **零**。所有行为类结论均为 `experimental` 或 `assumed` |
@@ -101,7 +101,7 @@ PowerShell 7 无内置 YAML 解析器，仓库不引入新依赖，因此地板�
 | 1 | `platform/floor.lock.json` + 地板计算（`tools/dev/check-platform.ps1`） | 无 | 半天 | 静态部分完成 |
 | 2 | 收割脚本 + `platform/os-surface.lock.json` | 实际收割需一台目标版本机器 | 1–2 天 | 静态部分完成；锁文件 unharvested，待真机收割 |
 | 3 | PE 导入表检查器 + `tools/dev/check-platform.ps1`，接入 `build-preview.ps1` 的打包回执之前（开发期 warn，`CI=true` 时 fail；可用 `-SkipPlatformCheck`） | 步 1、2 | 半天 | 静态部分完成 |
-| 4 | lint 边界：`platform/` 外禁止裸 `DllImport` 与动态加载 | 步 3 | 1–2 天 | 未开始 |
+| 4 | lint 边界：`src/MagicCommunity/Platform/**` 外禁止新增裸 `DllImport` / `LibraryImport` 与动态加载 | 步 3 | 1–2 天 | 静态部分完成（基线冻结，未收敛） |
 | 5 | 探针 + `behavior-matrix.json` + `debt.json` | 一台目标版本机器 | 3–5 天 | 未开始 |
 | 6 | `PlatformDecision` + fixture 测试 + 矩阵生成测试 | 步 5 | 2–3 天 | 未开始 |
 

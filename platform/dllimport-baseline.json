@@ -1,0 +1,2861 @@
+{
+  "entries": [
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "SHCreateItemFromParsingName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "SHGetIDListFromObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "SHCreateItemFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "DeleteObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "IsWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "SendMessageTimeout",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "GetClassLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "CopyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "DestroyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ApplicationIconSource.cs",
+      "symbol": "ExtractIconEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunityPreferences.cs",
+      "symbol": "GetSystemPowerStatus",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunitySettingsWindow.cs",
+      "symbol": "DwmExtendFrameIntoClientArea",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunitySettingsWindow.cs",
+      "symbol": "DwmSetWindowAttribute",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunityUpdateTests.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunityUpdateTests.cs",
+      "symbol": "GetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CommunityUpdateTests.cs",
+      "symbol": "SendMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "GetSystemTimes",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "GlobalMemoryStatusEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "PdhOpenQuery",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "PdhAddEnglishCounter",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "PdhCollectQueryData",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "PdhGetFormattedCounterArray",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionCardData.cs",
+      "symbol": "PdhCloseQuery",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionDesktopRuntime.cs",
+      "symbol": "GetNamedPipeClientProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionDesktopTrial.cs",
+      "symbol": "GetNamedPipeClientProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionEncoDeckCardData.cs",
+      "symbol": "GetNamedPipeServerProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionPopupSession.cs",
+      "symbol": "ShowWindowAsync",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionRendererIdentity.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CompositionShellSession.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CustomCardShortcut.cs",
+      "symbol": "SHParseDisplayName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CustomCardShortcut.cs",
+      "symbol": "SHOpenFolderAndSelectItems",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/CustomCardShortcut.cs",
+      "symbol": "ILFindLastID",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "IsWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "GetWindowText",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "OpenProcess",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "CloseHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "GetClientRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "GetWindowRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "ClientToScreen",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "GetDpiForWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "CreateRectRgn",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "CombineRgn",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "DeleteObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "SetWindowRgn",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "SetWinEventHook",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopAccessory.cs",
+      "symbol": "UnhookWinEvent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopBridge.cs",
+      "symbol": "HideDesktopWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboard.cs",
+      "symbol": "RegisterClipboardFormat",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboard.cs",
+      "symbol": "IsClipboardFormatAvailable",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboard.cs",
+      "symbol": "GetClipboardSequenceNumber",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "OleInitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "OleUninitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "ReleaseStgMedium",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "RegisterClipboardFormat",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "GlobalAlloc",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "GlobalLock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "GlobalUnlock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopClipboardMoveTests.cs",
+      "symbol": "GlobalSize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "CreateWindowEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "SetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "CallWindowProc",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "TrackPopupMenuEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "ShowWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "DestroyWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "SetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "PostMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "OleFlushClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "SHCreateItemFromParsingName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetMenuDefaultItem",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "CreatePopupMenu",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "DestroyMenu",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetMenuItemCount",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetMenuItemID",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetMenuItemInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetSubMenu",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopContextMenu.cs",
+      "symbol": "GetMenuString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "SHGetStockIconInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "CoInitializeEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "CoUninitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "SHParseDisplayName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "SHGetFileInfoPath",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "SHGetFileInfoPidl",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopIcons.cs",
+      "symbol": "DestroyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopMenuHost.cs",
+      "symbol": "OleInitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopMenuHost.cs",
+      "symbol": "OleUninitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopMenuHost.cs",
+      "symbol": "GetGuiResources",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopPropertiesTests.cs",
+      "symbol": "EnumWindows",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopPropertiesTests.cs",
+      "symbol": "GetWindowText",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopPropertiesTests.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopPropertiesTests.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopPropertiesTests.cs",
+      "symbol": "PostMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopSessionState.cs",
+      "symbol": "WTSQuerySessionInformationW",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopSessionState.cs",
+      "symbol": "WTSFreeMemory",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopSort.cs",
+      "symbol": "StrCmpLogicalW",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopSort.cs",
+      "symbol": "SHGetFileInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopWorkAreaWatch.cs",
+      "symbol": "WTSRegisterSessionNotification",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/DesktopWorkAreaWatch.cs",
+      "symbol": "WTSUnRegisterSessionNotification",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "EnumDisplayMonitors",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "GetMonitorInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "EnumDisplayDevices",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "SetWindowPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "GetDpiForWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Displays.cs",
+      "symbol": "GetDpiForMonitor",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "OpenProcess",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "GetNamedPipeClientProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "AllowSetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "SetWinEventHook",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ElevatedWindowActions.cs",
+      "symbol": "UnhookWinEvent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckIntegration.cs",
+      "symbol": "GetFinalPathNameByHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckIntegration.cs",
+      "symbol": "OpenProcess",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckIntegration.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckIntegration.cs",
+      "symbol": "GetNamedPipeServerProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "SetWinEventHook",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "UnhookWinEvent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "PeekMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "GetMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "TranslateMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "DispatchMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "PostThreadMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/EncoDeckWindowEvents.cs",
+      "symbol": "GetCurrentThreadId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/InstalledDesktop.cs",
+      "symbol": "GetCurrentPackagePath",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/InstalledDesktop.cs",
+      "symbol": "GetCurrentPackageFamilyName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/InstalledProfileDirectories.cs",
+      "symbol": "CreateFileW",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ManagedDesktopFiles.cs",
+      "symbol": "CreateFile",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ManagedDesktopFiles.cs",
+      "symbol": "GetFileInformationByHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ManagedDesktopFiles.cs",
+      "symbol": "GetFinalPathNameByHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeAppearanceSettings.cs",
+      "symbol": "SendMessageTimeout",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "AddClipboardFormatListener",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "RemoveClipboardFormatListener",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GetClipboardSequenceNumber",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "OpenClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "CloseClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "EmptyClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "IsClipboardFormatAvailable",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GetClipboardData",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "RegisterClipboardFormat",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GlobalSize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GlobalLock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GlobalUnlock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "GetObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "CopyImage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeClipboardImage.cs",
+      "symbol": "DeleteObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktop.cs",
+      "symbol": "SHGetNameFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktop.cs",
+      "symbol": "EnumWindows",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktop.cs",
+      "symbol": "FindWindowEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktop.cs",
+      "symbol": "ClientToScreen",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktop.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "GetAsyncKeyState",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "GetCursorPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "WindowFromPoint",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "GetAncestor",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "GetClassName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopDrag.cs",
+      "symbol": "IsWindowEnabled",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetWindowRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "DwmExtendFrameIntoClientArea",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetParent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetAncestor",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetClassName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "OpenProcess",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "CloseHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetWindowDpiAwarenessContext",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "AreDpiAwarenessContextsEqual",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "GetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "SetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "SetParent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopHost.cs",
+      "symbol": "SetWindowPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopLease.cs",
+      "symbol": "IsWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopLease.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopLease.cs",
+      "symbol": "ShowWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopLease.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopLease.cs",
+      "symbol": "GetClassName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "GetWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "GetWindowRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "IsIconic",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "GetClassName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "SetWindowPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeDesktopOcclusion.cs",
+      "symbol": "DwmGetWindowAttribute",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffCards.cs",
+      "symbol": "AddClipboardFormatListener",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffCards.cs",
+      "symbol": "RemoveClipboardFormatListener",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "RegisterClipboardFormat",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "OpenClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "CloseClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "EmptyClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "SetClipboardData",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "GlobalAlloc",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "GlobalLock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "GlobalUnlock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHandoffClipboard.cs",
+      "symbol": "GlobalFree",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHonorServices.cs",
+      "symbol": "OpenSCManager",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHonorServices.cs",
+      "symbol": "OpenService",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHonorServices.cs",
+      "symbol": "QueryServiceStatus",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeHonorServices.cs",
+      "symbol": "CloseServiceHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "SHGetPropertyStoreFromParsingName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "SHGetPropertyStoreForWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "SHCreateItemFromParsingName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "SHCreateShellItemArrayFromShellItem",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "PropVariantClear",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "OpenProcess",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.cs",
+      "symbol": "CloseHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpLists.Explorer.cs",
+      "symbol": "SHCreateItemFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpListTasks.cs",
+      "symbol": "CreateStreamOnHGlobal",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeJumpListTasks.cs",
+      "symbol": "SHLoadIndirectString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMediaSource.cs",
+      "symbol": "IsWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMediaSource.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "GetObjectType",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "CreateDIBSection",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "DeleteObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "GetObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "GetDIBits",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "GetDC",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeMenuBitmap.cs",
+      "symbol": "ReleaseDC",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeNotificationWindows.cs",
+      "symbol": "SHGetPropertyStoreForWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeNotificationWindows.cs",
+      "symbol": "PropVariantClear",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeNotificationWindows.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativePowerSubscription.cs",
+      "symbol": "RegisterPowerSettingNotification",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativePowerSubscription.cs",
+      "symbol": "UnregisterPowerSettingNotification",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemClient.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemClient.cs",
+      "symbol": "GetNamedPipeServerProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemDeployment.cs",
+      "symbol": "GetCurrentPackageFamilyName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemDeployment.cs",
+      "symbol": "GetCurrentPackagePath",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiApps.cs",
+      "symbol": "GetAppsClientRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiApps.cs",
+      "symbol": "GetAppsDpi",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiJumpLists.cs",
+      "symbol": "CommandLineToArgvW",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiJumpLists.cs",
+      "symbol": "LocalFree",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "GetCursorPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "AllowSetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "IsIconic",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "LockWorkStation",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "SetSuspendState",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "FindWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeSystemUiSession.cs",
+      "symbol": "PostMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "EnumWindows",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "ShowWindowAsync",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "GetClassName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "QueryFullProcessImageName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeTaskbarLease.cs",
+      "symbol": "SHAppBarMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeVolumeFeedback.cs",
+      "symbol": "PlaySound",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWeatherCityWindow.cs",
+      "symbol": "DwmSetWindowAttribute",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWeatherCityWindow.cs",
+      "symbol": "DwmExtendFrameIntoClientArea",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWeatherInfoWindow.cs",
+      "symbol": "DwmSetWindowAttribute",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWeatherInfoWindow.cs",
+      "symbol": "DwmExtendFrameIntoClientArea",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowCaption.cs",
+      "symbol": "GetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowCaption.cs",
+      "symbol": "SetWindowLongPtr",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowCaption.cs",
+      "symbol": "SendMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowCaption.cs",
+      "symbol": "SetWindowPos",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowMaterial.cs",
+      "symbol": "DwmSetWindowAttribute",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/NativeWindowMaterial.cs",
+      "symbol": "DwmExtendFrameIntoClientArea",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/OriginalEncoDeckAccessibility.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/OriginalEncoDeckAccessibility.cs",
+      "symbol": "IsIconic",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/OriginalEncoDeckAccessibility.cs",
+      "symbol": "EnumWindows",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/OriginalEncoDeckAccessibility.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Program.cs",
+      "symbol": "GetWindowRect",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Program.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Program.cs",
+      "symbol": "K32GetProcessMemoryInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinCommand.cs",
+      "symbol": "AllowSetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHParseDisplayName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHChangeNotifyRegister",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHChangeNotifyDeregister",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHChangeNotification_Lock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHChangeNotification_Unlock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHQueryRecycleBin",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/RecycleBinWatch.cs",
+      "symbol": "SHEmptyRecycleBin",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellAssociationMenu.cs",
+      "symbol": "SHAssocEnumHandlers",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellChangeNotifications.cs",
+      "symbol": "SHChangeNotify",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "OleGetClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "OleSetClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "OleFlushClipboard",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "OleInitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "OleUninitialize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "ReleaseStgMedium",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "RegisterClipboardFormat",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "GlobalAlloc",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "GlobalLock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "GlobalUnlock",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "GlobalSize",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellClipboardCommands.cs",
+      "symbol": "DragQueryFile",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "GetProcAddress",
+      "category": "dynamic_loading",
+      "reason": "现存动态原生入口，待迁入平台层并绑定能力契约；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "GetModuleHandleEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "GetProcAddress",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "GetProcAddress",
+      "category": "dynamic_loading",
+      "reason": "现存动态原生入口，待迁入平台层并绑定能力契约；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "FreeLibrary",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "SHCreateThreadRef",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "SHSetThreadRef",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "PeekMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "TranslateMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "DispatchMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellCommandLifetime.cs",
+      "symbol": "MsgWaitForMultipleObjectsEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHGetDesktopFolder",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHParseDisplayName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHBindToParent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "ILCloneFull",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "ILRemoveLastID",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "ILIsEqual",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "ILFindLastID",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHCreateDataObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHCreateDefaultContextMenu",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHGetNameFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "SHGetFileInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellDesktop.cs",
+      "symbol": "DestroyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "GetPackagePathByFullName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "SHLoadIndirectString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "GetCurrentThreadId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "CoEnableCallCancellation",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "CoDisableCallCancellation",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "CoCancelCall",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "SHParseDisplayName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellExplorerCommands.cs",
+      "symbol": "SHCreateShellItemArrayFromIDLists",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellFileMove.cs",
+      "symbol": "SHGetIDListFromObject",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellFileMove.cs",
+      "symbol": "SHGetNameFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellFileMove.cs",
+      "symbol": "SHCreateItemFromParsingName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellMenuIcons.cs",
+      "symbol": "SHDefExtractIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellMenuIcons.cs",
+      "symbol": "DestroyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellMenuIcons.cs",
+      "symbol": "SHLoadIndirectString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellMenuLabels.cs",
+      "symbol": "SHLoadIndirectString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellNewIcons.cs",
+      "symbol": "SHGetFileInfo",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellNewIcons.cs",
+      "symbol": "SHLoadIndirectString",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellNewIcons.cs",
+      "symbol": "DestroyIcon",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellNewItemSite.cs",
+      "symbol": "SHGetNameFromIDList",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellOpenWith.cs",
+      "symbol": "SHOpenWithDialog",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "ShellExecuteEx",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "SHMultiFileProperties",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "SetWinEventHook",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "UnhookWinEvent",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "GetWindowThreadProcessId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "GetAncestor",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "PostThreadMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "GetCurrentThreadId",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "IsWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "IsWindowVisible",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "SetTimer",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "KillTimer",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "PeekMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "GetMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "TranslateMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShellProperties.cs",
+      "symbol": "DispatchMessage",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ShowDesktopCommand.cs",
+      "symbol": "AllowSetForegroundWindow",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/ToolbarExtensions.cs",
+      "symbol": "GetFinalPathNameByHandle",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Win32Installation.cs",
+      "symbol": "GetCurrentPackageFamilyName",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Win32Installation.cs",
+      "symbol": "GetDriveType",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    },
+    {
+      "file": "src/MagicCommunity/Win32Installation.cs",
+      "symbol": "QueryDosDevice",
+      "category": "DllImport",
+      "reason": "现存裸原生导入，待迁入平台层并由能力接口承接；冻结不代表已隔离。",
+      "owner": "MagicCommunity 维护者",
+      "added_at": "2026-12-07"
+    }
+  ],
+  "schema_version": 1
+}

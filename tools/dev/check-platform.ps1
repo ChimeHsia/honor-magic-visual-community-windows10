@@ -17,10 +17,12 @@ $root=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
 $runId=(Get-Date -Format 'yyyyMMdd-HHmmss')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8)
 $output=Join-Path $root ('artifacts/platform-check/'+$runId)
 [void][IO.Directory]::CreateDirectory($output)
-$ciPresent=$null -ne [Environment]::GetEnvironmentVariable('CI','Process')
+$ciValue=[Environment]::GetEnvironmentVariable('CI','Process')
+$ciPresent=$null -ne $ciValue -and $ciValue -ine 'false'
 $report=[ordered]@{
     schema_version=1;run_id=$runId;created_at=[DateTime]::UtcNow.ToString('o');ci=$ciPresent
     status='failed';exit_code=1;floor=$null
+    lint=$null
     imports=[ordered]@{status='not_checked';target_build=$TargetBuild;binaries=@();symbol_count=0;missing=@()}
     warnings=@();errors=@()
 }
@@ -40,6 +42,19 @@ function Get-PossibleCapability([string]$dll,[string]$symbol){
 }
 function Assert-BuildNumber($value,[string]$label){
     if(($value -isnot [int] -and $value -isnot [long]) -or $value -lt 0 -or $value -gt [int]::MaxValue){throw ($label+' must be a non-negative integer.')}
+}
+# lint 独立运行并保留完整 JSON；失败在本地告警、CI 阻断，仍继续收集 imports 结果。
+try {
+    $lintJson=& (Join-Path $PSScriptRoot 'check-platform-lint.ps1') -Root $root
+    $lintExit=$LASTEXITCODE
+    $report.lint=($lintJson -join "`n") | ConvertFrom-Json -AsHashtable
+    if($lintExit -ne 0 -or -not $report.lint.passed){
+        $message='平台边界 lint 失败：有新违规、基线漂移或扫描错误。'
+        if($ciPresent){$report.errors+=$message}else{$report.warnings+=$message}
+    }
+} catch {
+    $report.lint=@{schema_version=1;run_id=$runId;passed=$false;error=$_.Exception.Message}
+    if($ciPresent){$report.errors+=('平台边界 lint 错误：'+$_.Exception.Message)}else{$report.warnings+=('平台边界 lint 错误：'+$_.Exception.Message)}
 }
 try{
     $floor=Get-Content -LiteralPath $FloorPath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
@@ -157,6 +172,7 @@ if($report.errors.Count -eq 0){
 $reportPath=Join-Path $output 'report.json'
 $report | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath $reportPath -Encoding UTF8
 Write-Output ('Platform check: '+$report.status)
+Write-Output ('Lint: passed='+$report.lint.passed)
 if($report.floor){Write-Output ('Floor: declared='+$report.floor.declared_floor+', computed='+$report.floor.computed_floor+', provisional='+$report.floor.provisional.ToString().ToLowerInvariant())}
 foreach($warning in $report.warnings){Write-Warning $warning}
 Write-Output ('Imports: '+$report.imports.status+'; target='+$report.imports.target_build+'; binaries='+$report.imports.binaries.Count+'; symbols='+$report.imports.symbol_count+'; missing='+$report.imports.missing.Count)
