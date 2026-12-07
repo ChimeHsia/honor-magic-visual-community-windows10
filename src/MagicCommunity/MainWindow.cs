@@ -9,12 +9,13 @@ public sealed class MainWindow : CommunityWindow
 {
     private readonly AppController controller;
     private readonly string? fixedBoard;
+    private readonly NativeWpfTheme theme;
     private readonly ComboBox boardPicker = new() { MinWidth = 180, Margin = new(0,0,12,0) };
     private readonly ComboBox boxPicker = new() { MinWidth = 140 };
     private readonly ListBox library = new() { SelectionMode = SelectionMode.Extended, BorderThickness = new(0), Background = Brushes.Transparent };
     private readonly StackPanel boxes = new();
-    private readonly TextBlock status = Text("", 12, "#59677E");
-    private readonly TextBlock warning = Text("", 12, "#9B4500");
+    private readonly TextBlock status;
+    private readonly TextBlock warning;
     private readonly TextBox search = new() { Margin = new(0,10,0,10), Padding = new(8,6,8,6), ToolTip = "筛选桌面项目" };
     private bool refreshing;
     private string? selectedBoard;
@@ -22,13 +23,29 @@ public sealed class MainWindow : CommunityWindow
     private Point dragStart;
     private const string InternalDrag = "MagicCommunity.Reference.v1";
     private static SolidColorBrush Brush(string color) => new((Color)ColorConverter.ConvertFromString(color));
-    private static TextBlock Text(string value, double size=14, string color="#253650") => new() { Text=value, FontSize=size, Foreground=Brush(color), TextWrapping=TextWrapping.Wrap };
+    // This window used to hardcode a light palette and rely on the inherited foreground. On a dark
+    // system theme that foreground is white while the buttons stayed white, so the labels were
+    // white on white. Route every tone through the same palette the settings window already uses.
+    private Brush Tone(string color) => color switch
+    {
+        "#253650" => theme.Ink,
+        "#64748B" or "#59677E" or "#8290A8" => theme.Muted,
+        "#9B4500" => theme.Dark ? Brush("#E8A33D") : Brush("#9B4500"),
+        _ => Brush(color)
+    };
+    private TextBlock Text(string value, double size=14, string color="#253650") => new() { Text=value, FontSize=size, Foreground=Tone(color), TextWrapping=TextWrapping.Wrap };
     public MainWindow(AppController controller, string? board = null)
     {
+        theme = new NativeWpfTheme();
+        status = Text("", 12, "#59677E");
+        warning = Text("", 12, "#9B4500");
         this.controller = controller; fixedBoard = board; selectedBoard = board;
         Title = board is null ? "Magic 视界社区版" : "Magic 视界 · 收纳窗";
         Width = board is null ? 1060 : 580; Height = 700; MinWidth = 400; MinHeight = 340;
-        FontFamily = CommunityFont.Family; FontSize = 13; Background = Brush("#F4F6FB");
+        theme.Apply(this); FontSize = 13;
+        // Belt and braces: the implicit style sets these too, but the pickers are created in field
+        // initialisers, before the window has any resources to look up.
+        foreach (var picker in new[] { boardPicker, boxPicker }) { picker.Background = theme.Surface; picker.Foreground = theme.Ink; picker.BorderBrush = theme.Divider; }
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         var root = new DockPanel { Margin = new(22), Background = Background };
         var header = new StackPanel();
@@ -98,7 +115,9 @@ public sealed class MainWindow : CommunityWindow
     private sealed record ReferenceDrag(string? SourceBox, DesktopItem[] Items);
     private Button Button(string title, Action action)
     {
-        var button = new Button { Content = title, Padding = new(10,6,10,6), Margin = new(0,0,7,5), Background = Brushes.White, BorderBrush = Brush("#D5DDEC"), BorderThickness = new(1), Cursor = Cursors.Hand };
+        // No local background or border: the themed style owns them, so the button follows the
+        // system light/dark mode instead of staying white under white text.
+        var button = new Button { Content = title, Padding = new(10,6,10,6), Margin = new(0,0,7,5), Cursor = Cursors.Hand };
         button.Click += (_, _) => { try { action(); } catch (Exception ex) { controller.Error(title, ex); } };
         return button;
     }
@@ -153,7 +172,7 @@ public sealed class MainWindow : CommunityWindow
     }
     private FrameworkElement BoxView(Box box)
     {
-        var border = new Border { Background = Brushes.White, BorderBrush = Brush("#DFE5F0"), BorderThickness = new(1), CornerRadius = new(10), Padding = new(12), Margin = new(0,0,0,12), AllowDrop = !controller.Store.ReadOnly };
+        var border = new Border { Background = theme.WindowCard, BorderBrush = theme.Divider, BorderThickness = new(1), CornerRadius = new(10), Padding = new(12), Margin = new(0,0,0,12), AllowDrop = !controller.Store.ReadOnly };
         var stack = new StackPanel(); var title = new DockPanel();
         var ops = new StackPanel { Orientation = Orientation.Horizontal }; DockPanel.SetDock(ops, Dock.Right);
         ops.Children.Add(Button("改名", () => RenameBox(box)));
@@ -165,7 +184,7 @@ public sealed class MainWindow : CommunityWindow
         {
             foreach (var item in box.Items)
             {
-                var row = new Border { Child = ItemContent(item), Padding = new(7), Margin = new(0,2,0,0), Background = Brush("#F7F9FD"), CornerRadius = new(5), ToolTip = item.Target, Cursor = Cursors.Hand };
+                var row = new Border { Child = ItemContent(item), Padding = new(7), Margin = new(0,2,0,0), Background = theme.WindowCard, CornerRadius = new(5), ToolTip = item.Target, Cursor = Cursors.Hand };
                 Point start = default;
                 row.MouseLeftButtonDown += (_, e) => { start = e.GetPosition(row); if (e.ClickCount == 2) controller.Open(item.Target); };
                 row.MouseMove += (_, e) =>
@@ -235,6 +254,7 @@ public sealed class MainWindow : CommunityWindow
     private string? Prompt(string title,string label,string initial)
     {
         var dialog=new CommunityWindow{Title=title,Owner=this,Width=360,Height=190,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily};
+        theme.Apply(dialog);
         var panel=new StackPanel{Margin=new(18)}; panel.Children.Add(Text(label));
         var input=new TextBox{Text=initial,MaxLength=80,Margin=new(0,10,0,12),Padding=new(5)}; panel.Children.Add(input);
         panel.Children.Add(Button("保存",()=>{if(!string.IsNullOrWhiteSpace(input.Text)) dialog.DialogResult=true;})); dialog.Content=panel;
@@ -261,6 +281,7 @@ public sealed class MainWindow : CommunityWindow
     private void ShowSettings()
     {
         var dialog=new CommunityWindow{Title="设置与调试",Owner=this,Width=480,Height=350,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=FontFamily};
+        theme.Apply(dialog);
         var panel=new StackPanel{Margin=new(20)};
         panel.Children.Add(Text("渲染方式",18));panel.Children.Add(Text("本机默认使用软件渲染。切换后重新打开应用生效；可在真实拖拽体验中比较。",12,"#64748B"));
         var software=new CheckBox{Content="软件渲染",IsChecked=controller.State.SoftwareRendering,Margin=new(0,15,0,15),IsEnabled=!controller.Store.ReadOnly};panel.Children.Add(software);

@@ -43,11 +43,14 @@ internal sealed class NativeWpfTheme
         foreach(var type in new[]{typeof(Button),typeof(ToggleButton),typeof(CheckBox),typeof(RadioButton),typeof(ComboBox),typeof(TextBox),typeof(ListBox),typeof(ListBoxItem),typeof(ComboBoxItem)}){
             var style=new Style(type);style.Setters.Add(new Setter(Control.FocusVisualStyleProperty,null));
             style.Setters.Add(new Setter(Control.ForegroundProperty,Ink));
-            if(type==typeof(Button)||type==typeof(TextBox)||type==typeof(ListBox)||type==typeof(ListBoxItem)||type==typeof(ComboBoxItem)){
+            if(type==typeof(Button)||type==typeof(TextBox)||type==typeof(ListBox)||type==typeof(ListBoxItem)||type==typeof(ComboBoxItem)||type==typeof(ComboBox)){
                 style.Setters.Add(new Setter(Control.BackgroundProperty,type==typeof(ListBoxItem)||type==typeof(ComboBoxItem)?Brushes.Transparent:Surface));
                 style.Setters.Add(new Setter(Control.BorderBrushProperty,Divider));
                 style.Setters.Add(new Setter(Control.BorderThicknessProperty,new Thickness(type==typeof(ListBoxItem)||type==typeof(ComboBoxItem)?0:1)));
-                style.Setters.Add(new Setter(Control.TemplateProperty,NeutralTemplate(type)));
+                // ComboBox needs its own template: the stock one paints the face with a hardcoded
+                // light gradient and ignores Background, so on a dark theme it stayed white under
+                // white text. This keeps the toggle and popup parts the control requires.
+                style.Setters.Add(new Setter(Control.TemplateProperty,type==typeof(ComboBox)?ComboBoxTemplate():NeutralTemplate(type)));
             }
             if(type==typeof(Button))style.Setters.Add(new Setter(Control.HorizontalContentAlignmentProperty,HorizontalAlignment.Center));
             if(type==typeof(TextBox)){
@@ -75,6 +78,65 @@ internal sealed class NativeWpfTheme
             return neutral;
         }
         public object[] ConvertBack(object value,Type[] targets,object parameter,System.Globalization.CultureInfo culture)=>throw new NotSupportedException();
+    }
+    private ControlTemplate ComboBoxTemplate()
+    {
+        var root=new FrameworkElementFactory(typeof(Grid));
+        var toggle=new FrameworkElementFactory(typeof(ToggleButton),"ToggleButton");
+        toggle.SetValue(UIElement.FocusableProperty,false);
+        toggle.SetValue(ButtonBase.ClickModeProperty,ClickMode.Press);
+        toggle.SetBinding(ToggleButton.IsCheckedProperty,new Binding("IsDropDownOpen"){RelativeSource=new RelativeSource(RelativeSourceMode.TemplatedParent),Mode=BindingMode.TwoWay});
+        // Inside the ComboBox template the toggle's TemplatedParent is the ComboBox, but the face
+        // below sits inside the toggle's own template, where TemplatedParent is the toggle. Without
+        // forwarding these three, the face reads the toggle's default fill - white - and the combo
+        // stays white under white text no matter what the style sets.
+        toggle.SetBinding(Control.BackgroundProperty,TemplateParent("Background"));
+        toggle.SetBinding(Control.BorderBrushProperty,TemplateParent("BorderBrush"));
+        toggle.SetBinding(Control.BorderThicknessProperty,TemplateParent("BorderThickness"));
+        var face=new FrameworkElementFactory(typeof(Border),"Face");
+        face.SetValue(FrameworkElement.MinHeightProperty,26.0);
+        face.SetBinding(Border.BackgroundProperty,TemplateParent("Background"));
+        face.SetBinding(Border.BorderBrushProperty,TemplateParent("BorderBrush"));
+        face.SetBinding(Border.BorderThicknessProperty,TemplateParent("BorderThickness"));
+        face.SetValue(Border.CornerRadiusProperty,new CornerRadius(ControlRadius));
+        var layout=new FrameworkElementFactory(typeof(DockPanel));
+        var arrow=new FrameworkElementFactory(typeof(System.Windows.Shapes.Path),"Arrow");
+        arrow.SetValue(System.Windows.Shapes.Path.DataProperty,Geometry.Parse("M 0 0 L 3.5 3.5 L 7 0"));
+        arrow.SetValue(System.Windows.Shapes.Path.StrokeProperty,Ink);
+        arrow.SetValue(System.Windows.Shapes.Path.StrokeThicknessProperty,1.3);
+        arrow.SetValue(FrameworkElement.WidthProperty,7.0);
+        arrow.SetValue(FrameworkElement.HeightProperty,3.5);
+        arrow.SetValue(FrameworkElement.MarginProperty,new Thickness(0,0,9,0));
+        arrow.SetValue(FrameworkElement.VerticalAlignmentProperty,VerticalAlignment.Center);
+        arrow.SetValue(DockPanel.DockProperty,Dock.Right);
+        var content=new FrameworkElementFactory(typeof(ContentPresenter),"Content");
+        content.SetValue(FrameworkElement.MarginProperty,new Thickness(10,0,4,0));
+        content.SetValue(FrameworkElement.VerticalAlignmentProperty,VerticalAlignment.Center);
+        content.SetBinding(ContentPresenter.ContentProperty,new Binding("SelectionBoxItem"){RelativeSource=new RelativeSource(RelativeSourceMode.TemplatedParent)});
+        content.SetBinding(ContentPresenter.ContentTemplateProperty,new Binding("SelectionBoxItemTemplate"){RelativeSource=new RelativeSource(RelativeSourceMode.TemplatedParent)});
+        layout.AppendChild(arrow);layout.AppendChild(content);
+        face.AppendChild(layout);
+        var toggleTemplate=new ControlTemplate(typeof(ToggleButton));toggleTemplate.VisualTree=face;
+        toggle.SetValue(Control.TemplateProperty,toggleTemplate);
+        root.AppendChild(toggle);
+        var popup=new FrameworkElementFactory(typeof(Popup),"PART_Popup");
+        popup.SetValue(Popup.PlacementProperty,PlacementMode.Bottom);
+        popup.SetValue(Popup.AllowsTransparencyProperty,true);
+        popup.SetBinding(Popup.IsOpenProperty,new Binding("IsDropDownOpen"){RelativeSource=new RelativeSource(RelativeSourceMode.TemplatedParent)});
+        var drop=new FrameworkElementFactory(typeof(Border),"DropDown");
+        drop.SetBinding(Border.BackgroundProperty,TemplateParent("Background"));
+        drop.SetBinding(Border.BorderBrushProperty,TemplateParent("BorderBrush"));
+        drop.SetValue(Border.BorderThicknessProperty,new Thickness(1));
+        drop.SetValue(Border.CornerRadiusProperty,new CornerRadius(ControlRadius));
+        drop.SetValue(Border.PaddingProperty,new Thickness(2));
+        var scroll=new FrameworkElementFactory(typeof(ScrollViewer));
+        scroll.SetValue(ScrollViewer.CanContentScrollProperty,true);
+        scroll.SetValue(FrameworkElement.MaxHeightProperty,320.0);
+        scroll.AppendChild(new FrameworkElementFactory(typeof(ItemsPresenter)));
+        drop.AppendChild(scroll);
+        popup.AppendChild(drop);
+        root.AppendChild(popup);
+        var template=new ControlTemplate(typeof(ComboBox));template.VisualTree=root;return template;
     }
     private ControlTemplate NeutralTemplate(Type type)
     {
