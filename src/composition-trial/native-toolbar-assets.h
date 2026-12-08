@@ -26,19 +26,21 @@ struct NativeToolbarVisual {
 };
 struct NativeToolbarSvg {
     std::map<std::wstring,com_ptr<ID2D1SvgDocument>> documents;
+    // Diagnostic hook: the caller owns telemetry, this struct does not.
+    inline static void (*Failure)(wchar_t const *,wchar_t const *)=nullptr;
     bool Draw(ID2D1DeviceContext *context,std::wstring const &requested,D2D1_RECT_F rect,D2D1_COLOR_F ink) {
         auto name=HonorReferenceGlyph(requested);
         com_ptr<ID2D1DeviceContext> c;c.copy_from(context);
-        auto svgContext=c.try_as<ID2D1DeviceContext5>();if(!svgContext)return false;
+        auto svgContext=c.try_as<ID2D1DeviceContext5>();if(!svgContext){if(Failure)Failure(requested.c_str(),L"no-svg-context");return false;}
         auto found=documents.find(name);
         if(found==documents.end()) {
             char const *source=nullptr;
             for(auto const &asset:HonorSvgAssets)if(name==asset.name){source=asset.svg;break;}
             if(!source)for(auto const &asset:ToolbarSvgAssets)if(name==asset.name){source=asset.svg;break;}
-            if(!source)return false;
+            if(!source){if(Failure)Failure(name.c_str(),L"missing");return false;}
             com_ptr<IStream> stream;stream.attach(SHCreateMemStream(reinterpret_cast<BYTE const*>(source),static_cast<UINT>(strlen(source))));
             com_ptr<ID2D1SvgDocument> doc;
-            if(FAILED(svgContext->CreateSvgDocument(stream.get(),{24,24},doc.put())))return false;
+            if(FAILED(svgContext->CreateSvgDocument(stream.get(),{24,24},doc.put()))){if(Failure)Failure(name.c_str(),L"parse");return false;}
             if(documents.size()>=64)documents.clear();found=documents.emplace(name,std::move(doc)).first;
         }
         com_ptr<ID2D1SvgElement> root;found->second->GetRoot(root.put());

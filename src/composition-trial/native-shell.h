@@ -1148,6 +1148,19 @@ inline void NativeBar::PaintPreview70(ID2D1DeviceContext *c)
         check_hresult(c->CreateLinearGradientBrush(D2D1::LinearGradientBrushProperties({0,0},{0,height}),colors.get(),brush.put()));
         c->FillRectangle({0,0,width,height},brush.get());
     }
+    // Toolbar rows are drawn into the bar surface itself. It keeps one raster pass
+    // for every item and avoids a second compositor surface per status glyph.
+    if(!dock){
+        for(int i=0;i<static_cast<int>(rows.size());++i){auto const &row=rows[i];
+            if(row.offscreen||row.control==L"corner"||row.control==L"bar-separator"||row.control==L"drag-ghost")continue;
+            if(Bool(entries[i],L"compoundParent"))continue;
+            D2D1_MATRIX_3X2_F previous{};c->GetTransform(&previous);
+            c->SetTransform(D2D1::Matrix3x2F::Translation(row.rect.left,row.rect.top)*previous);
+            if(downId==row.id||focus==i)p.Fill({0,0,row.rect.right-row.rect.left,row.rect.bottom-row.rect.top},D2D1::ColorF(1,1,1,focus==i?.07f:.10f),6);
+            PaintToolbarItem(c,i);
+            c->SetTransform(previous);
+        }
+    }
     // Corner commands keep their hit targets without a colored hover overlay.
     if(dock&&rows.empty()){
         com_ptr<IDWriteTextFormat> format;check_hresult(app.graphics.text->CreateTextFormat(app.graphics.fonts.family.c_str(),app.graphics.fonts.collection.get(),DWRITE_FONT_WEIGHT_NORMAL,DWRITE_FONT_STYLE_ITALIC,DWRITE_FONT_STRETCH_NORMAL,12.8f,L"",format.put()));
@@ -1169,7 +1182,10 @@ inline void NativeBar::Draw()
     int w = dock?static_cast<int>(std::ceil(width*dpi/96)):rect.right, h = dock?static_cast<int>(std::ceil(height*dpi/96)):rect.bottom;
     if (w < 1 || h < 1 || static_cast<size_t>(w) * h * 4 > 8 * 1024 * 1024)
         return;
-    visual.Size({static_cast<float>(w), static_cast<float>(h)});
+    // Composition sizes are DIPs. The surface is measured in pixels, so a toolbar
+    // sized from pixels stretched by dpi/96 and pushed its right side off screen.
+    visual.Size(dock?float2{static_cast<float>(w),static_cast<float>(h)}
+                      :float2{static_cast<float>(width),static_cast<float>(height)});
     if (!surface || surfaceBytes != static_cast<size_t>(w) * h * 4)
     {
         surface = app.graphics.composition.CreateDrawingSurface(

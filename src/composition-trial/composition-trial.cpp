@@ -2570,6 +2570,8 @@ int CheckFolderGeometry()
 #include "../../tools/review/native-close-fixture-checks.h"
 #include "../../tools/review/native-tray-motion-checks.h"
 #include "native-transition.h"
+// The SVG cache has no App reference; the host installs one sink for diagnostics.
+static App *g_diagnosticApp = nullptr;
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int)
 {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
@@ -2655,7 +2657,11 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int)
         std::wstring pipe;
         DWORD parent = 0;
         long long birth = 0;
-        App app;
+        App app; g_diagnosticApp = &app;
+        NativeToolbarSvg::Failure=[](wchar_t const *glyph,wchar_t const *reason){
+            static int reported=0;if(reported>=12)return;++reported;
+            JsonObject detail;Put(detail,L"glyph",std::wstring(glyph));Put(detail,L"reason",std::wstring(reason));
+            if(g_diagnosticApp)g_diagnosticApp->Telemetry(L"svg-glyph",detail);};
         for (int i = 1; i < count; i++)
         {
             std::wstring arg = args[i];

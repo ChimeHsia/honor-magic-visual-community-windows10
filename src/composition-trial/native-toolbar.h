@@ -99,6 +99,10 @@ inline void NativeBar::ToolbarFade(Visual const &visual,bool entering) {
     auto scale=compositor.CreateVector3KeyFrameAnimation();float from=entering?.4f:1,to=entering?1.f:.4f;scale.InsertKeyFrame(0,{from,from,1});scale.InsertKeyFrame(1,{to,to,1},easing);scale.Duration(std::chrono::milliseconds(200));visual.StartAnimation(L"Scale",scale);
 }
 inline void NativeBar::SyncToolbarVisuals() {
+    // The toolbar paints its rows straight into the bar surface: per-row surfaces
+    // were created with correct geometry yet never appeared for the status items,
+    // so the top bar no longer depends on that layer. The Dock keeps it.
+    if(!dock){if(toolbarLayer.Children().Count())toolbarLayer.Children().RemoveAll();toolbarVisuals.clear();return;}
     std::set<std::wstring> live;auto now=GetTickCount64();size_t bytes=0;for(auto const &[_,v]:toolbarVisuals)bytes+=v.bytes+v.mediaBytes;
     // Axial clipping is installed before any item becomes visible. Keep inward
     // room for magnification, but never expose icons beyond the scroll viewport.
