@@ -12,8 +12,20 @@ namespace MagicCommunity;
 // backend route instead of a second, hand-rolled snapshot.
 internal sealed class HostShellData(AppController controller, bool interactive)
 {
-    private readonly JsonElement configuration =
-        JsonSerializer.SerializeToElement(NativeSystemBarDefaults.CreateInstalledConfiguration());
+    // The Dock keeps applications only: the toolbar already carries the tray, so
+    // repeating it below duplicated every system state.
+    private readonly JsonElement configuration = Configuration();
+
+    private static JsonElement Configuration()
+    {
+        var node = NativeSystemBarDefaults.CreateInstalledConfiguration();
+        if (node["dock"]?["sections"]?["right"] is JsonArray right)
+            for (int i = right.Count - 1; i >= 0; i--)
+                if (right[i]?["kind"]?.GetValue<string>() == "module" &&
+                    right[i]?["module"]?.GetValue<string>() == "magic.tray")
+                    right.RemoveAt(i);
+        return JsonSerializer.SerializeToElement(node);
+    }
 
     private string stamp = "";
     internal string Stamp => stamp;
@@ -21,6 +33,10 @@ internal sealed class HostShellData(AppController controller, bool interactive)
     internal int AppCount { get; private set; }
     internal string Rejected { get; private set; } = "";
     internal NativeSystemStatus Status { get; private set; } = NativeSystemStatus.Read();
+    private JsonElement publishedSnapshot, publishedConfiguration;
+    private Dictionary<string, JsonElement> publishedProviders = new(StringComparer.Ordinal);
+    internal NativeSystemPresentationSession.Published Published() =>
+        new(publishedConfiguration, publishedSnapshot, publishedProviders);
 
     internal JsonObject Build()
     {
@@ -33,7 +49,13 @@ internal sealed class HostShellData(AppController controller, bool interactive)
         var snapshot = JsonSerializer.SerializeToElement(Snapshot(windows));
         var providers = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
         foreach (var (topic, value) in Providers()) providers[topic] = JsonSerializer.SerializeToElement(value);
-        return NativeSystemPresentation.Project(snapshot, configuration, providers, interactive, Environment.ProcessId);
+        // Projection vs. interaction stays the presentation layer's call: the
+        // preview harness is read-only and only a real takeover accepts clicks.
+        var view = NativeSystemPresentation.Project(snapshot, configuration, providers, interactive, Environment.ProcessId);
+        publishedConfiguration = configuration;
+        publishedSnapshot = snapshot;
+        publishedProviders = providers;
+        return view;
     }
 
     private JsonObject Snapshot(IReadOnlyList<AppWindow> windows)

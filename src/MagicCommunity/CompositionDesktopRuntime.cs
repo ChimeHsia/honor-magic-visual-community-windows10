@@ -40,7 +40,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     private readonly EncoDeckIntegration encodeckApp;
     private readonly NativeWeather weather;
     private readonly NativeClipboardImage clipboardImage;
-    private readonly CompositionPopupSession? popups;
+    private CompositionPopupSession? popups;
     private CompositionShellSession? shell;
     private readonly HostShellData bars;
     private string publishedBars="";
@@ -160,6 +160,53 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         }
         finally{Interlocked.Exchange(ref barsGate,0);}
     }
+    // Bar rows are command sources only on a real takeover and only while no
+    // independent backend owns the shell stream; that backend keeps its own reader.
+    private async Task ServeCommands()
+    {
+        if(shell is null||independentSystem is not null)return;
+        while(!stop.IsCancellationRequested){
+            if(independentSystem is not null)return;
+            JsonElement command;
+            try{command=JsonSerializer.SerializeToElement(await shell.Next(stop.Token));}
+            catch(OperationCanceledException){return;}
+            catch(Exception error)when(error is not OutOfMemoryException){controller.Log("shell_command_error",new{error=error.Message});return;}
+            try{await HandleShellCommand(command);}
+            catch(Exception error)when(error is not OutOfMemoryException){controller.Log("shell_command_failed",new{error=error.Message});}
+        }
+    }
+    private async Task HandleShellCommand(JsonElement command)
+    {
+        string id=command.TryGetProperty("id",out var value)&&value.ValueKind==JsonValueKind.String?value.GetString()??"":"";
+        string module=id.StartsWith("default-toolbar-",StringComparison.Ordinal)?id["default-toolbar-".Length..]:"";
+        string? widget=PopupFor(module);
+        if(widget is null||popups is null)return;
+        var state=bars.Published();
+        var panel=NativeSystemPanel.Build(widget,state);
+        panel.Data["hostPid"]=Environment.ProcessId;
+        GetCursorPos(out var point);
+        await popups.Open(JsonSerializer.SerializeToElement(new{
+            widgetId=widget,
+            payload=new{desiredPosition=new{x=point.X,y=point.Y},alignX="Center",alignY=point.Y>SystemParameters.PrimaryScreenHeight/2?"End":"Start"},
+            data=panel.Data
+        }),stop.Token);
+    }
+    private static string? PopupFor(string module)=>module switch
+    {
+        "magic.user" => "@magic/user-menu",
+        "magic.audio" => "@magic/dock-media-popup",
+        "magic.network" => "@magic/dock-network-popup",
+        "magic.bluetooth" => "@magic/dock-bluetooth-popup",
+        "magic.notifications" => "@magic/dock-notifications",
+        "magic.clock" => "@magic/dock-calendar-popup",
+        "magic.tray" => "@magic/dock-system-tray",
+        "magic.keyboard" => "@magic/dock-keyboard-selector",
+        "magic.quick-settings" => "@magic/quick-settings",
+        "magic.power-menu" => "@magic/power-menu",
+        _ => null,
+    };
+    [StructLayout(LayoutKind.Sequential)]private struct BarPoint{public int X,Y;}
+    [DllImport("user32.dll")]private static extern bool GetCursorPos(out BarPoint point);
     private async Task Send(object value)
     {
         byte[] bytes=JsonSerializer.SerializeToUtf8Bytes(value,Wire);if(bytes.Length>MaxPacket)throw new InvalidDataException("原生桌面数据超过单包上限。");
@@ -550,6 +597,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
             // handshake, which this loop has to read.
             _=Task.Run(()=>PublishBars(true));
             _=Task.Run(async ()=>{while(!stop.IsCancellationRequested){try{await Task.Delay(1200,stop.Token);await PublishBars(false);}catch(OperationCanceledException){return;}catch(Exception error)when(error is not OutOfMemoryException){controller.Log("composition_bars_error",new{error=error.Message});}}});
+            if(!preview)_=ServeCommands();
             if(NativeSystemDeployment.Selected(controller.Root) is {} deployment){
                 // Keep the renderer transport serving while readiness callbacks
                 // arrive. Waiting here would deadlock shell-ready behind Start.
