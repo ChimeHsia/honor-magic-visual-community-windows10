@@ -1179,13 +1179,14 @@ inline void NativeBar::Draw()
     {SyncToolbarVisuals();auto key=std::to_wstring(width)+L":"+std::to_wstring(height)+L":"+std::to_wstring(dpi)+L":"+std::to_wstring(dark)+L":"+std::to_wstring(-1)+L":"+std::to_wstring(!downId.empty())+L":"+std::to_wstring(rows.empty())+L":"+std::to_wstring(Preview70Theme::revision)+L":"+std::to_wstring(Glass())+L":"+std::to_wstring(paintedTransparentToolbar)+L":"+std::to_wstring(Bool(app.model.preferences,L"transparentToolbarMask"))+L":"+std::to_wstring(Bool(app.model.preferences,L"toolbarOutline",true));if(key==toolbarBackgroundKey&&surface){ApplyDockReflow();return;}toolbarBackgroundKey=key;}
     RECT rect{};
     GetClientRect(hwnd, &rect);
-    int w = dock?static_cast<int>(std::ceil(width*dpi/96)):rect.right, h = dock?static_cast<int>(std::ceil(height*dpi/96)):rect.bottom;
+    int w = static_cast<int>(std::ceil(width*dpi/96)), h = static_cast<int>(std::ceil(height*dpi/96));
     if (w < 1 || h < 1 || static_cast<size_t>(w) * h * 4 > 8 * 1024 * 1024)
         return;
-    // Composition sizes are DIPs. The surface is measured in pixels, so a toolbar
-    // sized from pixels stretched by dpi/96 and pushed its right side off screen.
-    visual.Size(dock?float2{static_cast<float>(w),static_cast<float>(h)}
-                      :float2{static_cast<float>(width),static_cast<float>(height)});
+    // The surface brush stretches its pixels onto the sprite, and this compositor
+    // maps one DIP to one pixel. Sprite and surface therefore use the same pixel
+    // size; a sprite sized from the DIP layout squeezed the bar into 80% of the
+    // window while hit testing still addressed the full DIP width.
+    visual.Size({static_cast<float>(w),static_cast<float>(h)});
     if (!surface || surfaceBytes != static_cast<size_t>(w) * h * 4)
     {
         surface = app.graphics.composition.CreateDrawingSurface(
