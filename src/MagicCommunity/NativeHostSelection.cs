@@ -19,6 +19,10 @@ internal static class NativeHostSelection
     {
         if(NativeSystemDeployment.IsSelected(root)){_ = NativeSystemDeployment.Selected(root)??throw new InvalidDataException("Independent native deployment is absent.");return;}
         if(CompositionPopupSession.Selected(root).Length==0)return;
+        // The handshake guards hosts that draw the flyouts themselves. This tree
+        // draws them in the composition renderer, so an unselected community host
+        // has nothing to verify.
+        if(!File.Exists(Path.Combine(root,"runtime","desktop","host.current.json")))return;
         string path=Resolve(root);byte[] marker=System.Text.Encoding.ASCII.GetBytes("Magic.NativePopups/1");
         using var stream=File.OpenRead(path);byte[] buffer=new byte[65536+marker.Length];int carry=0,count;
         while((count=stream.Read(buffer,carry,buffer.Length-carry))>0){int length=carry+count;if(buffer.AsSpan(0,length).IndexOf(marker)>=0)return;carry=Math.Min(marker.Length-1,length);buffer.AsSpan(length-carry,carry).CopyTo(buffer);}
