@@ -28,6 +28,8 @@ internal sealed class HostShellData(AppController controller, bool interactive)
     }
 
     private string stamp = "";
+    private readonly TrayCapture? tray = TrayCapture.Start();
+    private Dictionary<string, string> trayImages = new(StringComparer.Ordinal);
     internal string Stamp => stamp;
     internal int WindowCount { get; private set; }
     internal int AppCount { get; private set; }
@@ -49,6 +51,9 @@ internal sealed class HostShellData(AppController controller, bool interactive)
         var snapshot = JsonSerializer.SerializeToElement(Snapshot(windows));
         var providers = new Dictionary<string, JsonElement>(StringComparer.Ordinal);
         foreach (var (topic, value) in Providers()) providers[topic] = JsonSerializer.SerializeToElement(value);
+        // A tray icon appearing or disappearing changes what the bar must show even
+        // when the window list is identical.
+        stamp += "|tray:" + string.Join(',', trayImages.Keys);
         // Projection vs. interaction stays the presentation layer's call: the
         // preview harness is read-only and only a real takeover accepts clicks.
         var view = NativeSystemPresentation.Project(snapshot, configuration, providers, interactive, Environment.ProcessId);
@@ -135,10 +140,10 @@ internal sealed class HostShellData(AppController controller, bool interactive)
         },
         ["input"] = Input(),
         ["notifications"] = new JsonObject { ["available"] = false, ["access"] = "denied", ["notifications"] = new JsonArray() },
-        ["tray"] = new JsonObject { ["available"] = false, ["icons"] = new JsonArray() },
+        ["tray"] = Tray(),
         ["brightness"] = new JsonObject { ["available"] = false, ["displays"] = new JsonArray() },
         ["media"] = new JsonObject { ["available"] = false, ["sessions"] = new JsonArray() },
-        ["bluetooth"] = new JsonObject { ["available"] = false, ["radioOn"] = false, ["devices"] = new JsonArray() },
+        ["bluetooth"] = Bluetooth(),
     };
 
     private static JsonObject Input()
@@ -165,15 +170,113 @@ internal sealed class HostShellData(AppController controller, bool interactive)
                 }
             }
         }
+        var (imeAvailable, imeOpen, imeNative) = Ime();
         return new JsonObject
         {
             ["available"] = layouts.Count > 0,
-            ["imeAvailable"] = false,
-            ["imeOpen"] = false,
-            ["imeNative"] = false,
+            ["imeAvailable"] = imeAvailable,
+            ["imeOpen"] = imeOpen,
+            ["imeNative"] = imeNative,
             ["layouts"] = layouts,
         };
     }
+
+    // The toolbar shows the language face from this state, so a Chinese layout with
+    // an open native IME reads 中 and the same layout in English input reads 英.
+    private static (bool Available, bool Open, bool Native) Ime()
+    {
+        IntPtr focus = GetForegroundWindow();
+        if (focus == IntPtr.Zero) return (false, false, false);
+        uint thread = GetWindowThreadProcessId(focus, out _);
+        IntPtr layout = thread == 0 ? IntPtr.Zero : GetKeyboardLayout(thread);
+        bool available = layout != IntPtr.Zero && ImmIsIME(layout);
+        IntPtr context = ImmGetContext(focus);
+        if (context == IntPtr.Zero) return (available, false, false);
+        try
+        {
+            if (!ImmGetConversionStatus(context, out int conversion, out _)) return (available, false, false);
+            bool native = (conversion & ImeModeNative) != 0;
+            return (true, native, native);
+        }
+        finally { ImmReleaseContext(focus, context); }
+    }
+
+    private const int ImeModeNative = 0x0001;
+    [DllImport("imm32.dll")] private static extern IntPtr ImmGetContext(IntPtr window);
+    [DllImport("imm32.dll")] private static extern bool ImmReleaseContext(IntPtr window, IntPtr context);
+    [DllImport("imm32.dll")] private static extern bool ImmGetConversionStatus(IntPtr context, out int conversion, out int sentence);
+    [DllImport("imm32.dll")] private static extern bool ImmIsIME(IntPtr layout);
+
+    private JsonObject Tray()
+    {
+        if (tray is null) return new JsonObject { ["available"] = false, ["icons"] = new JsonArray() };
+        var icons = new JsonArray();
+        var images = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var icon in tray.Read())
+        {
+            string key = "tray:" + icon.Id;
+            if (icon.Png is not null) images[key] = "data:image/png;base64," + icon.Png;
+            icons.Add(new JsonObject
+            {
+                ["id"] = icon.Id,
+                ["tooltip"] = icon.Tooltip,
+                ["promoted"] = true,
+                ["imageVersion"] = icon.Version.ToString(CultureInfo.InvariantCulture),
+                ["executable"] = "",
+                ["ownerHwnd"] = icon.Owner.ToString(CultureInfo.InvariantCulture),
+                ["actionAvailable"] = true,
+            });
+        }
+        trayImages = images;
+        return new JsonObject { ["available"] = icons.Count > 0, ["icons"] = icons };
+    }
+
+    // The renderer asks for tray art by row key ("tray:<id>"); the shell session
+    // forwards that here instead of inventing a second image channel.
+    internal string? TrayImage(string key)
+    {
+        if (!trayImages.TryGetValue(key, out string? uri)) { TrayMiss ??= key; return null; }
+        TrayServed++;
+        return uri;
+    }
+    internal int TrayServed;
+    internal string? TrayMiss;
+    internal string TrayState => tray is null ? TrayCapture.LastError : $"ok:{trayImages.Count}/{TrayServed}/{TrayMiss}";
+
+    // bthprops is part of every Windows install and reports the radio without the    // WinRT projection, which this target framework does not carry.
+    private static JsonObject Bluetooth()
+    {
+        var parameters = new BluetoothFindRadioParams { Size = Marshal.SizeOf<BluetoothFindRadioParams>() };
+        IntPtr find = BluetoothFindFirstRadio(ref parameters, out IntPtr radio);
+        if (find == IntPtr.Zero || radio == IntPtr.Zero)
+        {
+            if (find != IntPtr.Zero) BluetoothFindRadioClose(find);
+            return new JsonObject { ["available"] = false, ["radioOn"] = false, ["devices"] = new JsonArray() };
+        }
+        try
+        {
+            bool connectable = BluetoothIsConnectable(radio);
+            return new JsonObject
+            {
+                ["available"] = true,
+                ["radioOn"] = connectable,
+                ["devices"] = new JsonArray(),
+            };
+        }
+        finally
+        {
+            CloseHandle(radio);
+            BluetoothFindRadioClose(find);
+        }
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct BluetoothFindRadioParams { public int Size; }
+
+    [DllImport("bthprops.cpl", CharSet = CharSet.Unicode)]
+    private static extern IntPtr BluetoothFindFirstRadio(ref BluetoothFindRadioParams parameters, out IntPtr radio);
+    [DllImport("bthprops.cpl")] private static extern bool BluetoothFindRadioClose(IntPtr find);
+    [DllImport("bthprops.cpl")] private static extern bool BluetoothIsConnectable(IntPtr radio);
 
     private static string Locale(int lcid)
     {

@@ -74,7 +74,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         bars=new(controller,!preview);
         // The preview harness has no widget to publish bars, so the host supplies
         // them itself. A real bridge keeps its own icon pipeline and settings.
-        shell??=new(controller.Root,ui,Send){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity};
+        shell??=new(controller.Root,ui,Send){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity,InlineImage=key=>bars?.TrayImage(key)};
+        // A bridge-owned session draws application icons itself, but notification-area
+        // art only exists in the host, so the key forwarder is attached either way.
+        shell.InlineImage??=key=>bars?.TrayImage(key);
         // A takeover without a widget bridge still owns one flyout: the host serves
         // exactly the flyouts enabled in app.current.json. The preview stays read-only
         // because it has no executor for what a panel would offer.
@@ -154,7 +157,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
                 string.Join(",", view[surface]?[section]?.AsArray().Select(row=>row?["id"]?.GetValue<string>()??"?").ToArray()??[]);
             using var document=JsonDocument.Parse(JsonSerializer.Serialize(new{data},Wire));
             var outcome=await shell.Update(document.RootElement,stop.Token);
-            Record("composition-bars",new{windows=bars.WindowCount,apps=bars.AppCount,rejected=bars.Rejected,
+            Record("composition-bars",new{windows=bars.WindowCount,apps=bars.AppCount,rejected=bars.Rejected,tray=bars.TrayState,
                 toolbarLeft=Ids(data,"toolbar","left"),toolbarCenter=Ids(data,"toolbar","center"),toolbarRight=Ids(data,"toolbar","right"),
                 dockLeft=Ids(data,"dock","left"),dockCenter=Ids(data,"dock","center"),dockRight=Ids(data,"dock","right"),
                 volume=bars.Status.VolumeKnown?Math.Round(bars.Status.Volume,2):(double?)null,muted=bars.Status.Muted,
