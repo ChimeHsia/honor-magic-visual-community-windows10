@@ -191,16 +191,18 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
             data=panel.Data
         }),stop.Token);
     }
+    // Flyout ids, not the Dock's plugin names: the renderer dispatches popups by
+    // NativePopupIds, which differs from the plugin id a Dock row carries.
     private static string? PopupFor(string module)=>module switch
     {
         "magic.user" => "@magic/user-menu",
-        "magic.audio" => "@magic/dock-media-popup",
-        "magic.network" => "@magic/dock-network-popup",
-        "magic.bluetooth" => "@magic/dock-bluetooth-popup",
-        "magic.notifications" => "@magic/dock-notifications",
-        "magic.clock" => "@magic/dock-calendar-popup",
-        "magic.tray" => "@magic/dock-system-tray",
-        "magic.keyboard" => "@magic/dock-keyboard-selector",
+        "magic.audio" => "@magic/media-popup",
+        "magic.network" => "@magic/network-popup",
+        "magic.bluetooth" => "@magic/bluetooth-popup",
+        "magic.notifications" => "@magic/notifications",
+        "magic.clock" => "@magic/calendar-popup",
+        "magic.tray" => "@magic/system-tray",
+        "magic.keyboard" => "@magic/keyboard-selector",
         "magic.quick-settings" => "@magic/quick-settings",
         "magic.power-menu" => "@magic/power-menu",
         _ => null,
