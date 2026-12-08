@@ -834,7 +834,13 @@ inline void NativeBar::Update(JsonObject const &snapshot, JsonObject const &scre
             // Keep the work area stable during window drags. Changing the
             // reservation to align Snap UI also relayouts the desktop/apps.
             LONG inset=static_cast<LONG>(h*scale)+2*margin;
-            bar.rc={left,bottomBar?bottom-inset:top,right,bottomBar?bottom:top+inset};
+            // Reserve against the monitor edge, never the current work area: the
+            // work area already contains our previous reservation, so basing the
+            // next one on it pushes the desktop down by one bar per relayout.
+            RECT edge{left,top,right,bottom};
+            MONITORINFO monitorInfo{sizeof(monitorInfo)};
+            if(GetMonitorInfoW(MonitorFromWindow(hwnd,MONITOR_DEFAULTTONEAREST),&monitorInfo))edge=monitorInfo.rcMonitor;
+            bar.rc={edge.left,bottomBar?edge.bottom:edge.top,edge.right,bottomBar?edge.bottom:edge.top+inset};
             SHAppBarMessage(ABM_QUERYPOS,&bar);
             if(bottomBar)bar.rc.top=bar.rc.bottom-inset;else bar.rc.bottom=bar.rc.top+inset;
             if(added||memcmp(&reservedBar,&bar.rc,sizeof(bar.rc))!=0)SHAppBarMessage(ABM_SETPOS,&bar);
@@ -1510,7 +1516,9 @@ inline LRESULT NativeBar::HandleMessage(HWND window,UINT message,WPARAM w,LPARAM
                 if(!Inside({self->contentX,self->contentY,self->contentX+self->width,self->contentY+self->height},x,y)&&self->Hit(x,y)<0)return HTTRANSPARENT;return HTCLIENT;}break;
         case NativeToolbarContrastWork::Message:self->FinishToolbarContrast(w);return 0;
         case WM_APP+21:
-            if(w==ABN_POSCHANGED&&!self->positioningBar){self->reservationDirty=true;self->shell.ScheduleGeometry();}
+            // Our own ABM_SETPOS raises ABN_POSCHANGED. Re-reserving on it feeds the
+            // work area back into the next reservation and walks the desktop down.
+            if(w==ABN_POSCHANGED&&!self->positioningBar){RECT work{};if(SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0)){LONG expected=Str(self->settings,L"position")==L"Bottom"?self->reservedBar.top:self->reservedBar.bottom;LONG actual=Str(self->settings,L"position")==L"Bottom"?work.bottom:work.top;if(std::abs(actual-expected)<=2)return 0;}self->reservationDirty=true;self->shell.ScheduleGeometry();}
             else if(w==ABN_FULLSCREENAPP)self->shell.ScheduleGeometry();
             return 0;
         case WM_WINDOWPOSCHANGED:
