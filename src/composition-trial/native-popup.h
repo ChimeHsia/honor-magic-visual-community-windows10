@@ -875,6 +875,19 @@ struct NativePopup
         if (!app.popupCycles && !passive && !measurement)
         {
             SetForegroundWindow(hwnd);
+            if(GetForegroundWindow()!=hwnd){
+                // Windows only honours SetForegroundWindow from the foreground
+                // process. Another application (a browser, a game) owning the
+                // foreground used to make this flyout refuse to open, so a click
+                // on the bar produced a short flash and nothing else. Borrow the
+                // foreground thread's input state long enough to take focus.
+                DWORD foregroundThread=GetWindowThreadProcessId(GetForegroundWindow(),nullptr),current=GetCurrentThreadId();
+                if(foregroundThread&&foregroundThread!=current){
+                    AttachThreadInput(foregroundThread,current,TRUE);
+                    SetForegroundWindow(hwnd);
+                    AttachThreadInput(foregroundThread,current,FALSE);
+                }
+            }
             if(GetForegroundWindow()==hwnd)SetFocus(hwnd);
         }
         shows++;
@@ -901,7 +914,10 @@ struct NativePopup
         Put(ready, L"window", static_cast<double>(reinterpret_cast<UINT_PTR>(hwnd)));
         HWND foreground=GetForegroundWindow();
         bool activated = app.popupCycles || passive || measurement || foreground == hwnd || InputFamily(foreground);
-        ready.Insert(L"shown", JsonValue::CreateBooleanValue(activated));
+        // Activation decides whether keyboard input reaches the panel, not whether
+        // it opens: the panel stays usable by pointer in either case.
+        ready.Insert(L"shown", JsonValue::CreateBooleanValue(true));
+        ready.Insert(L"activated", JsonValue::CreateBooleanValue(activated));
         auto owner = life;
         app.Request(ready, [owner](JsonObject const &response) {
             if(owner->owner){if(!Bool(response,L"ok"))owner->owner->Hide();
@@ -909,7 +925,8 @@ struct NativePopup
         });
         if (!activated)
         {
-            Hide(false);
+            // Keep the panel on screen without focus; pointer clicks still work.
+            Metrics(L"popup-shown-unfocused");
             return;
         }
         Metrics(L"popup-shown");
