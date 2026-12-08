@@ -75,6 +75,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         // The preview harness has no widget to publish bars, so the host supplies
         // them itself. A real bridge keeps its own icon pipeline and settings.
         shell??=new(controller.Root,ui,Send){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity};
+        // A takeover without a widget bridge still owns one flyout: the host serves
+        // exactly the flyouts enabled in app.current.json. The preview stays read-only
+        // because it has no executor for what a panel would offer.
+        if(!preview)popups??=new(controller.Root,CompositionPopupSession.Selected(controller.Root),ui,Send,()=>connected&&!disposed){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity};
     }
     private async Task<object> Probe(JsonElement body,CancellationToken cancellation){
         string action=body.TryGetProperty("action",out var a)?a.GetString()??"snapshot":"snapshot";
