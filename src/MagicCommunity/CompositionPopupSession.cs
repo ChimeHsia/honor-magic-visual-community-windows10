@@ -37,6 +37,10 @@ internal sealed class CompositionPopupSession : IDisposable
     internal Func<ApplicationIconSource,string?>? ApplicationIcon;
     internal Func<ApplicationIconSource,string>? ApplicationIdentity;
     internal Func<string,string?>? InlineImage;
+    // A panel row that opens the host's own windows (设置/关于/更新/账号/反馈/退出)
+    // completes its receipt here and nothing else consumes it: the renderer has no
+    // executor for host UI. Forward those actions to the host entry point.
+    internal Action<string>? CommunityAction;
     private readonly Dictionary<string,ApplicationIconSource> images=new(StringComparer.Ordinal);
     private void RegisterImages(JsonElement data)
     {
@@ -265,6 +269,8 @@ internal sealed class CompositionPopupSession : IDisposable
         current.Ready.TrySetResult(true);
         current.Done.TrySetResult(result.Clone());
         current = null;images.Clear();
+        if (action is "settings" or "update" or "about" or "account" or "feedback" or "exit")
+            CommunityAction?.Invoke(action);
     }
     private void FinishCurrent(string action)
     {

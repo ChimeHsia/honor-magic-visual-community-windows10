@@ -82,6 +82,14 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         // exactly the flyouts enabled in app.current.json. The preview stays read-only
         // because it has no executor for what a panel would offer.
         if(!preview)popups??=new(controller.Root,CompositionPopupSession.Selected(controller.Root),ui,Send,()=>connected&&!disposed){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity};
+        if(popups is not null)popups.CommunityAction=kind=>{_ = CommunityMenu(kind);};
+    }
+    // The host entry point owns these windows. Failures stay in the log instead of
+    // surfacing as a panel that closes and does nothing.
+    private async Task CommunityMenu(string kind)
+    {
+        try{await Call("/community-menu",new{kind});}
+        catch(Exception error)when(error is not OutOfMemoryException){controller.Log("popup_action_failed",new{kind,error=error.Message});}
     }
     private async Task<object> Probe(JsonElement body,CancellationToken cancellation){
         string action=body.TryGetProperty("action",out var a)?a.GetString()??"snapshot":"snapshot";
