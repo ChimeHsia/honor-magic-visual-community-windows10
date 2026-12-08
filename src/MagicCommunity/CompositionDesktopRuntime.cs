@@ -51,6 +51,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     private CompositionDragLease? dragLease;
     private Process? child;
     private CompositionRendererIdentity? identity;
+    private NativeTaskbarLease? taskbar;
     private bool disposed,connected,queued,previewBenchmarkComplete;
     private readonly string pipeName="MagicCompositionTrial-"+Guid.NewGuid().ToString("N");
     private const int MaxPacket=1024*1024;
@@ -682,6 +683,25 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         identity=new(controller.Root,child,exe);if(!preview)bridge?.NativeRendererStarted(child.Id);
         child.EnableRaisingEvents=true;child.Exited+=(_,_)=>ui.BeginInvoke(new Action(()=>{if(!disposed){controller.Log("composition_renderer_exited",new{rendererPid=child.Id,exitCode=child.ExitCode});bridge?.Dispose();Application.Current.Shutdown(child.ExitCode);}}));
         Record("session",new{backendPid=Environment.ProcessId,rendererPid=child.Id,renderer=exe,preview,desktopTakeover=!preview});_=Serve();
+        // The installed desktop hides the Windows taskbar through the native
+        // session's lease. A takeover without that backend still draws its own
+        // dock over the shell taskbar, so lease the taskbar here for the renderer's
+        // lifetime - the guard restores it if this process dies.
+        if(!preview)_=LeaseTaskbar(child.Id);
+    }
+    private async Task LeaseTaskbar(int rendererPid)
+    {
+        string guard=Path.Combine(AppContext.BaseDirectory,"MagicTaskbarGuard.exe");
+        if(independentSystem is not null||!File.Exists(guard))return;
+        try
+        {
+            string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(guard))).ToLowerInvariant();
+            taskbar=await NativeTaskbarLease.Start(guard,hash,rendererPid,rendererPid,null,
+                Path.Combine(controller.Root,"runtime/system/native-taskbar"),
+                ()=>ui.BeginInvoke(new Action(()=>{if(!disposed)Application.Current.Shutdown();})),continuous:true);
+            controller.Log("composition_taskbar_lease",new{rendererPid});
+        }
+        catch(Exception error)when(error is not OutOfMemoryException){controller.Log("composition_taskbar_lease_failed",new{error=error.Message});}
     }
     public static int Preview(string root,string directory,int cycles,bool popupBenchmark=false,bool isolatedBars=false)
     {
@@ -709,7 +729,9 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     }
     public void Dispose()
     {
-        if(disposed)return;disposed=true;entrance?.Complete(false);gridEditor.Clear();independentSystem?.Dispose();popups?.Dispose();shell?.Dispose();if(bridge is not null){bridge.NativePopups=null;bridge.NativeShell=null;bridge.NativeProbe=null;}bridge?.Dispose();controller.Changed-=QueueSnapshot;
+        if(disposed)return;disposed=true;
+        if(taskbar is not null){try{taskbar.DisposeAsync().AsTask().Wait(TimeSpan.FromSeconds(6));}catch(Exception error)when(error is not OutOfMemoryException){controller.Log("composition_taskbar_release_failed",new{error=error.Message});}taskbar=null;}
+        entrance?.Complete(false);gridEditor.Clear();independentSystem?.Dispose();popups?.Dispose();shell?.Dispose();if(bridge is not null){bridge.NativePopups=null;bridge.NativeShell=null;bridge.NativeProbe=null;}bridge?.Dispose();controller.Changed-=QueueSnapshot;
         if(bridge is not null){bridge.NativeIconsReady-=IconsReady;bridge.NativeIconInvalidated-=IconInvalidated;bridge.NativeImageInvalidated-=ImageInvalidated;bridge.NativeWorkspaceChanged-=QueueSnapshot;}
         controller.ApplyKeyboardPreferences=null;handoff.Dispose();honorServices.Dispose();todos.Dispose();encodeck.Dispose();weather.Dispose();clipboardImage.Dispose();data.Dispose();previewIcons?.Dispose();stop.Cancel();pipe.Dispose();client?.Dispose();identity?.Dispose();child?.Dispose();
     }
