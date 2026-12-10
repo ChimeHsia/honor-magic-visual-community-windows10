@@ -6,7 +6,9 @@ Windows 桌面宿主由独立 Win32/.NET 程序实现。仓库中的桌面 Widge
 
 项目优先级是**低占用、低延迟、低续航影响**。当前仍为预览阶段；自动检查与真实 Windows 桌面验收分开记录。
 
-## 当前预览版
+## GitHub 公开下载
+
+> 想试用更新的版本？当前 QQ 群内测试版为 **v0.7.9r3**，获取方式见下方[社区交流与群内测试](#社区交流与群内测试)。
 
 当前公开预发布版为 **v0.6.7-r1**，适用于 Windows 11 x64。[预发布页面](https://github.com/littletaro97-arch/honor-magic-visual-community/releases/tag/v0.6.7-r1) · [安装与卸载说明](docs/releases/v0.6.7-r1.md) · [所有版本](https://github.com/littletaro97-arch/honor-magic-visual-community/releases)。
 
@@ -15,6 +17,13 @@ Windows 桌面宿主由独立 Win32/.NET 程序实现。仓库中的桌面 Widge
 - [SHA-256 校验清单](https://github.com/littletaro97-arch/honor-magic-visual-community/releases/download/v0.6.7-r1/SHA256SUMS.txt) 可核对 ZIP 和安装程序。
 
 已有 v0.6.7 的用户请沿用原目录运行 r1 安装器。安装完成后可从 Windows 设置卸载。应用列表中的版本仍显示 0.6.7。安装包未签名，向导会请求管理员权限，无需导入证书。
+
+## 社区交流与群内测试
+
+**Magic 视界社区版 QQ 群：`1108281645`**。在 QQ 中搜索群号即可申请加入。群里可以交流使用体验、反馈问题、参与测试。
+
+- **当前群内测试版：v0.7.9r3**。进群后请查看群公告或群文件获取。这个版本未在 GitHub Releases 发布，可能存在兼容性或稳定性问题。
+- 想从 GitHub 下载，请使用上方的公开预发布版。群内测试版后续若有更新，以群公告为准。
 
 ## 目录
 
