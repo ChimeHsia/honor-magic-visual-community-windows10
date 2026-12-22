@@ -83,6 +83,11 @@ static int lower_surfaces(void) {
     for(int i=0;i<viewCount;i++) {
         HWND view=views[i],seen[2048];int count=0,covered=0,ownerBelow=0;
         RECT surface;if(!GetWindowRect(view,&surface))continue;
+        /* A view on another virtual desktop is cloaked: none of it is visible, so
+           there is no inversion to correct. Acting on it fights the desktop
+           switch and turns one transition into a burst of z-order changes. */
+        DWORD cloaked=0;
+        if(SUCCEEDED(DwmGetWindowAttribute(view,DWMWA_CLOAKED,&cloaked,sizeof(cloaked)))&&cloaked)continue;
         HWND below=GetWindow(view,GW_HWNDNEXT);
         for(;below;below=GetWindow(below,GW_HWNDNEXT)) {
             if(--remaining<0)return 1;

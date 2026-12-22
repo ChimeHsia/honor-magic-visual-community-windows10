@@ -55,7 +55,10 @@ internal sealed partial class NativeSystemUiSession : IDisposable
     {
         this.deployment = deployment; this.backend = backend; this.shell = shell; this.popups = popups; this.renderer = renderer; this.ui = ui; this.community = community; this.send = send; this.log = log;
         elevatedWindows = new(deployment, log);
-        presentation = new(backend, true, deployment.Installed ? NativeSystemBarDefaults.CreateInstalledConfiguration : null) { TrayProjection = ProjectTray };
+        // A validation consumer has no install record, but it still needs the first
+        // profile: the backend refuses to run without a configuration and no other
+        // writer exists. The builder is only used when the file is absent.
+        presentation = new(backend, true, NativeSystemBarDefaults.CreateInstalledConfiguration) { TrayProjection = ProjectTray };
         networkDetails = new(ReadNetworkDetails, PublishNetworkDetails, stop.Token);
         bluetoothDetails = new(ct => backend.Request("bluetooth-read", new { }, ct), PublishBluetoothDetails, stop.Token);
         networkPortal=new(PortalChanged,uri=>ui.BeginInvoke(new Action(()=>{if(stop.IsCancellationRequested||Volatile.Read(ref closing)!=0)return;try{OpenUri(uri);}catch(Exception e)when(e is not OutOfMemoryException){log("wifi_auth_open_failed",new{type=e.GetType().Name});}})));

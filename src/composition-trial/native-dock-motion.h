@@ -17,6 +17,12 @@ inline void NativeBar::PositionBar(UINT flags)
         contentX=(full.left-host.left)/s;contentY=(full.top-host.top)/s;
     }
     if(barHost){barHost.Offset({contentX*dpi/96,contentY*dpi/96,0});barHost.Size({width*dpi/96,height*dpi/96});}
+    // While Windows cloaks the bar (it belongs to another virtual desktop) it
+    // must not be raised or shown: forcing it visible fights the desktop switch
+    // and reads as a flash on every switch frame. Position only, and let the
+    // uncloak event bring it back.
+    DWORD cloaked=0;
+    if(SUCCEEDED(DwmGetWindowAttribute(hwnd,DWMWA_CLOAKED,&cloaked,sizeof(cloaked)))&&cloaked)flags=(flags|SWP_NOZORDER)&~SWP_SHOWWINDOW;
     NativeLayerPosition(hwnd,host.left,host.top,host.right-host.left,host.bottom-host.top,flags);
     UpdateDockRegion();
 }

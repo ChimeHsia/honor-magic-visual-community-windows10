@@ -30,6 +30,7 @@ internal sealed class WindowGlassPreview : IDisposable
     // drag duration here.
     internal double LastMessageToRefreshMs { get; private set; }
     private long messageAt;
+    private bool dragging;
     // Set only by the explicit wired-window verification command.
     internal static string? InjectFailure;
 
@@ -52,13 +53,36 @@ internal sealed class WindowGlassPreview : IDisposable
     private nint Message(nint h,int m,nint w,nint l,ref bool handled)
     {
         if(m is 0x1a or 0x7e){GlassWallpaperCache.Invalidate();Queue();}
-        // Moving or sizing a window with a themed frame runs Windows' own modal move loop. That
-        // loop pumps native messages but does not drain the WPF dispatcher queue, so queueing the
-        // crop here deferred it until the gesture ended - the backdrop trailed the frame by the
-        // whole drag no matter how cheap the crop was. These messages do arrive inside the loop,
-        // so the crop runs synchronously and only work that may wait stays queued.
-        else if(m is 0x47 or 0x5 or 0x2e0 or 0x31a){messageAt=System.Diagnostics.Stopwatch.GetTimestamp();Refresh();}
+        // EnterSizeMove/ExitSizeMove bracket Windows' modal move loop. The backdrop cannot follow
+        // the frame inside it: WPF commits on its own render clock while DWM moves the window on a
+        // separate one, and no amount of pumping makes the two agree - the crop always trails the
+        // frame, which reads as jelly. So the gesture runs on the solid material and the crop is
+        // rebuilt once, on release.
+        else if(m==0x231){dragging=true;Suspend();}
+        else if(m==0x232){dragging=false;Resume();}
+        else if(m is 0x47 or 0x5 or 0x2e0 or 0x31a){messageAt=System.Diagnostics.Stopwatch.GetTimestamp();if(!dragging)Refresh();}
         return 0;
+    }
+
+    private void Suspend()
+    {
+        if(disposed||!Applied)return;
+        try
+        {
+            // Drop only the material. A full Restore would also roll back the window region, which
+            // is never applied any more, and record that no-op as a rollback failure.
+            if(rootBackground is not null)root?.BeginAnimation(rootBackground,null);
+            window.BeginAnimation(Control.BackgroundProperty,null);
+            Applied=false;root=null;rootBackground=null;lastGeometry=null;
+        }
+        catch(Exception error){failed=true;Failure=error.ToString();}
+    }
+
+    private void Resume()
+    {
+        if(disposed||failed)return;
+        lastGeometry=null;
+        Refresh();
     }
 
     internal void Refresh()

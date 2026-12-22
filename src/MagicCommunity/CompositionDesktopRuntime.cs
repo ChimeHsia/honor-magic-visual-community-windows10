@@ -180,7 +180,9 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     // independent backend owns the shell stream; that backend keeps its own reader.
     private async Task ServeCommands()
     {
-        if(shell is null||independentSystem is not null)return;
+        // The native session is created after this pump starts, so the selection is
+        // the only signal available here: one command reader per shell stream.
+        if(shell is null||independentSystem is not null||NativeSystemDeployment.IsSelected(controller.Root))return;
         while(!stop.IsCancellationRequested){
             if(independentSystem is not null)return;
             JsonElement command;
@@ -692,7 +694,9 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     private async Task LeaseTaskbar(int rendererPid)
     {
         string guard=Path.Combine(AppContext.BaseDirectory,"MagicTaskbarGuard.exe");
-        if(independentSystem is not null||!File.Exists(guard))return;
+        // A selected native deployment leases the taskbar itself; two leases on the
+        // same session refuse each other.
+        if(independentSystem is not null||NativeSystemDeployment.IsSelected(controller.Root)||!File.Exists(guard))return;
         try
         {
             string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(guard))).ToLowerInvariant();

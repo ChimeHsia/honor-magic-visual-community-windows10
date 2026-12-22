@@ -33,7 +33,10 @@ public sealed class NativeDesktopLease : IDisposable
         var list=NativeDesktop.FindDesktopListView();if(list==IntPtr.Zero)throw new Win32Exception();
         GetWindowThreadProcessId(list,out uint explorerId);
         using var adapter=Process.GetCurrentProcess();using var host=Process.GetProcessById((int)hostId);using var explorer=Process.GetProcessById((int)explorerId);
-        var original=new NativeDesktopLeaseRecord(list.ToInt64(),(int)explorerId,explorer.StartTime.ToFileTimeUtc(),IsWindowVisible(list));
+        // Record the state the user asked for, not just what the window shows: a
+        // list window left hidden by an earlier session must not become the new
+        // baseline, or every later exit would restore the leftover.
+        var original=new NativeDesktopLeaseRecord(list.ToInt64(),(int)explorerId,explorer.StartTime.ToFileTimeUtc(),IsWindowVisible(list)||NativeDesktop.IconsRequested());
         recordPath=Path.Combine(root,"runtime/desktop/native-icon-lease.json");
         StateStore.AtomicWrite(recordPath,JsonSerializer.Serialize(original,StateStore.Json),null);
         string id="Local\\MagicDesktop-"+Guid.NewGuid().ToString("N");

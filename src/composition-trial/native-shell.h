@@ -63,8 +63,27 @@ struct NativeBar : NativePopup
         if(toolbarRoot){toolbarRoot.StopAnimation(L"Opacity");toolbarRoot.Opacity(1);}
         if(toolbarOccluded){if(occlusionLower)SetWindowPos(hwnd,HWND_BOTTOM,0,0,0,0,SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE|SWP_NOOWNERZORDER);else ShowWindow(hwnd,SW_HIDE);visible=false;Release();}
     }
+    // Hiding releases the bar's whole composition surface, so a single
+    // transition frame must not decide it. A maximize animation, an Alt-Tab and
+    // especially a virtual-desktop switch all pass through states that look
+    // fullscreen for a few milliseconds; confirming first turns a tear-down and
+    // rebuild into nothing at all.
+    static constexpr UINT_PTR OcclusionConfirmTimer=107;
+    static constexpr UINT OcclusionConfirmMs=140;
+    bool occlusionPending=false,occlusionPendingLower=false;
     void SetToolbarOccluded(bool value,bool lower=false){
-        occlusionLower=lower;if(dock||toolbarOccluded==value)return;toolbarOccluded=value;ReportExtensions();
+        if(dock)return;
+        if(value){
+            if(toolbarOccluded)return;
+            if(occlusionPending){occlusionPendingLower=occlusionPendingLower||lower;return;}
+            occlusionPending=true;occlusionPendingLower=lower;
+            if(SetTimer(hwnd,OcclusionConfirmTimer,OcclusionConfirmMs,nullptr))return;
+            occlusionPending=false;
+        }else if(occlusionPending){occlusionPending=false;KillTimer(hwnd,OcclusionConfirmTimer);}
+        ApplyToolbarOccluded(value,lower);
+    }
+    void ApplyToolbarOccluded(bool value,bool lower=false){
+        occlusionLower=lower;if(toolbarOccluded==value)return;toolbarOccluded=value;ReportExtensions();
         bool interrupted=occlusionAnimating;occlusionAnimating=false;KillTimer(hwnd,99);
         if(hidingToolbar){hidingToolbar=false;edge=false;toolbarRoot.StopAnimation(L"Offset");toolbarRoot.Offset({0,0,0});}
         if(value){KillTimer(hwnd,91);HideBarTooltip();barInteraction.Release(toolbarRoot);}
@@ -78,6 +97,25 @@ struct NativeBar : NativePopup
             occlusionAnimating=true;if(SetTimer(hwnd,99,NativeDissolve::DurationMs+16,nullptr))return;
         }
         occlusionAnimating=true;FinishToolbarOcclusion();
+    }
+    // Windows broadcasts WM_SETTINGCHANGE for fonts, mouse, power, IME, the work
+    // area and the immersive theme. Folding every one of them into a full bar
+    // relayout plus repaint tore the bar down several times per virtual-desktop
+    // switch, so only the metrics and theme codes do the expensive work.
+    void RefreshSystemSettings(bool theme){
+        InvalidateNativeClockSeconds();clockConfiguration.clear();
+        if(theme)themeRefreshPending=true;
+        Layout();ScheduleClock();InvalidateRect(hwnd,nullptr,FALSE);
+    }
+    // True when the work area still matches the reservation we committed. The
+    // shell echoes our own ABM_SETPOS back as WM_SETTINGCHANGE(SPI_SETWORKAREA),
+    // so re-reserving on it fed the work area into the next reservation.
+    bool ReservationCurrent(){
+        RECT work{};if(!SystemParametersInfoW(SPI_GETWORKAREA,0,&work,0))return false;
+        bool bottomBar=Str(settings,L"position")==L"Bottom";
+        LONG expected=bottomBar?reservedBar.top:reservedBar.bottom;
+        LONG actual=bottomBar?work.bottom:work.top;
+        return std::abs(actual-expected)<=2;
     }
     void RevealToolbarDesktop(){
         if(dock||!toolbarRoot||!visible||edge||toolbarOccluded||!NativeFeedbackMotion(app.model))return;
@@ -176,11 +214,11 @@ struct NativeBar : NativePopup
     float MeasureToolbarText(std::wstring const &,float);
     JsonArray ToolbarContent(JsonObject const &);float ToolbarContentWidth(JsonObject const &);float ToolbarMetricWidth(JsonObject const &);
     void PaintToolbarItem(ID2D1DeviceContext *,int);void PaintDockItem(ID2D1DeviceContext *,int,bool retainedMedia=false);void SyncDockState(NativeToolbarVisual &,int,float);void SyncMediaTitle(NativeToolbarVisual &,int,float);void SyncMediaSize(NativeToolbarVisual &,int,float,bool);
-    void Release(){NativeToolbarContrastWork::Cancel(contrastWork);if(hwnd)KillTimer(hwnd,NativeToolbarContrast::Timer);contrastScheduled=false;toolbarInk.clear();toolbarContrast.available=false;occlusionAnimating=false;if(toolbarRoot){toolbarRoot.StopAnimation(L"Opacity");toolbarRoot.Opacity(1);}ResetDockBodyMotion();barInteraction.Release(toolbarRoot);dockDissolve.Reset(barHost,toolbarRoot);if(toolbarRoot)ReleaseNativeGlass(toolbarRoot,materialVisual);NativePopup::Release();if(toolbarLayer)toolbarLayer.Children().RemoveAll();toolbarVisuals.clear();dockHoverTop.clear();dockHoverAxis=-FLT_MAX;dockRegionItems.clear();dockRegionDpi=0;toolbarSvg.documents.clear();toolbarBackgroundKey.clear();dropId.clear();dropRows.clear();dropUntil=0;if(hwnd){KillTimer(hwnd,97);KillTimer(hwnd,99);KillTimer(hwnd,103);KillTimer(hwnd,DockPreviewTimer);KillTimer(hwnd,105);edgePointerWatch=false;}hidingToolbar=false;if(toolbarRoot){toolbarRoot.StopAnimation(L"Offset");toolbarRoot.Offset({0,0,0});}}
+    void Release(){NativeToolbarContrastWork::Cancel(contrastWork);if(hwnd)KillTimer(hwnd,NativeToolbarContrast::Timer);contrastScheduled=false;toolbarInk.clear();toolbarContrast.available=false;occlusionAnimating=false;if(toolbarRoot){toolbarRoot.StopAnimation(L"Opacity");toolbarRoot.Opacity(1);}ResetDockBodyMotion();barInteraction.Release(toolbarRoot);dockDissolve.Reset(barHost,toolbarRoot);if(toolbarRoot)ReleaseNativeGlass(toolbarRoot,materialVisual);NativePopup::Release();if(toolbarLayer)toolbarLayer.Children().RemoveAll();toolbarVisuals.clear();dockHoverTop.clear();dockHoverAxis=-FLT_MAX;dockRegionItems.clear();dockRegionDpi=0;toolbarSvg.documents.clear();toolbarBackgroundKey.clear();dropId.clear();dropRows.clear();dropUntil=0;if(hwnd){KillTimer(hwnd,97);KillTimer(hwnd,99);KillTimer(hwnd,103);KillTimer(hwnd,DockPreviewTimer);KillTimer(hwnd,105);KillTimer(hwnd,OcclusionConfirmTimer);occlusionPending=false;edgePointerWatch=false;}hidingToolbar=false;if(toolbarRoot){toolbarRoot.StopAnimation(L"Offset");toolbarRoot.Offset({0,0,0});}}
     std::wstring batteryMeasureText;float batteryMeasureWidth=0;
     std::wstring lastPage;int pageAlpha=100;bool pageWaiting=false;
     std::vector<JsonObject> entries;
-    RECT full{}, requestedBar{}, reservedBar{}, notifiedBar{};
+    RECT full{}, requestedBar{}, reservedBar{}, notifiedBar{};LONG reservedInset=-1;
     bool reservationDirty=true, positioningBar=false,readyNotified=false,themeRefreshPending=false;
     int down=-1,mediaHover=-1,mediaDown=-1;
     int MediaButtonAt(int,float,float)const;
@@ -252,6 +290,11 @@ struct NativeBar : NativePopup
         HWND window=GetForegroundWindow();if(!window)return fullscreenSuppressed;
         DWORD pid=0;GetWindowThreadProcessId(window,&pid);wchar_t name[80]{};GetClassNameW(window,name,80);
         if(!pid||pid==GetCurrentProcessId()||pid==static_cast<DWORD>(Num(data,L"hostPid"))||!IsWindowVisible(window)||IsIconic(window)||!wcscmp(name,L"Progman")||!wcscmp(name,L"WorkerW")||!wcscmp(name,L"Shell_TrayWnd")||!wcscmp(name,L"Shell_SecondaryTrayWnd"))return false;
+        // A window on another virtual desktop is cloaked, not the foreground. A
+        // desktop switch cloaks one group and uncloaks the other, so sampling a
+        // cloaked monitor-sized window mid-transition used to hide the bar and
+        // rebuild it on every switch frame.
+        DWORD cloaked=0;if(SUCCEEDED(DwmGetWindowAttribute(window,DWMWA_CLOAKED,&cloaked,sizeof(cloaked)))&&cloaked)return false;
         auto monitor=MonitorFromRect(&full,MONITOR_DEFAULTTONEAREST);MONITORINFO info{sizeof(info)};
         if(!GetMonitorInfoW(monitor,&info))return false;
         RECT client{};if(!GetClientRect(window,&client))return false;MapWindowPoints(window,nullptr,reinterpret_cast<POINT*>(&client),2);
@@ -825,26 +868,45 @@ inline void NativeBar::Update(JsonObject const &snapshot, JsonObject const &scre
         SendMessageW(tooltip,TTM_SETMAXTIPWIDTH,0,300);
     }
     bool reserve=!dock&&!Bool(snapshot,L"preview")&&Str(settings,L"hideMode")==L"Never";
-    if(reserved&&!reserve){APPBARDATA bar{sizeof(bar)};bar.hWnd=hwnd;SHAppBarMessage(ABM_REMOVE,&bar);reserved=false;}
+    if(reserved&&!reserve){APPBARDATA bar{sizeof(bar)};bar.hWnd=hwnd;SHAppBarMessage(ABM_REMOVE,&bar);reserved=false;reservedInset=-1;}
     if(reserve){
         APPBARDATA bar{sizeof(bar)};bar.hWnd=hwnd;bar.uCallbackMessage=WM_APP+21;bar.uEdge=bottomBar?ABE_BOTTOM:ABE_TOP;
         bool added=!reserved;if(added)reserved=SHAppBarMessage(ABM_NEW,&bar)!=0;
-        if(reserved&&(requestChanged||added||reservationDirty)){
-            positioningBar=true;reservationDirty=false;
-            // Keep the work area stable during window drags. Changing the
-            // reservation to align Snap UI also relayouts the desktop/apps.
-            LONG inset=static_cast<LONG>(h*scale)+2*margin;
-            // Reserve against the monitor edge, never the current work area: the
-            // work area already contains our previous reservation, so basing the
-            // next one on it pushes the desktop down by one bar per relayout.
-            RECT edge{left,top,right,bottom};
-            MONITORINFO monitorInfo{sizeof(monitorInfo)};
-            if(GetMonitorInfoW(MonitorFromWindow(hwnd,MONITOR_DEFAULTTONEAREST),&monitorInfo))edge=monitorInfo.rcMonitor;
-            bar.rc={edge.left,bottomBar?edge.bottom:edge.top,edge.right,bottomBar?edge.bottom:edge.top+inset};
-            SHAppBarMessage(ABM_QUERYPOS,&bar);
-            if(bottomBar)bar.rc.top=bar.rc.bottom-inset;else bar.rc.bottom=bar.rc.top+inset;
-            if(added||memcmp(&reservedBar,&bar.rc,sizeof(bar.rc))!=0)SHAppBarMessage(ABM_SETPOS,&bar);
-            reservedBar=bar.rc;positioningBar=false;
+        LONG inset=static_cast<LONG>(h*scale)+2*margin;
+        reservationDirty=false;
+        // Only a real geometry change may touch the reservation. Reacting to
+        // reservationDirty alone re-entered SETPOS on every SPI_SETWORKAREA we
+        // broadcast ourselves, and because QUERYPOS/SETPOS resolve against a work
+        // area that already contains our own bar, every pass pushed the bar down
+        // by exactly one inset until it reached the middle of the screen.
+        bool stale=reserved&&(added||requestChanged||inset!=reservedInset);
+        if(stale){
+            positioningBar=true;
+            // Drop the previous registration before re-reserving. While it exists
+            // the work area starts below our own bar, so QUERYPOS hands back the
+            // already reserved top and SETPOS shifts the bar down again.
+            if(!added){
+                APPBARDATA remove{sizeof(remove)};remove.hWnd=hwnd;SHAppBarMessage(ABM_REMOVE,&remove);
+                reserved=SHAppBarMessage(ABM_NEW,&bar)!=0;
+            }
+            if(reserved){
+                RECT edge{left,top,right,bottom};
+                MONITORINFO monitorInfo{sizeof(monitorInfo)};
+                if(GetMonitorInfoW(MonitorFromWindow(hwnd,MONITOR_DEFAULTTONEAREST),&monitorInfo))edge=monitorInfo.rcMonitor;
+                bar.rc={edge.left,bottomBar?edge.bottom:edge.top,edge.right,bottomBar?edge.bottom:edge.top+inset};
+                SHAppBarMessage(ABM_QUERYPOS,&bar);
+                // QUERYPOS answers from the live work area and can come back a
+                // pixel off. Anchor the edge we own so the bar never creeps.
+                if(bottomBar)bar.rc.bottom=edge.bottom;else bar.rc.top=edge.top;
+                if(bottomBar)bar.rc.top=bar.rc.bottom-inset;else bar.rc.bottom=bar.rc.top+inset;
+                // SETPOS rewrites rc with the work area it ends up with, which is
+                // one inset below the bar itself. Keep the rectangle we committed,
+                // or the window sits one bar height lower than its reservation.
+                RECT committed=bar.rc;
+                SHAppBarMessage(ABM_SETPOS,&bar);
+                reservedBar=committed;reservedInset=inset;
+            }
+            positioningBar=false;
         }
         if(reserved){full={reservedBar.left+margin,reservedBar.top+margin,reservedBar.right-margin,reservedBar.top+margin+static_cast<LONG>(h*scale)};}
     }
@@ -1690,6 +1752,7 @@ inline LRESULT NativeBar::HandleMessage(HWND window,UINT message,WPARAM w,LPARAM
                     POINT p=self->downPoint,screen{};if(GetCursorPos(&screen)&&ScreenToClient(window,&screen))p=screen;self->ToolbarDrag(p.x*96/self->dpi,p.y*96/self->dpi);
                 }else if(self->pointerId&&!self->pointerCancelled&&!self->downId.empty()){POINT p=self->contactPoint;float distance=std::hypot((p.x-self->downPoint.x)*96/self->dpi,(p.y-self->downPoint.y)*96/self->dpi);if(self->pointerKind==PT_TOUCH||distance>=5)self->ToolbarDrag(p.x*96/self->dpi,p.y*96/self->dpi);}return 0;}
             if(w==99){KillTimer(window,99);if(self->occlusionAnimating)self->FinishToolbarOcclusion();else self->FinishToolbarHide();return 0;}
+            if(w==OcclusionConfirmTimer){KillTimer(window,OcclusionConfirmTimer);if(self->occlusionPending){self->occlusionPending=false;self->ApplyToolbarOccluded(true,self->occlusionPendingLower);}return 0;}
             if(w==97){KillTimer(window,97);if(GetTickCount64()>=self->dropUntil){self->dropId.clear();self->dropRows.clear();self->dropUntil=0;}self->Draw();return 0;}
             if(w==96){if(self->focus>=0&&self->focus<static_cast<int>(self->rows.size())&&self->rows[self->focus].id==L"@magic/pages"){self->pageAlpha=100;self->Draw();KillTimer(window,96);return 0;}if(!NativeMotion(self->app.model)){self->pageAlpha=18;self->Draw();KillTimer(window,96);return 0;}if(!Bool(self->app.model.preferences,L"fadePages",true)){KillTimer(window,96);return 0;}if(self->pageWaiting){self->pageWaiting=false;SetTimer(window,96,16,nullptr);}self->pageAlpha=std::max(18,self->pageAlpha-12);self->Draw();if(self->pageAlpha==18)KillTimer(window,96);return 0;}
             if (w == 94)
@@ -1768,8 +1831,22 @@ inline LRESULT NativeBar::HandleMessage(HWND window,UINT message,WPARAM w,LPARAM
             }
             break;
         case WM_TIMECHANGE:self->Layout();self->ScheduleClock();self->Draw();return 0;
-        case WM_THEMECHANGED:
-        case WM_SETTINGCHANGE:InvalidateNativeClockSeconds();self->clockConfiguration.clear();self->Layout();self->ScheduleClock();self->themeRefreshPending=true;InvalidateRect(window,nullptr,FALSE);if(message==WM_SETTINGCHANGE&&w==SPI_SETWORKAREA&&!self->positioningBar){self->reservationDirty=true;self->shell.ScheduleGeometry();}return 0;
+        case WM_THEMECHANGED:self->RefreshSystemSettings(true);return 0;
+        case WM_SETTINGCHANGE:
+            if(w==SPI_SETWORKAREA){
+                // Our own ABM_SETPOS is echoed back here. Only a work area that
+                // really moved (another appbar, a taskbar change) earns a new pass.
+                if(!self->positioningBar&&self->reserved&&!self->ReservationCurrent()){self->reservationDirty=true;self->shell.ScheduleGeometry();}
+                return 0;
+            }
+            if(w==SPI_SETNONCLIENTMETRICS||w==SPI_SETICONTITLELOGFONT||w==SPI_SETFONTSMOOTHING){self->RefreshSystemSettings(true);return 0;}
+            if(w==0&&l){
+                auto text=reinterpret_cast<LPCWSTR>(l);
+                if(!_wcsicmp(text,L"ImmersiveColorSet")||!_wcsicmp(text,L"WindowMetrics")||!_wcsicmp(text,L"intl")){self->RefreshSystemSettings(true);return 0;}
+            }
+            // Font, mouse, power, IME and other broadcasts only invalidate the
+            // cached clock preference; the bar itself does not need a relayout.
+            InvalidateNativeClockSeconds();self->clockConfiguration.clear();return 0;
         case WM_POWERBROADCAST:self->barInteraction.Release(self->toolbarRoot);if(self->hidingToolbar)self->FinishToolbarHide();self->ResetDockBodyMotion();if(!self->edge)self->PositionBar(SWP_NOACTIVATE);self->ClearDockHover();self->Draw();return TRUE;
         case WM_DPICHANGED:
             self->pendingDpi=HIWORD(w);if(!self->dpiRefreshPending){self->dpiRefreshPending=true;self->app.QueueRenderWork();}
@@ -1814,6 +1891,10 @@ inline NativeShell::NativeShell(App &app,bool observeWindows) : app(app)
     for(auto event:{EVENT_SYSTEM_FOREGROUND,EVENT_SYSTEM_MOVESIZESTART,EVENT_SYSTEM_MOVESIZEEND,EVENT_SYSTEM_MINIMIZESTART,EVENT_SYSTEM_MINIMIZEEND,EVENT_OBJECT_LOCATIONCHANGE,EVENT_OBJECT_HIDE,EVENT_OBJECT_DESTROY,EVENT_OBJECT_SHOW}){
         auto hook=SetWinEventHook(event,event,nullptr,WindowEvent,0,0,WINEVENT_OUTOFCONTEXT|WINEVENT_SKIPOWNPROCESS);if(hook)windowHooks.push_back(hook);
     }
+    // The hooks above skip our own process, but a virtual-desktop switch cloaks
+    // and uncloaks our own surfaces, and that uncloak is the only signal that the
+    // bar must be raised and shown again on the desktop we just returned to.
+    if(auto cloakHook=SetWinEventHook(EVENT_OBJECT_CLOAKED,EVENT_OBJECT_UNCLOAKED,nullptr,WindowEvent,0,0,WINEVENT_OUTOFCONTEXT))windowHooks.push_back(cloakHook);
 }
 inline NativeShell::~NativeShell()
 {

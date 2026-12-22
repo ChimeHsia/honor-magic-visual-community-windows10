@@ -26,6 +26,16 @@ public static class NativeDesktop
         }
         finally{foreach(var value in new[]{view,browser,dispatch,windows}.Distinct(ReferenceEqualityComparer.Instance))if(value is not null&&Marshal.IsComObject(value))Marshal.ReleaseComObject(value);}
     }
+    // Explorer's "show desktop icons" toggle is the user's durable intent and
+    // lives in HKCU. A hidden list window alone does not prove the user asked for
+    // hidden icons: a takeover that ended without restoring leaves it hidden, and
+    // the next session would then record that leftover as the original state and
+    // keep it hidden forever. Only trust the window when the toggle agrees.
+    internal static bool IconsRequested()
+    {
+        try { return Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced","HideIcons",0) is not int hidden||hidden==0; }
+        catch(Exception error) when (error is IOException or UnauthorizedAccessException or System.Security.SecurityException) { return true; }
+    }
     public static NativeDesktopSnapshot Read()
     {
         object? windows=null,dispatch=null,browser=null,view=null;
