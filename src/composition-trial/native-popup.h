@@ -986,7 +986,11 @@ struct NativePopup
             for(auto const &v:Data().GetNamedArray(L"rows")){auto item=v.GetObject();if(Str(item,L"id")!=row.id)continue;
                 POINT point{};GetCursorPos(&point);MONITORINFO monitor{sizeof(monitor)};GetMonitorInfoW(MonitorFromPoint(point,MONITOR_DEFAULTTONEAREST),&monitor);
                 bool above=point.y>(monitor.rcWork.top+monitor.rcWork.bottom)/2;
-                TrayMenuAnchor().Arm(reinterpret_cast<HWND>(static_cast<UINT_PTR>(Num(item,L"ownerHwnd"))),point,above,{point.x,point.y,point.x,point.y});break;
+                // The click happens inside this flyout, not on the taskbar. Clip
+                // the third-party menu to the flyout's real bounds so it opens
+                // beside the panel instead of starting under it and being hidden.
+                RECT flyout{};GetWindowRect(hwnd,&flyout);
+                TrayMenuAnchor().Arm(reinterpret_cast<HWND>(static_cast<UINT_PTR>(Num(item,L"ownerHwnd"))),point,above,flyout);break;
             }
         }
         if(kind==L"@magic/apps-menu"&&(row.id==L"apps-back"||row.id==L"apps-next"||row.id==L"apps-previous"))scroll=0;

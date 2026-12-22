@@ -209,6 +209,16 @@ inline int CheckNativeUiCorrections(App &app){
     count+=CheckPopupNavigationCases(app);
     count+=CheckAppsInputs(app);
     count+=CheckSnapshotOrder(app);
+    // Entrance overlay: the desktop-target window maps visuals 1:1 to physical
+    // pixels, so the alpha logo must be fitted/centered against the physical
+    // monitor rect (dividing by the window DPI shrank the whole overlay into a
+    // top-left 1536x960 box on 1920x1200 @125%).
+    {
+        float width=1920,height=1200,fit=std::min(width/576.f,height/361.f);
+        float logoWidth=576*fit,logoHeight=361*fit,x=(width-logoWidth)/2,y=(height-logoHeight)/2;
+        expect(x+logoWidth/2-960<.5f&&x+logoWidth/2-960>-.5f&&y+logoHeight/2-600<.5f&&y+logoHeight/2-600>-.5f,"Entrance logo centered on the physical panel");
+        expect(logoWidth<=width+.01f&&logoHeight<=height+.01f&&(std::abs(logoWidth-width)<1.f||std::abs(logoHeight-height)<1.f),"Entrance logo fills the physical panel proportionally");
+    }
     expect(NativeMoveYieldsBar(true,true,true,false),"Real move event was denied without keyboard/mouse state access");
     expect(NativeMoveYieldsBar(true,true,false,false),"Snap foreground transition discarded the real move owner");
     expect(!NativeMoveYieldsBar(false,true,true,true),"Cached backend move overrode the local end event");
@@ -240,6 +250,12 @@ inline int CheckNativeUiCorrections(App &app){
         expect(!NativeTrayMenuAnchor::MenuStyle(L"Chrome_WidgetWin_1",0x14c20000,0x100),"Ordinary Electron window must not be moved as a tray menu");
         auto qq=NativeTrayMenuAnchor::Position({2304,-958,2596,34},{0,64,3072,1920},{2400,64},false,true);
         expect(qq.y==64&&qq.x>=0&&qq.x+292<=3072,"Observed QQ menu remained above the top bar");
+        // A right-click inside the tray flyout clips the menu to the flyout's
+        // real bounds, not the click point; otherwise the topmost panel covers it.
+        RECT flyout{105,50,475,280},screen{0,0,1920,1080};
+        auto clipped=NativeTrayMenuAnchor::WorkArea(screen,flyout,false);
+        auto fromFlyout=NativeTrayMenuAnchor::Position({133,200,660,580},clipped,{200,135},false,true);
+        expect(clipped.top==flyout.bottom&&fromFlyout.y>=flyout.bottom,"Tray menu opened inside the flyout was hidden by the flyout");
     }
     {
         NativePopup apps(app);apps.kind=L"@magic/apps-menu";apps.generic=true;apps.visible=true;apps.iconReady=true;

@@ -40,6 +40,12 @@ struct NativeTrayMenuAnchor {
         return {std::clamp(x,area.left,std::max(area.left,area.right-width)),
                 std::clamp(y,area.top,std::max(area.top,area.bottom-height))};
     }
+    // The menu must stay clear of the surface it was opened from (taskbar or
+    // tray flyout). Keep this pure so the flyout case can be checked offline.
+    static RECT WorkArea(RECT work,RECT bar,bool above){
+        if(above)work.bottom=std::min(work.bottom,bar.top);else work.top=std::max(work.top,bar.bottom);
+        return work;
+    }
     void Place(HWND window){
         if(moving||moves>=12||!IsWindow(owner)||!IsWindowVisible(window)||!MenuClass(window))return;
         DWORD actual=0;GetWindowThreadProcessId(window,&actual);if(actual!=pid)return;
@@ -55,8 +61,7 @@ struct NativeTrayMenuAnchor {
     bool Arm(HWND iconOwner,POINT trigger,bool openAbove,RECT bar){
         Reset();DWORD process=0;if(!IsWindow(iconOwner)||!GetWindowThreadProcessId(iconOwner,&process)||!process)return false;
         MONITORINFO screen{sizeof(screen)};if(!GetMonitorInfoW(MonitorFromPoint(trigger,MONITOR_DEFAULTTONEAREST),&screen))return false;
-        owner=iconOwner;pid=process;anchor=trigger;above=openAbove;work=screen.rcWork;
-        if(above)work.bottom=std::min(work.bottom,bar.top);else work.top=std::max(work.top,bar.bottom);
+        owner=iconOwner;pid=process;anchor=trigger;above=openAbove;work=WorkArea(screen.rcWork,bar,openAbove);
         if(work.bottom<=work.top){Reset();return false;}
         current=this;
         showHook=SetWinEventHook(EVENT_OBJECT_SHOW,EVENT_OBJECT_SHOW,nullptr,Event,pid,0,WINEVENT_OUTOFCONTEXT|WINEVENT_SKIPOWNPROCESS);

@@ -2,16 +2,16 @@
   "schema_version": 1,
   "os_identity": {
     "build": 19044,
-    "ubr": 7846,
+    "ubr": 7943,
     "architecture": "x64",
     "shell_replaced": null,
     "unsigned_modules_loaded": null
   },
   "system_fingerprint": {
-    "id": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+    "id": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
     "os_identity": {
       "build": 19044,
-      "ubr": 7846,
+      "ubr": 7943,
       "edition": "IoTEnterpriseS"
     },
     "architecture": "X64",
@@ -20,8 +20,8 @@
     "shell_replacement_assessment": "Configuration recorded; live shell replacement status not assessed.",
     "loaded_non_microsoft_signed_modules_assessment": "Not assessed; no Authenticode inventory of loaded modules. This fingerprint cannot authorize verified confidence."
   },
-  "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
-  "collected_at": "2026-12-07T10:09:29.5723171+00:00",
+  "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
+  "collected_at": "2026-12-22T08:47:56.9211211+00:00",
   "capabilities": [
     {
       "id": "dwm_backdrop_accepted",
@@ -29,8 +29,8 @@
       "state": "sampled",
       "source": "tier-b-single-fingerprint",
       "confidence": "sampled",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "Owned invisible HWND; raw DWM HRESULT, not pixels or Win10 fleet compatibility.",
       "details": {
         "attributes": [
@@ -51,8 +51,8 @@
       "state": "sampled",
       "source": "tier-b-single-fingerprint",
       "confidence": "sampled",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "Availability refers to attribute 20 used by current callers; attribute 19 recorded separately. API acceptance only.",
       "details": {
         "attributes": [
@@ -82,8 +82,8 @@
       "state": "unimplemented",
       "source": "tier-b-single-fingerprint",
       "confidence": "experimental",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "Topology only. Hide/restore deliberately not executed; no behavioral evidence.",
       "details": {
         "observed": "window_classes_only",
@@ -98,8 +98,8 @@
       "state": "unimplemented",
       "source": "tier-b-single-fingerprint",
       "confidence": "experimental",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "Window classes only; no hooks, messages, icon reads or capture validation.",
       "details": {
         "observed": "window_classes_only",
@@ -114,8 +114,8 @@
       "state": "sampled",
       "source": "tier-b-single-fingerprint",
       "confidence": "sampled",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "Registered installation and read-only PE architecture; no runtime process started or initialized.",
       "details": {
         "runtimes": [
@@ -139,8 +139,8 @@
       "state": "unimplemented",
       "source": "tier-b-single-fingerprint",
       "confidence": "experimental",
-      "collected_at": "2026-12-07T10:09:29.5723171+00:00",
-      "fingerprint": "35f1d31dcc2bab4278d03752aab73d01ae26691670a79e8b287f90b95c2a3cb1",
+      "collected_at": "2026-12-22T08:47:56.9211211+00:00",
+      "fingerprint": "ef4f140474db8acaa9eab7c261cf102d3c1d0c36fcfdb4e1a3a5562897212d99",
       "scope": "\u672A\u542F\u52A8\u9A8C\u8BC1; executable/dependency presence only, not host startup evidence.",
       "details": {
         "candidates": [],
@@ -165,166 +165,166 @@
     "handle_count": 24,
     "max_depth": 3,
     "class_counts": {
-      "Shell_SecondaryTrayWnd": 0,
-      "SysPager": 1,
-      "TrayNotifyWnd": 1,
       "Shell_TrayWnd": 1,
-      "ToolbarWindow32": 3
+      "ToolbarWindow32": 3,
+      "TrayNotifyWnd": 1,
+      "Shell_SecondaryTrayWnd": 0,
+      "SysPager": 1
     },
     "windows": [
       {
-        "handle": "0x100AE",
-        "parent": "0x20018",
+        "handle": "0x1008C",
+        "parent": null,
+        "class_name": "Shell_TrayWnd",
+        "depth": 0
+      },
+      {
+        "handle": "0x10090",
+        "parent": "0x1008C",
         "class_name": "Start",
         "depth": 1
       },
       {
-        "handle": "0x100B2",
-        "parent": "0x20018",
+        "handle": "0x10094",
+        "parent": "0x1008C",
         "class_name": "TrayButton",
         "depth": 1
       },
       {
-        "handle": "0x100B6",
-        "parent": "0x20018",
+        "handle": "0x10098",
+        "parent": "0x1008C",
         "class_name": "TrayDummySearchControl",
         "depth": 1
       },
       {
-        "handle": "0x100C0",
-        "parent": "0x100B6",
+        "handle": "0x100A0",
+        "parent": "0x10098",
         "class_name": "Static",
         "depth": 2
       },
       {
-        "handle": "0x100C2",
-        "parent": "0x100B6",
+        "handle": "0x100A2",
+        "parent": "0x10098",
         "class_name": "Button",
         "depth": 2
       },
       {
-        "handle": "0x100C4",
-        "parent": "0x100B6",
+        "handle": "0x100A4",
+        "parent": "0x10098",
         "class_name": "ToolbarWindow32",
         "depth": 2
       },
       {
-        "handle": "0x100C8",
-        "parent": "0x100B6",
+        "handle": "0x100A6",
+        "parent": "0x10098",
         "class_name": "DynamicContent1",
         "depth": 2
       },
       {
-        "handle": "0x10108",
-        "parent": "0x20018",
+        "handle": "0x100C4",
+        "parent": "0x1008C",
         "class_name": "DynamicContent2",
         "depth": 1
       },
       {
-        "handle": "0x1010E",
-        "parent": "0x20018",
+        "handle": "0x100C8",
+        "parent": "0x1008C",
         "class_name": "TrayNotifyWnd",
         "depth": 1
       },
       {
-        "handle": "0x10110",
-        "parent": "0x1010E",
+        "handle": "0x100CA",
+        "parent": "0x100C8",
         "class_name": "Button",
         "depth": 2
       },
       {
-        "handle": "0x10112",
-        "parent": "0x10110",
+        "handle": "0x100CC",
+        "parent": "0x100CA",
         "class_name": "Button",
         "depth": 3
       },
       {
-        "handle": "0x1011A",
-        "parent": "0x1010E",
+        "handle": "0x100D4",
+        "parent": "0x100C8",
         "class_name": "ToolbarWindow32",
         "depth": 2
       },
       {
-        "handle": "0x1011C",
-        "parent": "0x1010E",
+        "handle": "0x100D6",
+        "parent": "0x100C8",
         "class_name": "SysPager",
         "depth": 2
       },
       {
-        "handle": "0x1011E",
-        "parent": "0x1011C",
+        "handle": "0x100D8",
+        "parent": "0x100D6",
         "class_name": "ToolbarWindow32",
         "depth": 3
       },
       {
-        "handle": "0x10120",
-        "parent": "0x1010E",
+        "handle": "0x100DA",
+        "parent": "0x100C8",
         "class_name": "TrayInputIndicatorWClass",
         "depth": 2
       },
       {
-        "handle": "0x10122",
-        "parent": "0x10120",
+        "handle": "0x100DC",
+        "parent": "0x100DA",
         "class_name": "IMEModeButton",
         "depth": 3
       },
       {
-        "handle": "0x10126",
-        "parent": "0x10120",
+        "handle": "0x100E0",
+        "parent": "0x100DA",
         "class_name": "InputIndicatorButton",
         "depth": 3
       },
       {
-        "handle": "0x1012A",
-        "parent": "0x1010E",
+        "handle": "0x100E4",
+        "parent": "0x100C8",
         "class_name": "TrayClockWClass",
         "depth": 2
       },
       {
-        "handle": "0x1012E",
-        "parent": "0x1010E",
+        "handle": "0x100E8",
+        "parent": "0x100C8",
         "class_name": "TrayButton",
         "depth": 2
       },
       {
-        "handle": "0x10132",
-        "parent": "0x1010E",
+        "handle": "0x100EC",
+        "parent": "0x100C8",
         "class_name": "TrayShowDesktopButtonWClass",
         "depth": 2
       },
       {
-        "handle": "0x1013A",
-        "parent": "0x20018",
+        "handle": "0x100F8",
+        "parent": "0x1008C",
         "class_name": "ReBarWindow32",
         "depth": 1
       },
       {
-        "handle": "0x1013C",
-        "parent": "0x1013A",
+        "handle": "0x10102",
+        "parent": "0x100F8",
         "class_name": "MSTaskSwWClass",
         "depth": 2
       },
       {
-        "handle": "0x1013E",
-        "parent": "0x1013C",
+        "handle": "0x10104",
+        "parent": "0x10102",
         "class_name": "MSTaskListWClass",
         "depth": 3
-      },
-      {
-        "handle": "0x20018",
-        "parent": null,
-        "class_name": "Shell_TrayWnd",
-        "depth": 0
       }
     ],
     "truncated": false,
-    "enumeration_status": "enumerated_input_desktop",
+    "enumeration_status": "enumerated",
     "enumeration_error": null,
     "skipped_windows": 0,
     "callback_error": null,
-    "current_desktop": "CodexSandboxDesktop-64da32a5320d1ca3cdae173274de628",
+    "current_desktop": "Default",
     "enumeration_desktop": "Default",
-    "current_desktop_enumeration_error": 0,
+    "current_desktop_enumeration_error": null,
     "input_desktop_error": null
   },
   "scope": "Read-only machine observation; only an owned hidden HWND is mutated and destroyed. No desktop/taskbar changes, Seelen launch or verified promotion."
