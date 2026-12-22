@@ -10,7 +10,7 @@ namespace MagicCommunity;
 // The host owns collection, NativeSystemPresentation owns formatting. Keeping that
 // split means the toolbar and the Dock share one contract with the independent
 // backend route instead of a second, hand-rolled snapshot.
-internal sealed class HostShellData(AppController controller, bool interactive)
+internal sealed class HostShellData(AppController controller, bool interactive, bool collectTray = true)
 {
     // The Dock keeps applications only: the toolbar already carries the tray, so
     // repeating it below duplicated every system state.
@@ -28,7 +28,10 @@ internal sealed class HostShellData(AppController controller, bool interactive)
     }
 
     private string stamp = "";
-    private readonly TrayCapture? tray = TrayCapture.Start();
+    // When the independent native backend owns the shell it starts its own C++
+    // TrayProvider. Two capture hooks on the same explorer taskbar window refuse
+    // each other, so the host must not also claim it in that mode.
+    private readonly TrayCapture? tray = collectTray ? TrayCapture.Start() : null;
     private Dictionary<string, string> trayImages = new(StringComparer.Ordinal);
     internal string Stamp => stamp;
     internal int WindowCount { get; private set; }

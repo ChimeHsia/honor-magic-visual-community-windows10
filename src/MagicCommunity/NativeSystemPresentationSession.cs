@@ -12,6 +12,7 @@ internal sealed class NativeSystemPresentationSession : IAsyncDisposable
     private readonly bool interactive;
     internal sealed record Published(JsonElement Configuration,JsonElement Snapshot,IReadOnlyDictionary<string,JsonElement> Providers);
     internal Func<JsonElement,JsonElement>? TrayProjection;
+    internal Action<string,object>? Trace;
     internal IReadOnlySet<string> ChangedTopics {get;private set;}=new HashSet<string>();
     private Published? published;
     internal Published State => Volatile.Read(ref published) ?? throw new InvalidOperationException("Native session is not initialized.");
@@ -122,10 +123,11 @@ internal sealed class NativeSystemPresentationSession : IAsyncDisposable
             try
             {
                 var result = await backend.Request(topic + "-subscribe", topic=="tray" ? (object)new { enabled=true,production=true,initializeExisting=true } : new { enabled = true }, cancellation);
+                Trace?.Invoke("provider_subscribe",new { topic, result });
                 if (result.TryGetProperty("available", out var available) && !available.GetBoolean()) failures[topic] = "unavailable";
                 else subscribed.Add(topic);
             }
-            catch (NativeSystemRequestException e) { failures[topic] = e.ErrorCode?.ToString() ?? "unavailable"; }
+            catch (NativeSystemRequestException e) { failures[topic] = e.ErrorCode?.ToString() ?? "unavailable"; Trace?.Invoke("provider_subscribe_failed",new { topic, code=e.ErrorCode, message=e.Message }); }
         if (!modules.Contains("magic.keyboard")) providers.Remove("input");
     }
     private async Task RefreshProviders(HashSet<string>? topics, CancellationToken cancellation)

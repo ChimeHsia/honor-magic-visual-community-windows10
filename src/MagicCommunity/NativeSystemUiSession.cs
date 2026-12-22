@@ -58,7 +58,7 @@ internal sealed partial class NativeSystemUiSession : IDisposable
         // A validation consumer has no install record, but it still needs the first
         // profile: the backend refuses to run without a configuration and no other
         // writer exists. The builder is only used when the file is absent.
-        presentation = new(backend, true, NativeSystemBarDefaults.CreateInstalledConfiguration) { TrayProjection = ProjectTray };
+        presentation = new(backend, true, NativeSystemBarDefaults.CreateInstalledConfiguration) { TrayProjection = ProjectTray, Trace = (name, value) => log(name, value) };
         networkDetails = new(ReadNetworkDetails, PublishNetworkDetails, stop.Token);
         bluetoothDetails = new(ct => backend.Request("bluetooth-read", new { }, ct), PublishBluetoothDetails, stop.Token);
         networkPortal=new(PortalChanged,uri=>ui.BeginInvoke(new Action(()=>{if(stop.IsCancellationRequested||Volatile.Read(ref closing)!=0)return;try{OpenUri(uri);}catch(Exception e)when(e is not OutOfMemoryException){log("wifi_auth_open_failed",new{type=e.GetType().Name});}})));
@@ -106,7 +106,8 @@ internal sealed partial class NativeSystemUiSession : IDisposable
         lock(mediaProjectionGate){music.Project(projected,presentation.State.Providers.GetValueOrDefault("media"),musicVisible,mediaCardWanted);EmitMediaCard();}
         projected["hostPid"]=Environment.ProcessId;
         projected["magicNotificationQuiet"]=notificationQuiet;
-        if(!projectionOnly){var nextImages = new Dictionary<string, string>(StringComparer.Ordinal); foreach (var icon in Array(presentation.State.Providers.GetValueOrDefault("tray"), "icons")) { string png = Text(icon, "png"); if (png.Length is > 0 and < 90000) nextImages["tray:" + Text(icon, "id")] = "data:image/png;base64," + png; }
+        if(!projectionOnly){var trayProvider=presentation.State.Providers.GetValueOrDefault("tray");var trayIcons=Array(trayProvider,"icons");var nextImages = new Dictionary<string, string>(StringComparer.Ordinal); foreach (var icon in trayIcons) { string png = Text(icon, "png"); if (png.Length is > 0 and < 90000) nextImages["tray:" + Text(icon, "id")] = "data:image/png;base64," + png; }
+            log("independent_tray_projection",new{providerPresent=trayProvider.ValueKind!=JsonValueKind.Undefined,available=Flag(trayProvider,"available"),icons=trayIcons.Length,withPng=nextImages.Count,subscribed=Flag(trayProvider,"subscribed"),nativeHooks=System.Math.Round(Number(trayProvider,"nativeHooks")),cachedIcons=System.Math.Round(Number(trayProvider,"cachedIcons"))});
             Volatile.Write(ref images, nextImages);}
         lock (orderReceipts) { projected["orderReceipts"] = new JsonArray(orderReceipts.Select(x => (JsonNode)x.DeepClone()).ToArray()); }
         lock (customIcons) foreach (string surface in new[] { "toolbar", "dock" }) foreach (string section in new[] { "left", "center", "right" }) foreach (var row in projected[surface]![section]!.AsArray()) if (customIcons.TryGetValue(row!["id"]!.GetValue<string>(), out var image)) {row["icon"] = image;row["customIcon"]=true;}

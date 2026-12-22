@@ -72,7 +72,7 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
         encodeck=new(encodeckApp,packet=>connected&&!disposed?Send(new{type="encodeck-data",data=packet}):Task.CompletedTask);
         if(bridge is not null){popups=new(controller.Root,CompositionPopupSession.Selected(controller.Root),ui,Send,()=>connected&&!disposed&&bridge.NativePopupReady);popups.Icon=bridge.NativePanelIcon;popups.ApplicationIcon=bridge.NativeApplicationIcon;popups.ApplicationIdentity=bridge.NativeApplicationIdentity;bridge.NativePopups=popups;shell=new(controller.Root,ui,Send){Icon=bridge.NativePanelIcon,ApplicationIcon=bridge.NativeApplicationIcon,ApplicationIdentity=bridge.NativeApplicationIdentity,InvalidateApplicationIcon=bridge.NativeInvalidateApplicationIcon,OpenSettings=bridge.NativeOpenSettings,StaticWorkspace=bridge.NativeShellWorkspace,PowerMode=mode=>{if(controller.PowerMode!=mode){controller.PowerMode=mode;controller.SetStatus("电源状态已更新。");}}};bridge.NativeShell=shell;bridge.NativeProbe=Probe;}
         controller.Changed+=QueueSnapshot;
-        bars=new(controller,!preview);
+        bars=new(controller,!preview,preview||!NativeSystemDeployment.IsSelected(controller.Root));
         // The preview harness has no widget to publish bars, so the host supplies
         // them itself. A real bridge keeps its own icon pipeline and settings.
         shell??=new(controller.Root,ui,Send){ApplicationIcon=source=>source.Read(),ApplicationIdentity=source=>source.Identity,InlineImage=key=>bars?.TrayImage(key)};
@@ -156,6 +156,10 @@ public sealed partial class CompositionDesktopRuntime : IDisposable
     // the renderer never re-lays out on every tick.
     private async Task PublishBars(bool force)
     {
+        // With an independent native backend, the presentation session owns the
+        // shell view (including tray art). Pushing the host's bars here would race
+        // it and can overwrite the C++ tray rows with an empty host snapshot.
+        if(NativeSystemDeployment.IsSelected(controller.Root))return;
         if(disposed||!connected||shell is null)return;
         if(Interlocked.Exchange(ref barsGate,1)==1)return;
         try{
