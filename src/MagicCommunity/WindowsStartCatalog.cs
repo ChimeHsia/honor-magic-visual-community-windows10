@@ -50,13 +50,62 @@ internal sealed record WindowsStartCatalog(StartApplication[] All, StartApplicat
             if (child.ExitCode != 0 || !File.Exists(path) || new FileInfo(path).Length > 2 * 1024 * 1024)
                 throw new InvalidDataException("Windows 已固定列表导出失败。");
             // Some versions of the system module write a Unicode BOM.
-            using var json = JsonDocument.Parse(File.ReadAllText(path));
+            string text = File.ReadAllText(path);
+            string probe = text.TrimStart('\uFEFF', ' ', '\r', '\n', '\t');
+            if (probe.StartsWith('<'))
+            {
+                // Windows 10's inbox StartLayout module emits an XML
+                // LayoutModificationTemplate; Windows 11 emits JSON. Normalize
+                // the Win10 tiles into the pinnedList shape ReadShell consumes.
+                var legacy = ReadLegacyXmlPins(text);
+                if (legacy.GetArrayLength() > 4096)
+                    throw new InvalidDataException("Windows 已固定列表格式无效。");
+                return legacy;
+            }
+            using var json = JsonDocument.Parse(text);
             var list = json.RootElement.GetProperty("pinnedList");
             if (list.ValueKind != JsonValueKind.Array || list.GetArrayLength() > 4096)
                 throw new InvalidDataException("Windows 已固定列表格式无效。");
             return list.Clone();
         }
         finally { if (File.Exists(path)) File.Delete(path); }
+    }
+
+    // Win10 <LayoutModificationTemplate> fixed tiles:
+    //   <start:Tile AppUserModelID="..."/>
+    //   <start:DesktopApplicationTile DesktopApplicationLinkPath="%...%\X.lnk"/>
+    //   <start:SecondaryTile AppUserModelID="..." Arguments="..." DisplayName="..."/>
+    // Map them onto the JSON pinnedList fields understood by ReadShell.
+    private static JsonElement ReadLegacyXmlPins(string text)
+    {
+        var document = System.Xml.Linq.XDocument.Parse(text);
+        var entries = new List<Dictionary<string, object>>();
+        foreach (var element in document.Descendants())
+        {
+            string local = element.Name.LocalName;
+            if (local is "Tile" or "DesktopApplicationTile")
+            {
+                string aumid = (string?)element.Attribute("AppUserModelID") ?? "";
+                string link = (string?)element.Attribute("DesktopApplicationLinkPath") ?? "";
+                var entry = new Dictionary<string, object>();
+                if (aumid.Length > 0) entry["packagedAppId"] = aumid;
+                if (link.Length > 0) entry["desktopAppLink"] = link;
+                if (entry.Count > 0) entries.Add(entry);
+            }
+            else if (local == "SecondaryTile")
+            {
+                string aumid = (string?)element.Attribute("AppUserModelID") ?? "";
+                if (aumid.Length == 0) continue;
+                entries.Add(new Dictionary<string, object> {
+                    ["secondaryTile"] = new Dictionary<string, object> {
+                        ["packagedAppId"] = aumid,
+                        ["arguments"] = (string?)element.Attribute("Arguments") ?? "",
+                        ["displayName"] = (string?)element.Attribute("DisplayName") ?? ""
+                    }
+                });
+            }
+        }
+        return JsonSerializer.SerializeToElement(entries);
     }
 
     internal static async Task<WindowsStartCatalog> Read(CancellationToken cancellation)
